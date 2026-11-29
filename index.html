@@ -23,6 +23,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 #brand{font:600 12px var(--sans);letter-spacing:.28em;color:#fff;text-shadow:0 1px 10px #1d3a24aa,0 0 3px #1d3a2466}
 #indexBtn{pointer-events:auto;background:#f6f1e7e6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #24372c26;border-radius:30px;padding:10px 18px;font:600 12px var(--sans);letter-spacing:.14em}
 #indexBtn:hover{background:#fff}
+
+.tbBtn{pointer-events:auto;background:#f6f1e7e6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #24372c26;border-radius:30px;padding:10px 18px;font:600 12px var(--sans);letter-spacing:.14em;color:var(--ink);cursor:pointer}
+.tbBtn:hover{background:#fff}
+.sheet{position:fixed;inset:0;z-index:40;background:#f2ede2;overflow-y:auto;padding:84px max(20px,5vw) 70px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.sheet.open{opacity:1;visibility:visible}
+.sheetClose{position:fixed;top:20px;right:max(20px,4vw);z-index:41;background:var(--ink);color:#fff;border:0;border-radius:30px;padding:10px 18px;font:600 12px var(--sans);letter-spacing:.14em;cursor:pointer}
+.sheetWrap{max-width:880px;margin:0 auto}
+.sheetWrap.narrow{max-width:640px}
+.sheet .eyebrow{font:600 11px var(--sans);letter-spacing:.3em;color:var(--sage)}
+.sheet h1{font:400 clamp(40px,6vw,72px)/1.02 var(--serif);margin:14px 0 14px;color:#14261b}
+.shLead{margin:0 0 26px;font-size:18px;line-height:1.6;color:#4c5d50}
+.dlBtn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:30px;padding:12px 22px;font:600 12px var(--sans);letter-spacing:.14em;transition:background .2s}
+.dlBtn:hover{background:#3b5a46}
+.rPages{margin:30px 0 34px;display:flex;flex-direction:column;gap:26px}
+.rPages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 14px 44px #3b332026}
+.cList{display:grid;gap:14px;margin-top:8px}
+.cList a,.cList div{display:block;background:#faf7f0;padding:22px 26px;text-decoration:none;color:#14261b;font:500 22px/1.3 var(--serif);box-shadow:0 12px 40px #3b332014;transition:background .2s,transform .2s;overflow-wrap:anywhere}
+.cList a:hover{background:#fff;transform:translateY(-2px)}
+.cList span{display:block;font:700 11px/1 var(--sans);letter-spacing:.24em;color:var(--sage);margin-bottom:10px}
+@media(max-width:560px){#topbar{flex-wrap:wrap;row-gap:10px;align-items:flex-start}#brand{width:100%}#topRight{width:100%;justify-content:flex-end;gap:6px}.tbBtn,#indexBtn{padding:8px 11px;font-size:10.5px;letter-spacing:.1em}#seasonBtn{padding:8px 10px!important}.cList a,.cList div{font-size:19px;padding:18px 20px}}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);z-index:7;opacity:.8}
 
 #intro{position:fixed;z-index:4;left:50%;top:15vh;transform:translateX(-50%);width:min(660px,calc(100vw - 32px));text-align:center;pointer-events:none}
@@ -214,6 +234,8 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <button id="seasonBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose the season of the park"><i class="dot"></i><span id="seasonLbl">SEASON</span><span class="auto" id="seasonAuto"></span><span class="car">&#9662;</span></button>
 <div id="seasonMenu" role="menu" aria-label="Season" hidden></div>
 </div>
+<button class="tbBtn" id="resumeBtn" type="button" aria-label="Open my resume">RESUME</button>
+<button class="tbBtn" id="contactBtn" type="button" aria-label="Contact me">CONTACT</button>
 <button id="indexBtn" aria-label="Open the project index">INDEX</button>
 </div>
 </div>
@@ -241,6 +263,34 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <div id="indexList"></div>
 </section>
 
+<section id="resume" class="sheet" aria-label="Resume">
+<button class="sheetClose" type="button">CLOSE ✕</button>
+<div class="sheetWrap">
+<div class="eyebrow">RESUME</div>
+<h1>Manjot Aulakh</h1>
+<p class="shLead">Interior Design student, Georgian College.</p>
+<a class="dlBtn" href="Manjot-Aulakh-Resume.pdf" download>DOWNLOAD PDF ↓</a>
+<div class="rPages">
+<img src="images/resume-1.jpg" alt="Resume, page 1" decoding="async">
+<img src="images/resume-2.jpg" alt="Resume, page 2" loading="lazy" decoding="async">
+</div>
+<a class="dlBtn" href="Manjot-Aulakh-Resume.pdf" download>DOWNLOAD PDF ↓</a>
+</div>
+</section>
+<section id="contact" class="sheet" aria-label="Contact">
+<button class="sheetClose" type="button">CLOSE ✕</button>
+<div class="sheetWrap narrow">
+<div class="eyebrow">CONTACT</div>
+<h1>Let’s make something good.</h1>
+<p class="shLead">I’m looking for a student internship in interior design. Reach out any time.</p>
+<div class="cList">
+<a href="mailto:jotaulakh71@gmail.com"><span>EMAIL</span>jotaulakh71@gmail.com</a>
+<a href="tel:+17059703907"><span>PHONE</span>705-970-3907</a>
+<a href="https://www.linkedin.com/in/manjot-aulakh/" target="_blank" rel="noopener"><span>LINKEDIN</span>linkedin.com/in/manjot-aulakh</a>
+<div><span>BASED IN</span>Barrie, Ontario</div>
+</div>
+</div>
+</section>
 <section id="project" aria-label="Project details">
 <button id="projectClose">CLOSE ✕</button>
 <div id="projectBody"></div>
@@ -314,7 +364,7 @@ gallery:[
 {src:'images/condo-natural-light.jpg',cap:'Natural light strategy'},
 {src:'images/condo-living-room.jpg',cap:'Living room design'}
 ]}},
-{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'04 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, how I work, and how to start a conversation. Contact details coming soon.'}
+{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'04 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
 ];
 
 /* ---------- ABOUT ME: the intro on the landing page, then one plaque per fun fact along the path ----------
@@ -2541,7 +2591,7 @@ const base=(from,to)=>{const n=Math.max(1,Math.round((to-from)*length/6));for(le
 const dets=dests.filter(d=>d.type!=='gazebo').sort((a,b)=>stops[a.i].t-stops[b.i].t);
 const tips={},depth={};
 let t0=0;
-const O=1.3;
+const O=1.0;
 dets.forEach(d=>{
 const tj=stops[d.i].t,ta=tj-7/length,tb=tj+7/length;
 base(t0,ta);
@@ -2591,14 +2641,15 @@ let a=-1,b=-1;
 for(let k=0;k<=N;k++){if(Math.hypot(WS[k].x-d.P.x,WS[k].z-d.P.z)<4.5){if(a<0)a=k;b=k;}}
 return [a/N,b/N];
 });
-return {curve:wc,length:Lw,w2b,b2w,stopT,depth,rng};
+const yawInfo=stops.map((st,i)=>{const d=dests[i];if(d.type==='gazebo')return null;const T=curve.getTangentAt(st.t);const ym=Math.atan2(-T.x,-T.z),yu=Math.atan2(-d.u.x,-d.u.z);return {m:ym,d:((yu-ym+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI};});
+return {curve:wc,length:Lw,w2b,b2w,stopT,depth,rng,yawInfo};
 })();
 {
 const sc=length/WALK.length,Lw=WALK.length;
 focus.forEach((f,i)=>{
 if(!f)return;
 if(i<stops.length){
-f.t=WALK.stopT[i];f.hold=1.5/Lw;
+f.t=WALK.stopT[i];f.hold=1.5/Lw;if(dests[i].type!=='gazebo')f.po=true;
 f.fade=(dests[i].type==='gazebo'?11:Math.max(10,(WALK.depth[i]||8)+3))/Lw;
 f.fadeAfter=(dests[i].type==='gazebo'?4:5)/Lw;
 }else{f.t=WALK.b2w(f.t);f.hold=(f.hold===undefined?.014:f.hold)*sc;f.fade=(f.fade===undefined?.05:f.fade)*sc;}
@@ -2652,7 +2703,7 @@ petals.geometry.attributes.position.needsUpdate=true;
 }
 
 if(typeof window!=='undefined')window.__park={spawn:wildSpawn,season:SEASON,stage:STAGE,count:()=>wild.length,dbg:()=>{const P=curve.getPointAt(wCurP),T=curve.getTangentAt(wCurP);return JSON.stringify({p:wCurP,len:length,dir:wDir,P:[P.x,P.z],T:[T.x,T.z]})+JSON.stringify(wild.map(a=>[a.kind,a.g.position.x.toFixed(1),a.g.position.y.toFixed(1),a.g.position.z.toFixed(1),a.state]))},face:(p)=>{const a=wLast;if(!a)return 0;const P=curve.getPointAt(p),T=curve.getTangentAt(p);return Math.atan2(-(a.g.position.x-P.x),-(a.g.position.z-P.z))-Math.atan2(-T.x,-T.z);}};
-return {curve:WALK.curve,length:WALK.length,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng};
+return {curve:WALK.curve,length:WALK.length,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng,yawInfo:WALK.yawInfo};
 }
 // </world>
 
@@ -2727,7 +2778,12 @@ projectEl.classList.add('open');
 projectEl.scrollTop=0;
 }
 function closeProject(){lightEl.classList.remove('open');projectEl.classList.remove('open');}
-const modalOpen=()=>indexEl.classList.contains('open')||projectEl.classList.contains('open');
+const sheetEls=[...document.querySelectorAll('.sheet')];
+const closeSheets=()=>sheetEls.forEach(x=>x.classList.remove('open'));
+sheetEls.forEach(x=>{x.querySelector('.sheetClose').addEventListener('click',closeSheets);x.addEventListener('click',e=>{if(e.target===x)closeSheets();});});
+$('resumeBtn').addEventListener('click',()=>{closeSheets();$('resume').classList.add('open');$('resume').scrollTop=0;});
+$('contactBtn').addEventListener('click',()=>{closeSheets();$('contact').classList.add('open');$('contact').scrollTop=0;});
+const modalOpen=()=>indexEl.classList.contains('open')||projectEl.classList.contains('open')||sheetEls.some(x=>x.classList.contains('open'));
 $('projectClose').addEventListener('click',closeProject);
 
 const showEl=$('showcase'),showEls=[];
@@ -2793,7 +2849,7 @@ listEl.appendChild(el);
 
 $('indexBtn').addEventListener('click',openIndex);
 $('indexClose').addEventListener('click',closeIndex);
-window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lightEl.classList.contains('open'))lightEl.classList.remove('open');else if(projectEl.classList.contains('open'))closeProject();else closeIndex();});
+window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheetEls.some(x=>x.classList.contains('open')))closeSheets();else if(lightEl.classList.contains('open'))lightEl.classList.remove('open');else if(projectEl.classList.contains('open'))closeProject();else closeIndex();});
 
 function fallback(reason){
 if(reason)window.__err&&window.__err(reason);
@@ -3049,11 +3105,20 @@ if(!dragging)look.yaw*=Math.exp(-dt*2.2);
 
 const P=world.curve.getPointAt(pos),T=world.curve.getTangentAt(pos);
 let yawT=Math.atan2(-T.x,-T.z),pitchF=0;
+/* inside a stop's side path the visitor keeps facing the stop, then backs out and turns gently at the junction */
+let stopW=0,stopI=-1;
+if(world.yawInfo)for(let i=0;i<STOPS.length;i++){
+const rg=world.rng[i],yi=world.yawInfo[i];
+if(!yi||pos<=rg[0]||pos>=rg[1])continue;
+const w=smooth(clamp(Math.min(pos-rg[0],rg[1]-pos)/(7/L),0,1));
+const e=Math.min(pos-rg[0],rg[1]-pos),wm=smooth(clamp(e/(3/L),0,1)),df=((yi.m-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+yawT=yawT+wm*df+w*yi.d;stopW=w;stopI=i;
+}
 {
 let wsum=0,dacc=0,pacc=0;
 const dA=(x,y)=>((y-x+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 for(const f of world.focus){
-if(!f)continue;
+if(!f||f.po)continue;
 const dd=pos-f.t,fd=(dd>0&&f.fadeAfter!==undefined)?f.fadeAfter:(f.fade!==undefined?f.fade:.05);
 const w=smooth(clamp(1-(Math.abs(dd)-(f.hold!==undefined?f.hold:.014))/fd,0,1));
 if(w<=0)continue;
@@ -3067,6 +3132,7 @@ const k=Math.min(1,wsum);
 yawT+=dacc/wsum*k*.94;
 pitchF=pacc/wsum*k*.6;
 }
+if(stopI>=0){const f=world.focus[stopI];if(f){const pp=Math.atan2(f.y-1.62,Math.hypot(f.x-P.x,f.z-P.z))*.6;pitchF=pitchF*(1-stopW)+pp*stopW;}}
 }
 yawS=yawS===null?yawT:angleLerp(yawS,yawT,1-Math.exp(-dt*5));
 
