@@ -135,6 +135,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pWrap h2{font:500 clamp(30px,4vw,44px)/1.05 var(--serif);margin:0 0 20px;color:#14261b}
 .pGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .pGallery figure{margin:0}
+.pGallery.one{grid-template-columns:1fr}
+.pPart{margin-top:64px}
+.pPart:first-of-type{margin-top:8px}
+.pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
+.pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
 .pGallery img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #3b332018;cursor:zoom-in;transition:transform .25s}
 .pGallery img:hover{transform:translateY(-3px)}
 .pGallery figcaption{font:13px/1.5 var(--sans);color:#5d6a60;margin-top:10px}
@@ -328,41 +333,32 @@ gallery:[
 {src:'images/hd-6-elevations.jpg',cap:'ID-2.1 · Interior elevations, north-south and east-west'},
 {src:'images/hd-7-millwork.jpg',cap:'ID-3 · Millwork detail: plan, elevation and section'}
 ]}},
-{t:.394,place:'lake',sign:'AUTOCAD',eyebrow:'02 — SKILL',title:'AutoCAD',
-text:'Precise, scaled drawings: floor plans, elevations and a lighting plan.',
+{t:.394,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
+text:'Digital drafting work is on its way. Check back soon.'},
+{t:.637,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
+text:'Bringing designs to life by hand and on screen: marker renderings and digital renderings.',
 project:{
-thumb:'images/condo-floorplan.jpg',
-hero:'images/condo-floorplan.jpg',heroFit:'contain',
-meta:[['SKILL','AutoCAD'],['SHOWN HERE','Floor plan, elevations, lighting plan'],['COURSE','INDE1009 — Interior Design Studio 1'],['SCHOOL','Georgian College']],
-lead:'AutoCAD turns the design into exact, scaled drawings. Here, a live-work condo is documented as a floor plan, two elevations and a lighting plan.',
-sections:[
-{h:'What I use it for',items:['Floor plans drawn to scale','Interior elevations','Lighting plans']},
-{h:'In these drawings',items:['Foyer, living room and pottery studio shown in the west elevation','Kitchen, plant wall and bedroom shown in the south elevation','A lighting plan that supports the plant wall and work areas']}
-],
+thumb:'images/rn-hand-1.jpg',
+hero:'images/rn-hand-1.jpg',heroPos:'50% 40%',
+parts:[
+{h:'Hand Rendering',sub:'Residential Condo Project',
+meta:[['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['MEDIUM','Marker rendering']],
+sections:[{h:'Project overview',full:true,text:"A live-work condominium designed to balance the client's everyday living needs with their pottery practice. The project explored how residential spaces could accommodate both personal living and a dedicated creative workspace within a compact condominium."}],
+one:true,
 gallery:[
-{src:'images/condo-floorplan.jpg',cap:'Floor plan'},
-{src:'images/condo-elevation-west.jpg',cap:'West elevation: foyer, living room and pottery studio'},
-{src:'images/condo-elevation-south.jpg',cap:'South elevation: kitchen, living room plant wall and bedroom'},
-{src:'images/condo-lighting-plan.jpg',cap:'Lighting plan'}
-]}},
-{t:.637,place:'fountain',sign:'MOOD & MATERIALS',eyebrow:'03 — SKILL',title:'Mood boards & materials',
-text:'Colour, texture and finish choices pulled together into one clear story.',
-project:{
-thumb:'images/tile-condo-moodboard.jpg',
-hero:'images/condo-moodboard.jpg',
-meta:[['SKILL','Concept and material selection'],['SHOWN HERE','Mood board, materials, furniture'],['COURSE','INDE1009 — Interior Design Studio 1'],['SCHOOL','Georgian College']],
-lead:'A design starts with a feeling. These boards gather colour, texture and finishes so every choice in the space points the same way: warm, natural and full of light.',
-sections:[
-{h:'What I use it for',items:['Mood boards that set the tone','Material and finish selections','Furniture and decor choices']},
-{h:'In these boards',items:['Neutral base with warm wood tones','Soft terracotta and green accents','Earthy, textured decor and accessories']}
-],
+{src:'images/rn-hand-1.jpg',cap:'Marker rendering, interior elevation'},
+{src:'images/rn-hand-2.jpg',cap:'Marker rendering, interior elevation'}
+]},
+{h:'Digital Rendering',sub:'Passive House | Residential Design',
+meta:[['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevation and Adobe Photoshop for Exterior Elevation']],
+sections:[{h:'Project overview',full:true,text:'A residential passive house designed for a family of four, with a secondary dwelling unit incorporated on the property. The project focused on creating a comfortable and functional home for the family while considering the needs of both the main residence and the additional living space.'}],
 gallery:[
-{src:'images/condo-moodboard.jpg',cap:'Mood board'},
-{src:'images/condo-materials.jpg',cap:'Materials and finishes'},
-{src:'images/condo-furniture.jpg',cap:'Furniture selections'},
-{src:'images/condo-nature-indoors.jpg',cap:'Bringing nature indoors'},
-{src:'images/condo-natural-light.jpg',cap:'Natural light strategy'},
-{src:'images/condo-living-room.jpg',cap:'Living room design'}
+{src:'images/rn-digital-1-exterior.jpg',cap:'Exterior elevation'},
+{src:'images/rn-digital-2-kitchen-living.jpg',cap:'Interior elevation: primary kitchen and living'},
+{src:'images/rn-digital-3-dining-entry-stairs.jpg',cap:'Interior elevation: primary dining, entry and stairs'},
+{src:'images/rn-digital-4-ensuite.jpg',cap:'Interior elevation: primary ensuite'},
+{src:'images/rn-digital-5-secondary-unit.jpg',cap:'Interior elevation: secondary unit'}
+]}
 ]}},
 {t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'04 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
 ];
@@ -2741,15 +2737,16 @@ if(pr.heroPos)hi.style.objectPosition=pr.heroPos;
 hero.appendChild(hi);
 const wrap=mk('div','pWrap');
 wrap.append(mk('div','eyebrow',s.eyebrow),mk('h1','',s.title));
-if(pr.meta){
+const block=(host,o)=>{
+if(o.meta){
 const m=mk('div','pMeta');
-pr.meta.forEach(x=>{const d=document.createElement('div');d.append(mk('b','',x[0]),document.createTextNode(x[1]));m.appendChild(d);});
-wrap.appendChild(m);
+o.meta.forEach(x=>{const d=document.createElement('div');d.append(mk('b','',x[0]),document.createTextNode(x[1]));m.appendChild(d);});
+host.appendChild(m);
 }
-if(pr.lead)wrap.appendChild(mk('p','pLead',pr.lead));
-if(pr.sections){
+if(o.lead)host.appendChild(mk('p','pLead',o.lead));
+if(o.sections){
 const cols=mk('div','pCols');
-pr.sections.forEach(sec=>{
+o.sections.forEach(sec=>{
 const d=document.createElement('div');
 if(sec.full)d.className='full';
 d.appendChild(mk('h3','',sec.h));
@@ -2759,11 +2756,11 @@ sec.items.forEach(t=>ul.appendChild(mk('li','',t)));
 d.appendChild(ul);}
 cols.appendChild(d);
 });
-wrap.appendChild(cols);
+host.appendChild(cols);
 }
-if(pr.gallery&&pr.gallery.length){
-const g=mk('div','pGallery');
-pr.gallery.forEach(it=>{
+if(o.gallery&&o.gallery.length){
+const g=mk('div','pGallery'+(o.one?' one':''));
+o.gallery.forEach(it=>{
 const f=document.createElement('figure');
 const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
@@ -2771,8 +2768,18 @@ im.addEventListener('click',()=>openLightbox(it.src,it.cap));
 f.append(im,mk('figcaption','',it.cap));
 g.appendChild(f);
 });
-wrap.appendChild(g);
+host.appendChild(g);
 }
+};
+if(pr.parts){
+pr.parts.forEach(pt=>{
+const sec=mk('div','pPart');
+sec.appendChild(mk('h2','pPartH',pt.h));
+if(pt.sub)sec.appendChild(mk('div','pSub',pt.sub));
+block(sec,pt);
+wrap.appendChild(sec);
+});
+}else block(wrap,pr);
 projectBody.append(hero,wrap);
 projectEl.classList.add('open');
 projectEl.scrollTop=0;
