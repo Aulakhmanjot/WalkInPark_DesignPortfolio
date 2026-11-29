@@ -136,6 +136,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .pGallery figure{margin:0}
 .pGallery.one{grid-template-columns:1fr}
+.pGallery.two{grid-template-columns:repeat(2,1fr);align-items:start}
+.pBanner{display:block;width:100%;height:auto;margin:0 0 34px}
+@media(max-width:640px){.pGallery.two{grid-template-columns:1fr}}
 .pPart{margin-top:64px}
 .pPart:first-of-type{margin-top:8px}
 .pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
@@ -349,15 +352,15 @@ gallery:[
 {src:'images/rn-hand-1.jpg',cap:'Marker rendering, interior elevation'},
 {src:'images/rn-hand-2.jpg',cap:'Marker rendering, interior elevation'}
 ]},
-{h:'Digital Rendering',sub:'Passive House | Residential Design',
+{h:'Digital Rendering',banner:'images/rn-digital-banner.jpg',two:true,sub:'Passive House | Residential Design',
 meta:[['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevation and Adobe Photoshop for Exterior Elevation']],
 sections:[{h:'Project overview',full:true,text:'A residential passive house designed for a family of four, with a secondary dwelling unit incorporated on the property. The project focused on creating a comfortable and functional home for the family while considering the needs of both the main residence and the additional living space.'}],
 gallery:[
-{src:'images/rn-digital-1-exterior.jpg',cap:'Exterior elevation'},
 {src:'images/rn-digital-2-kitchen-living.jpg',cap:'Interior elevation: primary kitchen and living'},
 {src:'images/rn-digital-3-dining-entry-stairs.jpg',cap:'Interior elevation: primary dining, entry and stairs'},
-{src:'images/rn-digital-4-ensuite.jpg',cap:'Interior elevation: primary ensuite'},
-{src:'images/rn-digital-5-secondary-unit.jpg',cap:'Interior elevation: secondary unit'}
+{src:'images/rn-digital-4-ensuite.jpg',cap:'Interior elevation: primary ensuite',w:'62%'},
+{src:'images/rn-digital-5-secondary-unit.jpg',cap:'Interior elevation: secondary unit'},
+{src:'images/rn-digital-1-exterior.jpg',cap:'Exterior elevation',span:true}
 ]}
 ]}},
 {t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'04 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
@@ -373,13 +376,10 @@ paras:[
 ],
 closing:'There is a little something around every corner. Come explore.'};
 const FACTS=[
-{t:.232,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
-{t:.313,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
-{t:.475,side:1,title:'Family & food',text:'I love spending time with family and making memories over good food.'},
-{t:.556,side:-1,title:'Game night',text:'I enjoy playing board games and have a slightly competitive side.'},
-{t:.718,side:1,title:'Hands-on maker',text:'I love trying new creative activities, from pottery to anything that lets me get hands-on and experiment.'},
-{t:.799,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'},
-{t:.880,side:1,title:'Home tells a story',text:'I believe a home should tell the story of the people living in it and reflect their personalities.'}
+{t:.270,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
+{t:.515,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
+{t:.720,side:1,title:'Hands-on maker',text:'I love trying new creative activities, from pottery to anything that lets me get hands-on and experiment.'},
+{t:.850,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
 ];
 
 /* ========================================================== */
@@ -1615,7 +1615,7 @@ signPost(sx,sz,Math.atan2(vx,vz),st.signTop||('SKILL 0'+(d.i+1)),st.sign||NAMES[
 clear.push({x:sx,z:sz,r:1.6});
 });
 
-/* ---------- the welcome board and the fun-fact plaques ---------- */
+/* ---------- plaques (the green boards are no longer used for fun facts) ---------- */
 const plaqueFocus=[];
 function plaque(t,side,top,main,big,off,hold,fade){
 const sp=sideSpot(Math.min(.995,t+.006),side,big?4.7:4.0),P=curve.getPointAt(t);
@@ -1634,7 +1634,7 @@ addCrown(sp.x+Math.cos(g.rotation.y)*1.5,.3,sp.z-Math.sin(g.rotation.y)*1.5,.55,
 clear.push({x:sp.x,z:sp.z,r:2.6});
 plaqueFocus.push({t,x:sp.x,y:hg+.12,z:sp.z,off,hold,fade});
 }
-(opts.facts||[]).forEach((f,i)=>plaque(f.t,f.side,'FUN FACT '+(i+1)+' OF '+opts.facts.length,f.title.toUpperCase(),false,.12,.014,.03));
+/* fun facts are corner pop-ups only; the green boards are kept for skills and important info */
 plaqueFocus.forEach(f=>focus.push(f));
 
 /* rocks, drawn as one batch */
@@ -2759,12 +2759,13 @@ cols.appendChild(d);
 host.appendChild(cols);
 }
 if(o.gallery&&o.gallery.length){
-const g=mk('div','pGallery'+(o.one?' one':''));
+const g=mk('div','pGallery'+(o.one?' one':'')+(o.two?' two':''));
 o.gallery.forEach(it=>{
 const f=document.createElement('figure');
 const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
 im.addEventListener('click',()=>openLightbox(it.src,it.cap));
+if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';
 f.append(im,mk('figcaption','',it.cap));
 g.appendChild(f);
 });
@@ -2774,6 +2775,7 @@ host.appendChild(g);
 if(pr.parts){
 pr.parts.forEach(pt=>{
 const sec=mk('div','pPart');
+if(pt.banner){const bn=document.createElement('img');bn.src=pt.banner;bn.alt='';bn.className='pBanner';bn.loading='lazy';bn.decoding='async';sec.appendChild(bn);}
 sec.appendChild(mk('h2','pPartH',pt.h));
 if(pt.sub)sec.appendChild(mk('div','pSub',pt.sub));
 block(sec,pt);
@@ -2948,7 +2950,7 @@ goTo=startJump;
 has3D=true;
 
 /* input */
-const WHEEL=.00009,DRAG=.0007,KEYSPEED=.02;
+const WHEEL=.00015,DRAG=.0011,KEYSPEED=.032;
 window.addEventListener('wheel',e=>{
 if(modalOpen())return;
 e.preventDefault();
