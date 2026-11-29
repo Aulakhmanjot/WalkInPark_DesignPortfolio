@@ -107,6 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pLead{max-width:720px;font-size:clamp(17px,2vw,20px);line-height:1.7;color:#2b4132;margin:0 0 34px}
 .pCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px 40px;margin-bottom:44px}
 .pCols h3{font:500 28px/1.1 var(--serif);margin:0 0 12px;color:#14261b}
+.pCols p{margin:0;font-size:15px;line-height:1.7;color:#3e4f43}
 .pCols ul{margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:#3e4f43}
 .pCols li{margin-bottom:6px}
 .pWrap h2{font:500 clamp(30px,4vw,44px)/1.05 var(--serif);margin:0 0 20px;color:#14261b}
@@ -261,15 +262,15 @@ text:'A collection of hand-drafted technical drawings showcasing traditional dra
 project:{
 thumb:'images/hd-4-furniture-plan.jpg',
 hero:'images/hd-4-furniture-plan.jpg',heroFit:'contain',
-meta:[['PROJECT','Live-Work Condo'],['TYPE','Residential'],['CLIENT','Pottery artist working from home'],['SPACE','Condominium']],
+meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['SPACE','Condominium']],
 lead:'A collection of hand-drafted technical drawings showcasing traditional drafting techniques and construction drawing conventions.',
 sections:[
-{h:'Project overview',items:['A construction drawing package for a residential condo designed for a pottery artist working from home','The technical drawings communicate the proposed design, the spatial layout and the construction details','Drawn by hand to show I can communicate design and construction information without software']},
-{h:'Project focus',items:['A functional living space that supports everyday residential needs','Room for a home-based pottery practice']},
-{h:'The drawing set',items:['Base plan with key plan','Partition plan with dimensions','Furniture plan','Base building section','Interior elevations (north-south and east-west)','Millwork detail: plan, elevation and section']}
+{h:'Project focus',text:'Designing a functional living space that accommodates both everyday residential needs and a home-based pottery practice.'},
+{h:'Project overview',text:'This construction drawing package was developed as part of a residential condo design project for a pottery artist working from home. It includes the technical drawings used to communicate the proposed design, spatial layout and construction details.'},
+{h:'The drawing set',items:['Cover sheet','Base plan with key plan','Partition plan with dimensions','Furniture plan','Base building section','Interior elevations (north-south and east-west)','Millwork detail: plan, elevation and section']}
 ],
 gallery:[
-{src:'images/hd-1-title-sheet.jpg',cap:'Title sheet and drawing index'},
+{src:'images/hd-1-title-sheet.jpg',cap:'Cover sheet'},
 {src:'images/hd-2-base-plan.jpg',cap:'ID-1 · Base plan with key plan'},
 {src:'images/hd-3-partition-plan.jpg',cap:'ID-1.1 · Partition plan with dimensions'},
 {src:'images/hd-4-furniture-plan.jpg',cap:'ID-1.2 · Furniture plan'},
@@ -1563,7 +1564,7 @@ else buildGazebo(d);
 const st=stops[d.i],T=curve.getTangentAt(st.t);
 let sx,sz,vx,vz;
 if(d.type==='gazebo'){const E=curve.getPointAt(1),TE=curve.getTangentAt(1);sx=E.x-TE.x*5-TE.z*3.6;sz=E.z-TE.z*5+TE.x*3.6;vx=-TE.x+TE.z*.3;vz=-TE.z-TE.x*.3;}
-else{sx=d.P.x+d.u.x*3.2-T.x*5.4;sz=d.P.z+d.u.z*3.2-T.z*5.4;vx=-T.x-d.u.x*.35;vz=-T.z-d.u.z*.35;}
+else{sx=d.P.x+d.u.x*3.4+T.x*5.6;sz=d.P.z+d.u.z*3.4+T.z*5.6;vx=-T.x-d.u.x*.35;vz=-T.z-d.u.z*.35;}
 signPost(sx,sz,Math.atan2(vx,vz),st.signTop||('SKILL 0'+(d.i+1)),st.sign||NAMES[d.type]);
 clear.push({x:sx,z:sz,r:1.6});
 });
@@ -2583,7 +2584,14 @@ const tp=tips[i];let best=1e9,bi=0;
 for(let k=0;k<=N;k++){const dx=WS[k].x-tp.x,dz=WS[k].z-tp.z,dd=dx*dx+dz*dz;if(dd<best){best=dd;bi=k;}}
 return bi/N;
 });
-return {curve:wc,length:Lw,w2b,b2w,stopT,depth};
+const rng=stops.map((s,i)=>{
+const d=dests[i];
+if(d.type==='gazebo')return [1-14/Lw,2];
+let a=-1,b=-1;
+for(let k=0;k<=N;k++){if(Math.hypot(WS[k].x-d.P.x,WS[k].z-d.P.z)<4.5){if(a<0)a=k;b=k;}}
+return [a/N,b/N];
+});
+return {curve:wc,length:Lw,w2b,b2w,stopT,depth,rng};
 })();
 {
 const sc=length/WALK.length,Lw=WALK.length;
@@ -2644,7 +2652,7 @@ petals.geometry.attributes.position.needsUpdate=true;
 }
 
 if(typeof window!=='undefined')window.__park={spawn:wildSpawn,season:SEASON,stage:STAGE,count:()=>wild.length,dbg:()=>{const P=curve.getPointAt(wCurP),T=curve.getTangentAt(wCurP);return JSON.stringify({p:wCurP,len:length,dir:wDir,P:[P.x,P.z],T:[T.x,T.z]})+JSON.stringify(wild.map(a=>[a.kind,a.g.position.x.toFixed(1),a.g.position.y.toFixed(1),a.g.position.z.toFixed(1),a.state]))},face:(p)=>{const a=wLast;if(!a)return 0;const P=curve.getPointAt(p),T=curve.getTangentAt(p);return Math.atan2(-(a.g.position.x-P.x),-(a.g.position.z-P.z))-Math.atan2(-T.x,-T.z);}};
-return {curve:WALK.curve,length:WALK.length,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w};
+return {curve:WALK.curve,length:WALK.length,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng};
 }
 // </world>
 
@@ -2693,9 +2701,11 @@ const cols=mk('div','pCols');
 pr.sections.forEach(sec=>{
 const d=document.createElement('div');
 d.appendChild(mk('h3','',sec.h));
-const ul=document.createElement('ul');
+if(sec.text)d.appendChild(mk('p','',sec.text));
+if(sec.items){const ul=document.createElement('ul');
 sec.items.forEach(t=>ul.appendChild(mk('li','',t)));
-d.appendChild(ul);cols.appendChild(d);
+d.appendChild(ul);}
+cols.appendChild(d);
 });
 wrap.appendChild(cols);
 }
@@ -2955,7 +2965,8 @@ barEl.style.transform='scaleX('+pos.toFixed(4)+')';
 let nearest=-1,nd=9;
 STOPS.forEach((s,i)=>{
 const d=Math.abs(pos-s.t);
-const a=clamp(1-(d-.02)/.03,0,1);
+const rg=world.rng&&world.rng[i];
+const a=rg?clamp(Math.min(pos-rg[0],rg[1]-pos)/.012,0,1):clamp(1-(d-.02)/.03,0,1);
 const sh=showEls[i],po=postFor[i];
 if(sh&&po){
 /* photos hanging on the lamp post fly in and grow into big tiles */
