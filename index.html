@@ -145,6 +145,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pBanner{display:block;width:100%;height:auto;margin:0 0 34px}
 @media(max-width:640px){.pGallery.two{grid-template-columns:1fr}}
 .pPart{margin-top:64px}
+.pPart.step{margin-top:44px}
+.pProc{margin-top:64px}
+.pStepH{font:400 clamp(24px,3vw,32px)/1.15 var(--serif);margin:0 0 20px;color:#14261b}
+.pAfter{margin-top:26px}
+.pAfter .pCols{margin-bottom:6px}
 .pPart:first-of-type{margin-top:8px}
 .pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
 .pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
@@ -322,7 +327,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
    t is no longer needed: the park places each stop along the walk automatically (keep them in order).
    A stop without a "project" just shows its text card (like the last one). */
 const STOPS=[
-{t:.2,place:'playground',sign:'HAND DRAFTING',eyebrow:'01 — SKILL',title:'Hand Drafting',
+{t:.15,place:'playground',sign:'HAND DRAFTING',eyebrow:'01 — SKILL',title:'Hand Drafting',
 text:'A collection of hand-drafted technical drawings showcasing traditional drafting techniques and construction drawing conventions.',
 project:{
 thumb:'images/hd-4-furniture-plan.jpg',
@@ -341,9 +346,9 @@ gallery:[
 {src:'images/hd-6-elevations.jpg',cap:'ID-2.1 · Interior elevations, north-south and east-west'},
 {src:'images/hd-7-millwork.jpg',cap:'ID-3 · Millwork detail: plan, elevation and section'}
 ]}},
-{t:.4,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
+{t:.33,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
 text:'Digital drafting work is on its way. Check back soon.'},
-{t:.6,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
+{t:.51,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
 text:'Bringing design ideas to life through hand and digital rendering techniques',
 project:{
 thumb:'images/rn-hand-1.jpg',
@@ -368,7 +373,32 @@ gallery:[
 {src:'images/rn-digital-1-exterior.jpg',cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
 ]}},
-{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'04 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
+{t:.69,place:'garden',sign:'SPACE PLANNING',eyebrow:'04 — SKILL',title:'Space Planning',
+text:'Developing functional layouts through zoning, adjacencies and circulation',
+project:{
+thumb:'images/sp-2-bubble-diagram-2.jpg',
+hero:'images/sp-4-final-floor-plan.jpg',heroFit:'contain',
+meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential Condominium'],['CLIENT','Pottery artist working from home']],
+sections:[
+{h:'Project focus',full:true,text:'Functional space planning, zoning and circulation.'},
+{h:'Project overview',full:true,text:"A live-work condominium designed to balance the client's everyday living needs with their pottery practice."}
+],
+partsTitle:'Spatial Planning Process',
+parts:[
+{h:'01. Adjacency and Zoning Studies',two:true,
+gallery:[
+{src:'images/sp-1-bubble-diagram-1.jpg',cap:'Bubble Diagram 01'},
+{src:'images/sp-2-bubble-diagram-2.jpg',cap:'Bubble Diagram 02'}
+],
+after:[{h:'Planning considerations',full:true,items:['Organizing spaces into public, semi-private and private zones.','Positioning the dining area near the kitchen.','Providing ensuite access from the bedroom.','Connecting the bedroom and workspace to the balcony.','Positioning frequently used areas near windows for natural light.']}]},
+{h:'02. Furniture Layout Exploration',one:true,
+gallery:[{src:'images/sp-3-furniture-cutout-study.jpg',cap:'Furniture Cutout Study'}],
+after:[{h:'Planning considerations',full:true,items:['Allowing adequate clearance around furniture.','Maintaining clear pathways between functional areas.','Selecting furniture arrangements that make efficient use of the available space.']}]},
+{h:'03. Final Floor Plan',one:true,
+gallery:[{src:'images/sp-4-final-floor-plan.jpg',cap:'Final Black and White Floor Plan'}],
+after:[{h:'Key design decisions',full:true,items:['Split-level workspace to create separation.','Dual-access ensuite for convenience.','Custom built-ins for integrated storage.','Floating and arched shelving for display.']}]}
+]}},
+{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'05 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
 ];
 
 /* ---------- ABOUT ME: the intro on the landing page, then one plaque per fun fact along the path ----------
@@ -381,10 +411,10 @@ paras:[
 ],
 closing:'There is a little something around every corner. Come explore.'};
 const FACTS=[
-{t:.3,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
-{t:.5,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
-{t:.72,side:1,title:'Hands-on maker',text:'I love trying new creative activities, from pottery to anything that lets me get hands-on and experiment.'},
-{t:.86,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
+{t:.24,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
+{t:.42,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
+{t:.60,side:1,title:'Hands-on maker',text:'I love trying new creative activities, from pottery to anything that lets me get hands-on and experiment.'},
+{t:.84,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
 ];
 
 /* ========================================================== */
@@ -907,7 +937,7 @@ return {x:p.x-tg.z*side*off,z:p.z+tg.x*side*off,px:p.x,pz:p.z};
 function L2W(cx,cz,th,lx,lz){return {x:cx+lx*Math.cos(th)+lz*Math.sin(th),z:cz-lx*Math.sin(th)+lz*Math.cos(th)};}
 
 /* ---------- the destinations: every project is a place in the park ---------- */
-const TYPES=['playground','lake','fountain','gazebo'];
+const TYPES=['playground','lake','fountain','garden','gazebo'];
 const dests=stops.map((st,i)=>{
 const type=st.place||TYPES[i%4];
 const P=curve.getPointAt(st.t);
@@ -916,12 +946,12 @@ if(type==='gazebo'){
 const E=curve.getPointAt(1),TE=curve.getTangentAt(1);
 x=E.x+TE.x*8.6;z=E.z+TE.z*8.6;fx=-TE.x;fz=-TE.z;
 }else{
-const side=type==='lake'?-1:1,off=type==='lake'?26:(type==='playground'?13.5:12.5);
+const side=(type==='lake'||type==='garden')?-1:1,off=type==='lake'?26:(type==='playground'?13.5:12.5);
 const sp=sideSpot(st.t,side,off);
 x=sp.x;z=sp.z;fx=P.x-x;fz=P.z-z;
 }
 const fl=Math.hypot(fx,fz)||1;
-return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,fountain:7.6,gazebo:8.4}[type]||8};
+return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,fountain:7.6,garden:6.9,gazebo:8.4}[type]||8};
 });
 const lake=dests.find(d=>d.type==='lake')||null;
 if(lake){lake.rx=22;lake.rz=17;}
@@ -1478,6 +1508,33 @@ focus[d.i]={t:stops[d.i].t,...(()=>{const w=W(d,-1.2,sh-3);return {x:w.x,z:w.z};
 /* ===================================================== */
 /* 3. THE FOUNTAIN GARDEN                                 */
 /* ===================================================== */
+
+function buildGarden(d){
+const g=destGroup(d);
+plaza(g,6.6,4.2);
+const wood=M.timberDk,H=2.7,S=2.3;
+for(const sx of [-1,1])for(const sz of [-1,1])box(g,.2,H,.2,wood,sx*S,H/2+.04,sz*S);
+for(const sz of [-1,1])box(g,2*S+1,.22,.2,wood,0,H+.12,sz*S);
+for(let k=-4;k<=4;k++)box(g,.1,.12,2*S+1.2,wood,k*.56,H+.3,0);
+for(const sx of [-1,1])box(g,.18,.18,2*S+1,wood,sx*S,H+.1,0);
+/* climbing greenery on the roof */
+for(const q of [[-1.3,-.9],[.9,-.4],[0,1.1],[1.7,1.2],[-1.6,.8]]){const w=W(d,q[0],q[1]);addCrown(w.x,H+.55,w.z,.9,.22,.55,lowPower?8:14,.36,pick(BUSH),.8);}
+/* a table to sit and plan at */
+cyl(g,.07,.07,.72,M.iron,0,.4,0,10);
+cyl(g,.78,.78,.06,M.timber,0,.78,0,24);
+for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;cyl(g,.2,.2,.45,M.timber,Math.sin(a)*1.35,.27,Math.cos(a)*1.35,12);}
+for(const a of [1.35,2.3,3.14,3.98,4.95]){bench(g,Math.sin(a)*5.5,.04,Math.cos(a)*5.5,a+Math.PI);}
+const stoneM=new THREE.MeshStandardMaterial({map:pathTex||null,color:0xe9e3d6,roughness:.85});
+for(const a of [.75,5.55]){
+const px=Math.sin(a)*5.7,pz=Math.cos(a)*5.7;
+cyl(g,.5,.46,.6,stoneM,px,.34,pz,14);
+cyl(g,.46,.46,.05,M.soil,px,.62,pz,14);
+const w=W(d,px,pz);
+patch(w.x,w.z,.38,9,pick(PINKS),pick(PINKS),.75);
+addCrown(w.x,.78,w.z,.35,.2,.35,lowPower?6:10,.3,pick(BUSH),.7);
+}
+focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
+}
 function buildFountain(d){
 const g=destGroup(d);
 plaza(g,6.6,3.9);
@@ -1606,11 +1663,12 @@ focus[d.i]={t:stops[d.i].t,x:d.x,y:2.0,z:d.z};
 }
 
 /* ---------- build the destinations and their signs ---------- */
-const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',fountain:'FOUNTAIN GARDEN',gazebo:'THE PAVILION'};
+const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',gazebo:'THE PAVILION'};
 dests.forEach(d=>{
 if(d.type==='playground')buildPlayground(d);
 else if(d.type==='lake')buildLake(d);
 else if(d.type==='fountain')buildFountain(d);
+else if(d.type==='garden')buildGarden(d);
 else buildGazebo(d);
 const st=stops[d.i],T=curve.getTangentAt(st.t);
 let sx,sz,vx,vz;
@@ -2599,7 +2657,7 @@ base(t0,ta);
 const P=d.P,T=curve.getTangentAt(tj),u=d.u;
 const dot=T.x*u.x+T.z*u.z;
 let nx=-T.x+u.x*dot,nz=-T.z+u.z*dot;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
-const Dp=Math.hypot(d.spurEnd.x-P.x,d.spurEnd.z-P.z),Dt=Dp+(d.type==='fountain'?2.2:0);
+const Dp=Math.hypot(d.spurEnd.x-P.x,d.spurEnd.z-P.z),Dt=Dp+((d.type==='fountain'||d.type==='garden')?2.2:0);
 const q=(s,l)=>[P.x+u.x*s+nx*l,P.z+u.z*s+nz*l];
 const A=(s,l)=>{const r=q(s,l);add(r[0],r[1]);};
 A(.9,3.6);A(3.6,O);
@@ -2746,16 +2804,9 @@ hero.appendChild(hi);
 }
 const wrap=mk('div','pWrap');
 wrap.append(mk('div','eyebrow',s.eyebrow),mk('h1','',s.title));
-const block=(host,o)=>{
-if(o.meta){
-const m=mk('div','pMeta');
-o.meta.forEach(x=>{const d=document.createElement('div');d.append(mk('b','',x[0]),document.createTextNode(x[1]));m.appendChild(d);});
-host.appendChild(m);
-}
-if(o.lead)host.appendChild(mk('p','pLead',o.lead));
-if(o.sections){
+const secs=(host,list)=>{
 const cols=mk('div','pCols');
-o.sections.forEach(sec=>{
+list.forEach(sec=>{
 const d=document.createElement('div');
 if(sec.full)d.className='full';
 d.appendChild(mk('h3','',sec.h));
@@ -2766,7 +2817,15 @@ d.appendChild(ul);}
 cols.appendChild(d);
 });
 host.appendChild(cols);
+};
+const block=(host,o)=>{
+if(o.meta){
+const m=mk('div','pMeta');
+o.meta.forEach(x=>{const d=document.createElement('div');d.append(mk('b','',x[0]),document.createTextNode(x[1]));m.appendChild(d);});
+host.appendChild(m);
 }
+if(o.lead)host.appendChild(mk('p','pLead',o.lead));
+if(o.sections)secs(host,o.sections);
 if(o.gallery&&o.gallery.length){
 const g=mk('div','pGallery'+(o.one?' one':'')+(o.two?' two':''));
 o.gallery.forEach(it=>{
@@ -2780,12 +2839,15 @@ g.appendChild(f);
 });
 host.appendChild(g);
 }
+if(o.after){const w=mk('div','pAfter');secs(w,o.after);host.appendChild(w);}
 };
 if(pr.parts){
+if(pr.meta||pr.sections)block(wrap,{meta:pr.meta,sections:pr.sections});
+if(pr.partsTitle)wrap.appendChild(mk('h2','pPartH pProc',pr.partsTitle));
 pr.parts.forEach(pt=>{
-const sec=mk('div','pPart');
+const sec=mk('div','pPart'+(pr.partsTitle?' step':''));
 if(pt.banner){const bn=document.createElement('img');bn.src=pt.banner;bn.alt='';bn.className='pBanner';bn.loading='lazy';bn.decoding='async';sec.appendChild(bn);}
-sec.appendChild(mk('h2','pPartH',pt.h));
+sec.appendChild(mk('h2',pr.partsTitle?'pStepH':'pPartH',pt.h));
 if(pt.sub)sec.appendChild(mk('div','pSub',pt.sub));
 block(sec,pt);
 wrap.appendChild(sec);
