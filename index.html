@@ -158,6 +158,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
 .pGallery img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #3b332018;cursor:zoom-in;transition:transform .25s}
 .pGallery img:hover{transform:translateY(-3px)}
+.pFigH{font:700 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 10px}
 .pGallery figcaption{font:13px/1.5 var(--sans);color:#5d6a60;margin-top:10px}
 #lightbox{position:fixed;inset:0;z-index:50;background:rgba(18,28,22,.93);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 #lightbox.open{display:flex}
@@ -404,8 +405,8 @@ after:[{h:'Key design decisions',full:true,items:['Split-level workspace to crea
 {t:.72,place:'kiosk',sign:'CONCEPT DEVELOPMENT',eyebrow:'05 — SKILL',title:'Concept Development',
 text:'Turning research and insight into a clear concept, brand identity and spatial design.',
 project:{
-thumb:'images/cd-final-exterior.jpg',
-hero:'images/cd-final-exterior.jpg',heroFit:'contain',
+thumb:'images/cd-logo.jpg',thumbFit:'contain',
+hero:'images/cd-final-cocreation.jpg',
 meta:[['PROJECT','Dor'],['PROJECT TYPE','Retail Design']],
 sections:[
 {h:'Project overview',full:true,text:'Dor is an experiential retail space centred on sustainable fashion, cultural identity and creative expression. It invites people to bring meaningful garments and reimagine them through collaborative design and co-creation. Rooted in culture and community, Dor transforms the traditional retail experience into a space for connection, creativity and intentional making.'}
@@ -413,33 +414,33 @@ sections:[
 parts:[
 {h:'01. Research & Analysis',two:true,
 gallery:[
-{src:'images/cd-horizon-scan.jpg',cap:'Horizon Scan',span:true},
-{src:'images/cd-empathy-map.jpg',cap:'Empathy Mapping'},
-{src:'images/cd-swoc.jpg',cap:'SWOC Analysis'},
-{src:'images/cd-positioning-1.jpg',cap:'Positioning Map 1',span:true},
-{src:'images/cd-positioning-2.jpg',cap:'Positioning Map 2',span:true}
+{src:'images/cd-horizon-scan.jpg',cap:'Horizon Scan',head:true,span:true},
+{src:'images/cd-empathy-map.jpg',cap:'Empathy Mapping',head:true},
+{src:'images/cd-swoc.jpg',cap:'SWOC Analysis',head:true},
+{src:'images/cd-positioning-1.jpg',cap:'Positioning Map 1',head:true,span:true},
+{src:'images/cd-positioning-2.jpg',cap:'Positioning Map 2',head:true,span:true}
 ],
 more:[
 {after:[{h:'Retail 360 Analysis: key insights',full:true,items:['Customer comfort and intuitive navigation','Visual environment and sensory experience','Experiential differentiation','Store identity and competitive positioning']}]},
 {two:true,gallery:[
-{src:'images/cd-key-trends.jpg',cap:'5 Key Trends'},
-{src:'images/cd-research-synthesis.jpg',cap:'Research Synthesis'}
+{src:'images/cd-key-trends.jpg',cap:'5 Key Trends',head:true},
+{src:'images/cd-research-synthesis.jpg',cap:'Research Synthesis',head:true}
 ]}
 ]},
 {h:'02. Concept',two:true,
 gallery:[
-{src:'images/cd-trends-themes.jpg',cap:'Trends and Themes Synthesis'},
-{src:'images/cd-golden-circle.jpg',cap:'The Golden Circle'}
+{src:'images/cd-trends-themes.jpg',cap:'Trends and Themes Synthesis',head:true},
+{src:'images/cd-golden-circle.jpg',cap:'The Golden Circle',head:true}
 ],
 after:[{h:'Positioning Statement – Dor',full:true,text:['The Cultural Identity Kitchen','Where Culture, Creativity and Community blend to craft personal fashion stories.','For individuals feeling disconnected from their cultural roots and creative self, Dor provides experiences that tie them to culture, identity and creative expression, so they can celebrate themselves and meaningful connections.','Unlike traditional retail stores, Dor designs intentional, restorative spaces that connect heritage, creativity and community.']}]},
 {h:'03. Brand Identity & Design Direction',one:true,
-gallery:[{src:'images/cd-logo.jpg',cap:'Dor Logo',w:'70%'}],
+gallery:[{src:'images/cd-logo.jpg',cap:'Dor Logo',head:true,w:'70%'}],
 after:[
 {h:'Brand Character: ROOTED',full:true,text:'Grounded in culture, identity and community.'},
 {h:'Core Values',full:true,items:['Cultural Heritage','Inclusive Connection','Community Co-Creation','Intergenerational Engagement','Reflection & Restoration','Creative Expression']}],
-more:[{one:true,gallery:[{src:'images/cd-inclusive-diagram.jpg',cap:'Inclusive Diagram',w:'55%'}]}]},
+more:[{one:true,gallery:[{src:'images/cd-inclusive-diagram.jpg',cap:'Inclusive Diagram',head:true,w:'55%'}]}]},
 {h:'04. Spatial Development',one:true,
-gallery:[{src:'images/cd-bubble-diagram.jpg',cap:'Bubble Diagram – Dor',w:'55%'}]},
+gallery:[{src:'images/cd-bubble-diagram.jpg',cap:'Bubble Diagram – Dor',head:true,w:'55%'}]},
 {h:'05. Final Design',two:true,
 gallery:[
 {src:'images/cd-final-floor-plan.jpg',cap:'Floor Plan: The layout is organized around a central co-creation zone, with surrounding spaces arranged to support clear circulation and a connected customer experience.',span:true},
@@ -2943,7 +2944,7 @@ const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
 im.addEventListener('click',()=>openLightbox(it.src,it.cap));
 if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';
-f.append(im,mk('figcaption','',it.cap));
+if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else f.append(im,mk('figcaption','',it.cap));
 g.appendChild(f);
 });
 host.appendChild(g);
@@ -2986,7 +2987,7 @@ const root=mk('div','show');
 const tiles=[];
 const ctr=document.createElement('button');ctr.type='button';ctr.className='skillPop';
 ctr.setAttribute('aria-label','Open '+s.title);
-const th=document.createElement('img');th.src=s.project.thumb||s.project.hero;th.alt='';th.decoding='async';
+const th=document.createElement('img');th.src=s.project.thumb||s.project.hero;th.alt='';th.decoding='async';if(s.project.thumbFit==='contain'){th.style.objectFit='contain';th.style.padding='14px 18px';th.style.background='#fff';}
 const tx=mk('div','spTx');
 tx.append(mk('div','eyebrow','SKILL '+String(i+1).padStart(2,'0')),mk('h2','',s.title),mk('p','',s.text),mk('span','spGo','SEE THE WORK \u2192'));
 ctr.append(th,tx);
