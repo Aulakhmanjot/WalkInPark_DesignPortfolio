@@ -117,10 +117,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pHero{width:100%;height:min(54vh,500px);background:#e9e3d6;overflow:hidden}
 .pHero img{width:100%;height:100%;display:block;object-fit:cover}
 .pHero.split{display:flex;gap:4px;height:min(46vh,420px);background:#f2ede2}
-.pHero.split .half{flex:1;position:relative;background:#faf7f0;display:flex;align-items:center;justify-content:center;padding:34px 22px 44px;min-width:0}
+.pHero.split .half{flex:1;position:relative;background:#faf7f0;display:flex;align-items:center;justify-content:center;padding:30px 22px;min-width:0}
 .pHero.split .half img{width:100%;height:100%;object-fit:contain}
 .halfTag{position:absolute;left:18px;bottom:14px;font:700 10.5px/1 var(--sans);letter-spacing:.24em;color:var(--sage)}
-@media(max-width:640px){.pHero.split{flex-direction:column;height:auto}.pHero.split .half{height:24vh;padding:18px 14px 34px}}
+@media(max-width:640px){.pHero.split{flex-direction:column;height:auto}.pHero.split .half{height:24vh;padding:16px 14px}}
 .pHero.contain{background:#fff}
 .pHero.contain img{object-fit:contain}
 .pWrap{max-width:1080px;margin:0 auto;padding:42px max(24px,5vw) 90px}
@@ -322,7 +322,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
    t is no longer needed: the park places each stop along the walk automatically (keep them in order).
    A stop without a "project" just shows its text card (like the last one). */
 const STOPS=[
-{t:.151,place:'playground',sign:'HAND DRAFTING',eyebrow:'01 — SKILL',title:'Hand Drafting',
+{t:.2,place:'playground',sign:'HAND DRAFTING',eyebrow:'01 — SKILL',title:'Hand Drafting',
 text:'A collection of hand-drafted technical drawings showcasing traditional drafting techniques and construction drawing conventions.',
 project:{
 thumb:'images/hd-4-furniture-plan.jpg',
@@ -341,13 +341,13 @@ gallery:[
 {src:'images/hd-6-elevations.jpg',cap:'ID-2.1 · Interior elevations, north-south and east-west'},
 {src:'images/hd-7-millwork.jpg',cap:'ID-3 · Millwork detail: plan, elevation and section'}
 ]}},
-{t:.394,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
+{t:.4,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
 text:'Digital drafting work is on its way. Check back soon.'},
-{t:.637,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
-text:'Bringing designs to life by hand and on screen: marker renderings and digital renderings.',
+{t:.6,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
+text:'Bringing design ideas to life through hand and digital rendering techniques',
 project:{
 thumb:'images/rn-hand-1.jpg',
-hero:'images/rn-hand-1.jpg',heroSplit:[{src:'images/rn-hand-1.jpg',label:'HAND RENDERING'},{src:'images/rn-digital-1-exterior.jpg',label:'DIGITAL RENDERING'}],
+hero:'images/rn-hand-1.jpg',heroSplit:[{src:'images/rn-hand-1.jpg',label:'HAND RENDERING'},{src:'images/rn-digital-2-kitchen-living.jpg',label:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)'}],
 parts:[
 {h:'Hand Rendering',sub:'Live-Work Condo',
 meta:[['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['MEDIUM','Marker rendering']],
@@ -381,10 +381,10 @@ paras:[
 ],
 closing:'There is a little something around every corner. Come explore.'};
 const FACTS=[
-{t:.270,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
-{t:.515,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
-{t:.720,side:1,title:'Hands-on maker',text:'I love trying new creative activities, from pottery to anything that lets me get hands-on and experiment.'},
-{t:.850,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
+{t:.3,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
+{t:.5,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
+{t:.72,side:1,title:'Hands-on maker',text:'I love trying new creative activities, from pottery to anything that lets me get hands-on and experiment.'},
+{t:.86,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
 ];
 
 /* ========================================================== */
@@ -888,7 +888,7 @@ return addMesh(g,new THREE.CylinderGeometry(r1,r0,h,seg||14),mat,x,y,z,0);
 }
 
 /* ---------- path ---------- */
-const curve=new THREE.CatmullRomCurve3(PATH_POINTS.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');
+const curve=new THREE.CatmullRomCurve3(PATH_POINTS.map(p=>new THREE.Vector3(p[0],0,24+(p[1]-24)*.62)),false,'centripetal');
 const length=curve.getLength();
 const SEG=Math.round(length/.4);
 const samples=curve.getSpacedPoints(SEG);
@@ -1752,7 +1752,7 @@ m.customProgramCacheKey=()=>'desat'+m.uuid;
 const barkMat=new THREE.MeshStandardMaterial({map:barkTexV||null,color:0xb8ab98,roughness:1});
 const spots=[];
 for(const f of forcedTrees)spots.push({x:f.x,z:f.z,y:gy(f.x,f.z),s:f.s,pine:false});
-for(const av of [[44,90,8.5],[112,152,8.5],[176,216,8.5]]){
+for(const av of [[27,56,6.5],[70,94,6.5],[109,134,6.5]]){
 for(let dd=av[0];dd<av[1];dd+=av[2])for(const side of [-1,1]){
 const s=sideSpot(dd/length+(side>0?.0:.008),side,5.7);
 if(inClear(s.x,s.z,.5)||nearStop(s.x,s.z,7))continue;
@@ -2738,7 +2738,7 @@ if(!pr)return;
 projectBody.textContent='';
 const hero=mk('div','pHero'+(pr.heroFit==='contain'?' contain':'')+(pr.heroSplit?' split':''));
 if(pr.heroSplit){
-pr.heroSplit.forEach(h=>{const d=mk('div','half');const im=document.createElement('img');im.src=h.src;im.alt=h.label;d.append(im,mk('span','halfTag',h.label));hero.appendChild(d);});
+pr.heroSplit.forEach(h=>{const d=mk('div','half');const im=document.createElement('img');im.src=h.src;im.alt=h.label;d.append(im);hero.appendChild(d);});
 }else{
 const hi=document.createElement('img');hi.src=pr.hero;hi.alt=s.title;
 if(pr.heroPos)hi.style.objectPosition=pr.heroPos;
