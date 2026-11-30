@@ -116,6 +116,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #projectClose{position:fixed;top:20px;right:max(20px,4vw);z-index:36;background:var(--ink);color:#fff;border:0;border-radius:30px;padding:10px 18px;font:600 12px var(--sans);letter-spacing:.14em}
 .pHero{width:100%;height:min(54vh,500px);background:#e9e3d6;overflow:hidden}
 .pHero img{width:100%;height:100%;display:block;object-fit:cover}
+.pHero.split{display:flex;gap:4px;height:min(46vh,420px);background:#f2ede2}
+.pHero.split .half{flex:1;position:relative;background:#faf7f0;display:flex;align-items:center;justify-content:center;padding:34px 22px 44px;min-width:0}
+.pHero.split .half img{width:100%;height:100%;object-fit:contain}
+.halfTag{position:absolute;left:18px;bottom:14px;font:700 10.5px/1 var(--sans);letter-spacing:.24em;color:var(--sage)}
+@media(max-width:640px){.pHero.split{flex-direction:column;height:auto}.pHero.split .half{height:24vh;padding:18px 14px 34px}}
 .pHero.contain{background:#fff}
 .pHero.contain img{object-fit:contain}
 .pWrap{max-width:1080px;margin:0 auto;padding:42px max(24px,5vw) 90px}
@@ -342,25 +347,25 @@ text:'Digital drafting work is on its way. Check back soon.'},
 text:'Bringing designs to life by hand and on screen: marker renderings and digital renderings.',
 project:{
 thumb:'images/rn-hand-1.jpg',
-hero:'images/rn-hand-1.jpg',heroPos:'50% 40%',
+hero:'images/rn-hand-1.jpg',heroSplit:[{src:'images/rn-hand-1.jpg',label:'HAND RENDERING'},{src:'images/rn-digital-1-exterior.jpg',label:'DIGITAL RENDERING'}],
 parts:[
-{h:'Hand Rendering',sub:'Residential Condo Project',
+{h:'Hand Rendering',sub:'Live-Work Condo',
 meta:[['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['MEDIUM','Marker rendering']],
 sections:[{h:'Project overview',full:true,text:"A live-work condominium designed to balance the client's everyday living needs with their pottery practice. The project explored how residential spaces could accommodate both personal living and a dedicated creative workspace within a compact condominium."}],
 one:true,
 gallery:[
-{src:'images/rn-hand-1.jpg',cap:'Marker rendering, interior elevation'},
-{src:'images/rn-hand-2.jpg',cap:'Marker rendering, interior elevation'}
+{src:'images/rn-hand-1.jpg',cap:'Interior Elevation 1: Foyer, Living Room and Pottery Studio'},
+{src:'images/rn-hand-2.jpg',cap:'Interior Elevation 2: Kitchen, Living Room and Bedroom'}
 ]},
-{h:'Digital Rendering',banner:'images/rn-digital-banner.jpg',two:true,sub:'Passive House | Residential Design',
-meta:[['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevation and Adobe Photoshop for Exterior Elevation']],
+{h:'Digital Rendering',two:true,sub:'Zado Residence',
+meta:[['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevations and Adobe Photoshop for Exterior Elevation']],
 sections:[{h:'Project overview',full:true,text:'A residential passive house designed for a family of four, with a secondary dwelling unit incorporated on the property. The project focused on creating a comfortable and functional home for the family while considering the needs of both the main residence and the additional living space.'}],
 gallery:[
-{src:'images/rn-digital-2-kitchen-living.jpg',cap:'Interior elevation: primary kitchen and living'},
-{src:'images/rn-digital-3-dining-entry-stairs.jpg',cap:'Interior elevation: primary dining, entry and stairs'},
-{src:'images/rn-digital-4-ensuite.jpg',cap:'Interior elevation: primary ensuite',w:'62%'},
-{src:'images/rn-digital-5-secondary-unit.jpg',cap:'Interior elevation: secondary unit'},
-{src:'images/rn-digital-1-exterior.jpg',cap:'Exterior elevation',span:true}
+{src:'images/rn-digital-2-kitchen-living.jpg',cap:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)'},
+{src:'images/rn-digital-3-dining-entry-stairs.jpg',cap:'Interior Elevation 2: Dining Room, Foyer and Stairs (Primary Unit)'},
+{src:'images/rn-digital-4-ensuite.jpg',cap:'Interior Elevation 3: Ensuite (Primary Unit)',w:'62%'},
+{src:'images/rn-digital-5-secondary-unit.jpg',cap:'Interior Elevation 4: Living Room and Kitchen (Secondary Unit)'},
+{src:'images/rn-digital-1-exterior.jpg',cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
 ]}},
 {t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'04 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
@@ -2731,10 +2736,14 @@ function openProject(i){
 const s=STOPS[i],pr=s&&s.project;
 if(!pr)return;
 projectBody.textContent='';
-const hero=mk('div','pHero'+(pr.heroFit==='contain'?' contain':''));
+const hero=mk('div','pHero'+(pr.heroFit==='contain'?' contain':'')+(pr.heroSplit?' split':''));
+if(pr.heroSplit){
+pr.heroSplit.forEach(h=>{const d=mk('div','half');const im=document.createElement('img');im.src=h.src;im.alt=h.label;d.append(im,mk('span','halfTag',h.label));hero.appendChild(d);});
+}else{
 const hi=document.createElement('img');hi.src=pr.hero;hi.alt=s.title;
 if(pr.heroPos)hi.style.objectPosition=pr.heroPos;
 hero.appendChild(hi);
+}
 const wrap=mk('div','pWrap');
 wrap.append(mk('div','eyebrow',s.eyebrow),mk('h1','',s.title));
 const block=(host,o)=>{
