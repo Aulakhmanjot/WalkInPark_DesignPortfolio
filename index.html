@@ -338,7 +338,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
    t is no longer needed: the park places each stop along the walk automatically (keep them in order).
    A stop without a "project" just shows its text card (like the last one). */
 const STOPS=[
-{t:.12,place:'playground',sign:'HAND DRAFTING',eyebrow:'01 — SKILL',title:'Hand Drafting',
+{t:.105,place:'playground',sign:'HAND DRAFTING',eyebrow:'01 — SKILL',title:'Hand Drafting',
 text:'A collection of hand-drafted technical drawings showcasing traditional drafting techniques and construction drawing conventions.',
 project:{
 thumb:'images/hd-4-furniture-plan.jpg',
@@ -357,9 +357,9 @@ gallery:[
 {src:'images/hd-6-elevations.jpg',cap:'ID-2.1 · Interior elevations, north-south and east-west'},
 {src:'images/hd-7-millwork.jpg',cap:'ID-3 · Millwork detail: plan, elevation and section'}
 ]}},
-{t:.27,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
+{t:.235,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
 text:'Digital drafting work is on its way. Check back soon.'},
-{t:.42,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
+{t:.365,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
 text:'Bringing design ideas to life through hand and digital rendering techniques',
 project:{
 thumb:'images/rn-hand-1.jpg',
@@ -384,7 +384,7 @@ gallery:[
 {src:'images/rn-digital-1-exterior.jpg',cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
 ]}},
-{t:.57,place:'garden',sign:'SPACE PLANNING',eyebrow:'04 — SKILL',title:'Space Planning',
+{t:.495,place:'garden',sign:'SPACE PLANNING',eyebrow:'04 — SKILL',title:'Space Planning',
 text:'Developing functional layouts through zoning, adjacencies and circulation',
 project:{
 thumb:'images/sp-2-bubble-diagram-2.jpg',
@@ -409,7 +409,7 @@ after:[{h:'Planning considerations',full:true,items:['Allowing adequate clearanc
 gallery:[{src:'images/sp-4-final-floor-plan.jpg',cap:'Final Furniture Plan'}],
 after:[{h:'Key design decisions',full:true,items:['Split-level workspace to create separation.','Dual-access ensuite for convenience.','Custom built-ins for integrated storage.','Floating and arched shelving for display.']}]}
 ]}},
-{t:.72,place:'kiosk',sign:'CONCEPT DEVELOPMENT',eyebrow:'05 — SKILL',title:'Concept Development',
+{t:.625,place:'kiosk',sign:'CONCEPT DEVELOPMENT',eyebrow:'05 — SKILL',title:'Concept Development',
 text:'Turning research and insight into a clear concept, brand identity and spatial design.',
 project:{
 thumb:'images/cd-logo.jpg',thumbFit:'contain',
@@ -458,7 +458,23 @@ gallery:[
 {src:'images/cd-final-packaging.jpg',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',w:'64%'}
 ]}
 ]}},
-{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'06 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
+{t:.755,place:'stage',sign:'COMMUNICATION & PRESENTATION',eyebrow:'06 — SKILL',title:'Communication & Presentation',
+text:'Hosting events, introducing speakers and engaging audiences.',
+project:{
+thumb:'images/dsc05691.jpg',
+hero:'images/dsc05691.jpg',
+meta:[['PROJECT','Credentials Matter by ARIDO North'],['PROJECT TYPE','Event Organization & Hosting'],['ROLE','Professional Panel Moderator']],
+sections:[
+{h:'Project overview',full:true,text:'As part of this project, we organized and hosted the Credentials Matter event, organized by ARIDO North in partnership with Georgian College. My role involved hosting the evening, introducing the speakers and moderating the panel discussion by asking thoughtful, engaging questions and guiding the conversation.'}
+],
+two:true,
+gallery:[
+{src:'images/dsc05693.jpg'},
+{src:'images/dsc05698.jpg'},
+{src:'images/dsc05710.jpg'},
+{src:'images/img_7230.jpg'}
+]}},
+{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'07 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
 ];
 
 /* ---------- ABOUT ME: the intro on the landing page, then one plaque per fun fact along the path ----------
@@ -997,7 +1013,7 @@ return {x:p.x-tg.z*side*off,z:p.z+tg.x*side*off,px:p.x,pz:p.z};
 function L2W(cx,cz,th,lx,lz){return {x:cx+lx*Math.cos(th)+lz*Math.sin(th),z:cz-lx*Math.sin(th)+lz*Math.cos(th)};}
 
 /* ---------- the destinations: every project is a place in the park ---------- */
-const TYPES=['playground','lake','fountain','garden','kiosk','gazebo'];
+const TYPES=['playground','lake','fountain','garden','kiosk','stage','gazebo'];
 const dests=stops.map((st,i)=>{
 const type=st.place||TYPES[i%4];
 const P=curve.getPointAt(st.t);
@@ -1006,12 +1022,12 @@ if(type==='gazebo'){
 const E=curve.getPointAt(1),TE=curve.getTangentAt(1);
 x=E.x+TE.x*8.6;z=E.z+TE.z*8.6;fx=-TE.x;fz=-TE.z;
 }else{
-const side=(type==='lake'||type==='garden')?-1:1,off=type==='lake'?26:(type==='playground'?13.5:12.5);
+const side=(type==='lake'||type==='garden'||type==='stage')?-1:1,off=type==='lake'?26:(type==='playground'?13.5:12.5);
 const sp=sideSpot(st.t,side,off);
 x=sp.x;z=sp.z;fx=P.x-x;fz=P.z-z;
 }
 const fl=Math.hypot(fx,fz)||1;
-return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,fountain:7.6,garden:6.9,kiosk:7.6,gazebo:8.4}[type]||8};
+return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,fountain:7.6,garden:6.9,kiosk:7.6,stage:7.6,gazebo:8.4}[type]||8};
 });
 const lake=dests.find(d=>d.type==='lake')||null;
 if(lake){lake.rx=22;lake.rz=17;}
@@ -1596,6 +1612,42 @@ addCrown(w.x,.78,w.z,.35,.2,.35,lowPower?6:10,.3,pick(BUSH),.7);
 }
 focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
 }
+function buildStage(d){
+const g=destGroup(d);
+plaza(g,6.8,4.4);
+const dark=new THREE.MeshStandardMaterial({color:0x4a4640,roughness:.9});
+const wood=new THREE.MeshStandardMaterial({color:0xb08a5c,roughness:.85});
+const chairM=new THREE.MeshStandardMaterial({color:0x2d2b29,roughness:.7});
+const grey=new THREE.MeshStandardMaterial({color:0x8d9096,roughness:.7});
+/* stage platform + steps */
+box(g,7.6,.3,3.4,wood,0,.19,-1.6);
+box(g,7.7,.06,3.5,dark,0,.35,-1.6);
+for(const k of [0,1])box(g,1.8,.15,.4,wood,0,.08+k*.15,.4+(1-k)*.25);
+/* patterned screen backdrop */
+let bt=null;
+try{const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+const gr=x.createLinearGradient(0,0,512,160);gr.addColorStop(0,'#2f4ff0');gr.addColorStop(1,'#5a7bff');x.fillStyle=gr;x.fillRect(0,0,512,160);
+x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=3;for(let i=-4;i<20;i++){for(let j=0;j<5;j++){x.beginPath();x.arc(i*32+(j%2)*16,j*36,22,0,Math.PI);x.stroke();}}
+x.fillStyle='#ffffff';x.font='700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Credentials Matter',256,70);
+x.font='600 18px Georgia,serif';x.fillStyle='#dfe6ff';x.fillText('ARIDO North',256,106);
+bt=new THREE.CanvasTexture(c);bt.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.0),new THREE.MeshStandardMaterial({map:bt,color:bt?0xffffff:0x3555e8,roughness:.5,emissive:0x1a2a90,emissiveIntensity:.35}));
+scr.position.set(0,2.5,-3.2);g.add(scr);
+box(g,6.6,2.2,.12,dark,0,2.5,-3.28);
+for(const s of [-1,1])box(g,.12,2.6,.12,M.timberDk,s*3.4,1.5,-3.2);
+/* panel chairs */
+const arm=(x,z,ry)=>{box(g,.85,.4,.8,chairM,x,.62,z,ry);box(g,.85,.7,.2,chairM,x+Math.sin(ry)*-.3*-1,.97,z-Math.cos(ry)*.36,ry);for(const s of [-1,1])box(g,.14,.28,.7,chairM,x+Math.cos(ry)*s*.5,.88,z-Math.sin(ry)*s*.5,ry);};
+for(const x of [-2.9,-1.65,-.4,.85])arm(x,-1.2,0);
+arm(2.35,-1.2,-1.1);
+box(g,.5,.05,.5,grey,-.9,.84,-.2);cyl(g,.04,.04,.4,M.iron,-.9,.6,-.2,6);
+/* microphone stand */
+cyl(g,.02,.02,1.4,M.iron,3.2,1.05,-.4,6);cyl(g,.18,.18,.03,M.iron,3.2,.38,-.4,12);
+/* audience */
+for(const r of [0,1,2]){const n=5+r;for(let k=0;k<n;k++){const a=(k/(n-1)-.5)*1.5,R=3.0+r*1.15,x=Math.sin(a)*R,z=3.1-Math.cos(a)*R+r*.95;
+box(g,.46,.05,.46,grey,x,.5,z,Math.PI+a);box(g,.46,.5,.05,grey,x+Math.sin(a)*-.22*-1,.78,z+Math.cos(a)*-.22*-1+0,Math.PI+a);for(const q of [[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])box(g,.04,.5,.04,M.iron,x+q[0],.25,z+q[1]);}}
+for(const s of [-1,1]){const w=W(d,s*5.2,1.2);addCrown(w.x,.9,w.z,.5,.3,.5,lowPower?6:10,.35,pick(BUSH),.6);}
+focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
+}
 function buildKiosk(d){
 const g=destGroup(d);
 plaza(g,6.8,4.4);
@@ -1780,7 +1832,7 @@ focus[d.i]={t:stops[d.i].t,x:d.x,y:2.0,z:d.z};
 }
 
 /* ---------- build the destinations and their signs ---------- */
-const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',gazebo:'THE PAVILION'};
+const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',gazebo:'THE PAVILION'};
 const signPos=[];
 dests.forEach(d=>{
 if(d.type==='playground')buildPlayground(d);
@@ -1788,6 +1840,7 @@ else if(d.type==='lake')buildLake(d);
 else if(d.type==='fountain')buildFountain(d);
 else if(d.type==='garden')buildGarden(d);
 else if(d.type==='kiosk')buildKiosk(d);
+else if(d.type==='stage')buildStage(d);
 else buildGazebo(d);
 const st=stops[d.i],T=curve.getTangentAt(st.t);
 let sx,sz,vx,vz;
@@ -2777,7 +2830,7 @@ base(t0,ta);
 const P=d.P,T=curve.getTangentAt(tj),u=d.u;
 const dot=T.x*u.x+T.z*u.z;
 let nx=-T.x+u.x*dot,nz=-T.z+u.z*dot;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
-const Dp=Math.hypot(d.spurEnd.x-P.x,d.spurEnd.z-P.z),Dt=Dp+((d.type==='fountain'||d.type==='garden'||d.type==='kiosk')?2.2:0);
+const Dp=Math.hypot(d.spurEnd.x-P.x,d.spurEnd.z-P.z),Dt=Dp+((d.type==='fountain'||d.type==='garden'||d.type==='kiosk'||d.type==='stage')?2.2:0);
 const q=(s,l)=>[P.x+u.x*s+nx*l,P.z+u.z*s+nz*l];
 const A=(s,l)=>{const r=q(s,l);add(r[0],r[1]);};
 A(.9,3.6);A(3.6,O);
@@ -2886,7 +2939,8 @@ for(const q of [[0,.12,0,.07],[.05,.09,.02,.05],[-.05,.1,-.02,.055],[0,.17,.01,.
 plant.position.set(0,1.0,.34);rig.add(plant);plant.visible=false;
 const pot=new THREE.Group();part(pot,new THREE.CylinderGeometry(.06,.075,.13,14),mk(0xb5643a,.9),0,0,0);part(pot,new THREE.CylinderGeometry(.045,.045,.02,14),mk(0x7a3f22),0,.06,0);
 pot.position.set(0,1.0,.33);rig.add(pot);pot.visible=false;
-const PR={cup,cone,laptop,plant,pot};
+const mic=new THREE.Group();part(mic,new THREE.CylinderGeometry(.014,.016,.15,8),mk(0x222222,.4),0,.03,0);part(mic,new THREE.SphereGeometry(.03,10,8),mk(0x444444,.4),0,.12,0);mic.position.set(0,0,.03);aR.hand.add(mic);mic.visible=false;
+const PR={cup,cone,laptop,plant,pot,mic};
 /* poses (everything is driven by scroll: t is scroll-distance, never the clock) */
 const KEYS=['sp','hd','hdy','shLx','shLz','shRx','shRz','elLx','elRx','elRz','hpL','hpR','knL','knR'];
 const cur={};KEYS.forEach(k=>cur[k]=0);
@@ -2900,6 +2954,7 @@ case 'sit':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shLx=p.shRx=-.5;p.elLx=p.elRx=-1.0
 case 'slide':p.hpL=p.hpR=-1.35;p.knL=p.knR=.15;p.shLx=p.shRx=-2.6;p.shLz=.5;p.shRz=-.5;p.elLx=p.elRx=-.1;p.sp=-.1;break;
 case 'climb':p.hpL=-.9*Math.max(0,s);p.hpR=-.9*Math.max(0,-s);p.knL=1.1*Math.max(0,s);p.knR=1.1*Math.max(0,-s);p.shLx=-2.2+s*.3;p.shRx=-2.2-s*.3;p.elLx=p.elRx=-.2;p.sp=.12;break;
 case 'point':p.shRx=-1.5;p.shRz=-.12;p.elRx=-.08;p.hd=-.02;break;
+case 'mic':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shRx=-1.25;p.elRx=-1.7;p.shLx=-.5;p.elLx=-1.0;p.hd=-.04;break;
 case 'reach':p.shRx=-1.5;p.elRx=-.3;break;
 case 'lick':p.shRx=-.9-.5*m;p.elRx=-1.3-.7*m;p.hd=.06;p.shLx=-.1;break;
 case 'chai':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shRx=-.8-.4*m;p.elRx=-1.3-.6*m;p.shLx=-.5;p.elLx=-1.0;break;
@@ -2981,6 +3036,9 @@ stopActs.push({zone,in:.4,out:.2,say:'Ice cream break!',fact:FB('Plant collector
 const toC=Math.atan2(n.x,n.z),toCam=Math.atan2(-u.x,-u.z),a=prog<.5;
 return {x:A.x,z:A.z,yaw:a?toC:toCam,pose:a?'reach':'lick',props:a?[]:['cone']};
 }});
+}else if(d.type==='stage'){
+const w=W(d,2.35,-1.25),yaw=d.th-1.1;
+stopActs.push({zone,in:.4,out:.2,say:'Moderating the panel',at:()=>({x:w.x,z:w.z,yaw,hy:.93+gy(w.x,w.z),pose:'mic',props:['mic']})});
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z),b=benchAt(bpx,bpz,yaw);
 stopActs.push({zone,in:.4,out:.2,say:'Time to plan the space',fact:FB('From IT to interiors'),fp:.5,at:()=>({x:b.x,z:b.z,yaw,hy:hipsOn(b.x,b.z),pose:'laptop',props:['laptop']})});
