@@ -3502,9 +3502,9 @@ world.posts.forEach(p=>{postFor[p.stopIndex]=p;});
 const _v=new THREE.Vector3();
 const TILE_FX=[[-80,-40,-3],[80,-40,2.5],[-80,50,2],[80,50,-2.5]];
 function updateUI(){
-const ia=1-clamp((pos-.008)/.05,0,1);
+const ia=1-clamp((pos-.004)/.026,0,1);
 introEl.style.opacity=ia;
-introEl.style.transform='translateX(-50%) translateY('+(-pos*900).toFixed(1)+'px)';
+introEl.style.transform='translateX(-50%) translateY('+(-pos*1800).toFixed(1)+'px)';
 introEl.style.visibility=ia>.01?'visible':'hidden';
 hintEl.classList.toggle('hide',pos>.02);
 restartEl.classList.toggle('show',pos>.99);
