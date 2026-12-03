@@ -166,12 +166,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
 .pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
 .pGallery img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #3b332018;cursor:zoom-in;transition:transform .25s}
+.pGallery img.fit{aspect-ratio:3/2;object-fit:contain}
+.pGallery img.bare{background:transparent;box-shadow:none}
+.pGallery figcaption b{color:#2f3d33}
 .pGallery img:hover{transform:translateY(-3px)}
 .pFigH{font:700 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 10px}
 .pGallery figcaption{font:13px/1.5 var(--sans);color:#5d6a60;margin-top:10px}
 #lightbox{position:fixed;inset:0;z-index:50;background:rgba(18,28,22,.93);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 #lightbox.open{display:flex}
 #lightbox img{max-width:94vw;max-height:84vh;object-fit:contain;background:#fff}
+#lightbox img.bare{background:transparent}
 #lightbox p{color:#fff;font:14px/1.5 var(--sans);margin:14px 0 0;text-align:center;max-width:760px}
 
 #loader{position:fixed;inset:0;z-index:40;background:#e4efe0;display:flex;align-items:center;justify-content:center;font:600 11px var(--sans);letter-spacing:.3em;color:var(--ink);transition:opacity .9s,visibility .9s}
@@ -441,7 +445,7 @@ gallery:[
 ],
 after:[{h:'Positioning Statement – Dor',full:true,text:['The Cultural Identity Kitchen','Where Culture, Creativity and Community blend to craft personal fashion stories.','For individuals feeling disconnected from their cultural roots and creative self, Dor provides experiences that tie them to culture, identity and creative expression, so they can celebrate themselves and meaningful connections.','Unlike traditional retail stores, Dor designs intentional, restorative spaces that connect heritage, creativity and community.']}]},
 {h:'03. Brand Identity & Design Direction',one:true,
-gallery:[{src:'images/cd-logo.png',w:'70%'}],
+gallery:[{src:'images/cd-logo.png',w:'70%',bare:true}],
 after:[
 {h:'Brand Character: ROOTED',full:true,text:'Grounded in culture, identity and community.'},
 {h:'Core Values',full:true,items:['Cultural Heritage','Inclusive Connection','Community Co-Creation','Intergenerational Engagement','Reflection & Restoration','Creative Expression']}],
@@ -455,7 +459,7 @@ gallery:[
 {src:'images/cd-final-cocreation.jpg',cap:'Co-creation Zone: A collaborative workspace where customers can rework meaningful garments into contemporary pieces through hands-on design.'},
 {src:'images/cd-final-retail-cafe.jpg',cap:'Retail and Café: A retail display experience showcasing reimagined garments, with an integrated café that encourages connection and community.'},
 {src:'images/cd-final-lounge.jpg',cap:'Lounge Area: A lounge featuring a water fountain, greenery and low seating to create a calming, grounded atmosphere for relaxation and connection.'},
-{src:'images/cd-final-packaging.jpg',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',w:'64%'}
+{src:'images/cd-final-packaging.jpg',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',fit:true}
 ]}
 ]}},
 {t:.755,place:'stage',sign:'EVENT HOSTING & PANEL MODERATION',eyebrow:'06 — SKILL',title:'Event Hosting & Panel Moderation',
@@ -3053,7 +3057,8 @@ dests.forEach((d,i)=>{
 if(!stops[i].project)return;
 const r=()=>WALK.rng[i][0];
 acts.push({zone:()=>[r()-2/Lw-.016,r()-.0015],in:.35,out:.35,at:(prog,pw,camPosG)=>{
-const q=WALK.curve.getPointAt(Math.min(1,pw+5/Lw)),sg=signPos[i];
+const q0=WALK.curve.getPointAt(Math.min(1,pw+5/Lw)),sg=signPos[i];
+const q={x:q0.x+(sg.x-q0.x)*.38,z:q0.z+(sg.z-q0.z)*.38};
 const bY=Math.atan2(sg.x-q.x,sg.z-q.z),cY=Math.atan2(camPosG.x-q.x,camPosG.z-q.z),sgn=dA(bY,cY)>=0?1:-1;
 const dd=Math.hypot(sg.x-q.x,sg.z-q.z)||1;
 return {x:q.x,z:q.z,yaw:bY+sgn*.95,pose:'stand',pdir:{x:(sg.x-q.x)/dd,y:.28,z:(sg.z-q.z)/dd},props:[]};
@@ -3182,7 +3187,8 @@ function closeIndex(){indexEl.classList.remove('open');}
 const projectEl=$('project'),projectBody=$('projectBody'),lightEl=$('lightbox');
 const mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 
-function openLightbox(src,cap){
+function openLightbox(src,cap,bare){
+lightEl.querySelector('img').classList.toggle('bare',!!bare);
 lightEl.querySelector('img').src=src;
 lightEl.querySelector('img').alt=cap||'';
 lightEl.querySelector('p').textContent=cap||'';
@@ -3232,9 +3238,10 @@ o.gallery.forEach(it=>{
 const f=document.createElement('figure');
 const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
-im.addEventListener('click',()=>openLightbox(it.src,it.cap));
+if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');
+im.addEventListener('click',()=>openLightbox(it.src,it.cap,it.bare));
 if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';
-if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else f.append(im,mk('figcaption','',it.cap));
+if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
 g.appendChild(f);
 });
 host.appendChild(g);
