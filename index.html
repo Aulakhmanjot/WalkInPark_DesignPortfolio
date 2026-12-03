@@ -38,6 +38,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dlBtn:hover{background:#3b5a46}
 .rPages{margin:30px 0 34px;display:flex;flex-direction:column;gap:26px}
 .rPages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 14px 44px #3b332026}
+.aboutWrap{text-align:left}
+.abPhoto{display:block;width:clamp(120px,18vw,168px);height:clamp(120px,18vw,168px);border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid #fff;box-shadow:0 10px 30px #3b332030;margin:0 0 22px}
+.aboutWrap h2{font:500 clamp(24px,3vw,30px)/1.2 var(--serif);margin:34px 0 10px;color:#14261b}
+.aboutWrap p{font-size:16.5px;line-height:1.75;color:#3d4d41;margin:0 0 1em}
+.abVals{display:grid;gap:12px}
+.abVals div{background:#faf7f0;padding:18px 22px;box-shadow:0 10px 30px #3b332012}
+.abVals h3{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 8px}
+.abVals p{margin:0;font-size:15.5px;line-height:1.65}
+.abPlant{display:block;width:100%;max-width:440px;height:auto;margin:22px 0 0;box-shadow:0 12px 36px #3b332020}
+.msgForm{margin-top:34px;display:grid;gap:14px;position:relative}
+.msgForm h2{font:500 28px/1.2 var(--serif);margin:0;color:#14261b}
+.msgForm label{display:grid;gap:6px;font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage)}
+.msgForm input[type=text],.msgForm input[type=email],.msgForm textarea{font:400 16px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:#14261b;background:#faf7f0;border:1px solid #24372c30;border-radius:4px;padding:13px 14px;width:100%;box-sizing:border-box;resize:vertical}
+.msgForm input:focus,.msgForm textarea:focus{outline:2px solid var(--sage);outline-offset:1px;background:#fff}
+.msgForm .dlBtn{justify-self:start;border:0;cursor:pointer;font-family:var(--sans)}
+.msgForm .dlBtn[disabled]{opacity:.6;cursor:wait}
+.msgStatus{margin:0;font-size:15px;line-height:1.5;color:#3d4d41;min-height:1.5em}
+.msgStatus.err{color:#9a3b2b}
 .cList{display:grid;gap:14px;margin-top:8px}
 .cList a,.cList div{display:block;background:#faf7f0;padding:22px 26px;text-decoration:none;color:#14261b;font:500 22px/1.3 var(--serif);box-shadow:0 12px 40px #3b332014;transition:background .2s,transform .2s;overflow-wrap:anywhere}
 .cList a:hover{background:#fff;transform:translateY(-2px)}
@@ -267,6 +285,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <button id="seasonBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose the season of the park"><i class="dot"></i><span id="seasonLbl">SEASON</span><span class="auto" id="seasonAuto"></span><span class="car">&#9662;</span></button>
 <div id="seasonMenu" role="menu" aria-label="Season" hidden></div>
 </div>
+<button class="tbBtn" id="aboutBtn" type="button" aria-label="About me">ABOUT ME</button>
 <button class="tbBtn" id="resumeBtn" type="button" aria-label="Open my resume">RESUME</button>
 <button class="tbBtn" id="contactBtn" type="button" aria-label="Contact me">CONTACT</button>
 <button id="indexBtn" aria-label="Open the project index">INDEX</button>
@@ -296,6 +315,31 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <div id="indexList"></div>
 </section>
 
+<section id="aboutme" class="sheet" aria-label="About me">
+<button class="sheetClose" type="button">CLOSE ✕</button>
+<div class="sheetWrap narrow aboutWrap">
+<img class="abPhoto" src="images/about-portrait.jpg" alt="Manjot Aulakh" decoding="async">
+<div class="eyebrow">ABOUT ME</div>
+<h1>The person behind the plans.</h1>
+<h2>A Little About Me</h2>
+<p>My journey into interior design has been shaped by curiosity, creativity and a desire to understand how people experience the spaces around them.</p>
+<p>Before pursuing interior design, I spent nearly eight years working in technology. That experience taught me to approach challenges with a problem-solving mindset, pay attention to detail and understand the importance of listening to people. Today, I bring those same qualities into my design practice while exploring a more creative way to bring ideas to life.</p>
+<h2>How I See Design</h2>
+<p>I believe good design goes beyond aesthetics. A space should tell the story of the people who inhabit it, reflect their identities and support the way they live. It should feel personal, purposeful and connected to the people it is created for.</p>
+<p>I am drawn to how natural light, materials, textures and spatial planning can come together to create environments that are both functional and meaningful.</p>
+<h2>What Matters to Me</h2>
+<div class="abVals">
+<div><h3>Wellbeing</h3><p>Creating environments that support comfort, calm and a better everyday experience.</p></div>
+<div><h3>Biophilic Design &amp; Connection to Nature</h3><p>Creating spaces that strengthen our connection to nature through natural light, greenery, organic materials and elements of the natural environment.</p></div>
+<div><h3>Togetherness</h3><p>Designing spaces that bring people together, encourage interaction and create opportunities for shared experiences.</p></div>
+<div><h3>Mindful Design</h3><p>Being thoughtful about material choices, sustainability and the long-term impact of the built environment.</p></div>
+<div><h3>Individuality</h3><p>Celebrating personal stories, culture and identity through spaces that feel unique to the people who inhabit them.</p></div>
+</div>
+<h2>Outside the Studio</h2>
+<p>Beyond design, I find joy in the little things, from caring for my growing plant collection to enjoying a cup of chai (tea), watching Bollywood movies, playing board games and taking on escape room challenges with family and friends.</p>
+<img class="abPlant" src="images/about-plant.jpg" alt="Manjot repotting a monstera in the backyard" loading="lazy" decoding="async">
+</div>
+</section>
 <section id="resume" class="sheet" aria-label="Resume">
 <button class="sheetClose" type="button">CLOSE ✕</button>
 <div class="sheetWrap">
@@ -322,6 +366,15 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <a href="https://www.linkedin.com/in/manjot-aulakh/" target="_blank" rel="noopener"><span>LINKEDIN</span>linkedin.com/in/manjot-aulakh</a>
 <div><span>BASED IN</span>Barrie, Ontario</div>
 </div>
+<form id="msgForm" class="msgForm" novalidate>
+<h2>Send me a message</h2>
+<label>Name<input name="name" type="text" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Message<textarea name="message" rows="6" required></textarea></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<button type="submit" class="dlBtn">SEND MESSAGE →</button>
+<p class="msgStatus" role="status" aria-live="polite"></p>
+</form>
 </div>
 </section>
 <section id="project" aria-label="Project details">
@@ -3270,6 +3323,18 @@ const sheetEls=[...document.querySelectorAll('.sheet')];
 const closeSheets=()=>sheetEls.forEach(x=>x.classList.remove('open'));
 sheetEls.forEach(x=>{x.querySelector('.sheetClose').addEventListener('click',closeSheets);x.addEventListener('click',e=>{if(e.target===x)closeSheets();});});
 $('resumeBtn').addEventListener('click',()=>{closeSheets();$('resume').classList.add('open');$('resume').scrollTop=0;});
+$('aboutBtn').addEventListener('click',()=>{closeSheets();$('aboutme').classList.add('open');$('aboutme').scrollTop=0;});
+(()=>{const f=$('msgForm');if(!f)return;const st=f.querySelector('.msgStatus'),btn=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();st.className='msgStatus';
+const d=new FormData(f);const nm=(d.get('name')||'').trim(),em=(d.get('email')||'').trim(),ms=(d.get('message')||'').trim();
+if(!nm||!ms||!/^\S+@\S+\.\S+$/.test(em)){st.className='msgStatus err';st.textContent='Please fill in your name, a valid email and a message.';return;}
+if(d.get('_honey'))return;
+btn.disabled=true;st.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/jotaulakh71@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:nm,email:em,message:ms,_subject:'New portfolio message from '+nm,_replyto:em,_template:'table',_captcha:'false'})});
+const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error('fail');
+f.reset();st.textContent='Thank you! Your message was sent. I’ll get back to you soon.';}
+catch(err){st.className='msgStatus err';st.innerHTML='Sorry, that didn’t go through. Please email me directly at <a href="mailto:jotaulakh71@gmail.com?subject='+encodeURIComponent('Portfolio message from '+nm)+'&body='+encodeURIComponent(ms)+'">jotaulakh71@gmail.com</a>.';}
+btn.disabled=false;});})();
 $('contactBtn').addEventListener('click',()=>{closeSheets();$('contact').classList.add('open');$('contact').scrollTop=0;});
 const modalOpen=()=>indexEl.classList.contains('open')||projectEl.classList.contains('open')||sheetEls.some(x=>x.classList.contains('open'));
 $('projectClose').addEventListener('click',closeProject);
