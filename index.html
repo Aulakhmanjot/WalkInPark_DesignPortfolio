@@ -418,7 +418,22 @@ gallery:[
 {src:'images/hd-7-millwork.jpg',cap:'ID-3 · Millwork detail: plan, elevation and section'}
 ]}},
 {t:.235,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
-text:'Digital drafting work is on its way. Check back soon.'},
+text:'Digital drafting in AutoCAD, creating precise technical drawings and construction details.',
+project:{
+thumb:'images/cad-sheet-2.png',
+hero:'images/cad-sheet-2.png',heroFit:'contain',
+meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['SPACE','Condominium']],
+sections:[
+{h:'Project overview',full:true,text:'This digital construction drawing package was developed in AutoCAD for a residential condo designed for a pottery artist working from home. It includes technical drawings communicating the proposed design, spatial layout and construction details.'}
+],
+one:true,
+gallery:[
+{src:'images/cad-sheet-1.png',cap:'Base Building Plan',head:true},
+{src:'images/cad-sheet-2.png',cap:'Partition Plan',head:true},
+{src:'images/cad-sheet-3.png',cap:'Furniture Plan',head:true},
+{src:'images/cad-sheet-4.png',cap:'Interior Elevations',head:true},
+{src:'images/cad-sheet-5.png',cap:'Millwork Details',head:true}
+]}},
 {t:.365,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
 text:'Bringing design ideas to life through hand and digital rendering techniques',
 project:{
@@ -2006,7 +2021,7 @@ clear.push({x:sx,z:sz,r:1.6});
 });
 /* a small trail loop off the path (the stroll on the trail) */
 const TRAIL=(()=>{
-const spec=[[.157,.9],[.167,2.0],[.178,2.9],[.189,3.1],[.2,2.7],[.209,1.9],[.215,.9]];
+const spec=[[.150,.9],[.158,2.0],[.166,2.9],[.176,3.1],[.185,2.7],[.192,1.9],[.197,.9]];
 const pts=spec.map(q=>{const sp=sideSpot(q[0],1,q[1]);return new THREE.Vector3(sp.x,0,sp.z);});
 const cv=new THREE.CatmullRomCurve3(pts);
 const N=48,pos=[],idx=[];
@@ -3229,7 +3244,7 @@ return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),pose:'wave',props:[]};
 }});
 }
 });
-stopActs.push({zone:()=>[.125,.166],in:.32,out:.32,fact:FB('Trail lover'),fp:.5,at:(prog)=>{
+stopActs.push({zone:()=>[.1245,.152],in:.3,out:.3,fact:FB('Trail lover'),fp:.5,at:(prog)=>{
 const t=cl((prog-.1)/.8,0,1),p=TRAIL.getPointAt(t),tg=TRAIL.getTangentAt(t);
 return {x:p.x,z:p.z,yaw:Math.atan2(tg.x,tg.z),pose:'walk',props:[]};
 }});
@@ -3668,7 +3683,7 @@ const keys={};
 
 const MAGN=[...STOPS.map(s=>s.t)];
 STOPS.forEach((s,i)=>{if(s.project&&world.rng&&world.rng[i])pauseT[i]=world.rng[i][0]-2/L;});
-const SLOWZ=[...(world.rng||[]).map(r=>[r[0]-.016,Math.min(r[1],1)]),[.124,.176]];
+const SLOWZ=[...(world.rng||[]).map(r=>[r[0]-.028,Math.min(r[1],1)]),[.124,.176]];
 function slowF(){
 let m=1;
 for(const z of SLOWZ){const d=pos<z[0]?z[0]-pos:(pos>z[1]?pos-z[1]:0);m=Math.min(m,.36+.64*smooth(clamp(d/.016,0,1)));}
