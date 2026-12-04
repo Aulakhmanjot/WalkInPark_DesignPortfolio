@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cList a,.cList div{display:block;background:#faf7f0;padding:22px 26px;text-decoration:none;color:#14261b;font:500 22px/1.3 var(--serif);box-shadow:0 12px 40px #3b332014;transition:background .2s,transform .2s;overflow-wrap:anywhere}
 .cList a:hover{background:#fff;transform:translateY(-2px)}
 .cList span{display:block;font:700 11px/1 var(--sans);letter-spacing:.24em;color:var(--sage);margin-bottom:10px}
-@media(max-width:560px){#topbar{flex-wrap:wrap;row-gap:10px;align-items:flex-start}#brand{width:100%}#topRight{width:100%;justify-content:flex-end;gap:6px}.tbBtn,#indexBtn{padding:8px 11px;font-size:10.5px;letter-spacing:.1em}#seasonBtn{padding:8px 10px!important}.cList a,.cList div{font-size:19px;padding:18px 20px}}
+@media(max-width:560px){#topbar{flex-wrap:wrap;row-gap:10px;align-items:flex-start}#brand{width:100%}#topRight{width:100%;justify-content:flex-end;gap:6px}.tbBtn,#indexBtn{padding:8px 11px;font-size:10.5px;letter-spacing:.1em}#seasonBtn{padding:8px 10px!important}#topRight{flex-wrap:wrap}.cList a,.cList div{font-size:19px;padding:18px 20px}}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);z-index:7;opacity:.8}
 
 #intro{position:fixed;z-index:4;left:50%;top:15vh;transform:translateX(-50%);width:min(660px,calc(100vw - 32px));text-align:center;pointer-events:none}
@@ -288,6 +288,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <button id="seasonBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose the season of the park"><i class="dot"></i><span id="seasonLbl">SEASON</span><span class="auto" id="seasonAuto"></span><span class="car">&#9662;</span></button>
 <div id="seasonMenu" role="menu" aria-label="Season" hidden></div>
 </div>
+<button class="tbBtn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn nature music on or off"><span aria-hidden="true">♪</span> <span id="soundLbl">OFF</span></button>
 <button class="tbBtn" id="aboutBtn" type="button" aria-label="About me">ABOUT ME</button>
 <button class="tbBtn" id="resumeBtn" type="button" aria-label="Open my resume">RESUME</button>
 <button class="tbBtn" id="contactBtn" type="button" aria-label="Contact me">CONTACT</button>
@@ -1425,8 +1426,15 @@ try{ctx.letterSpacing='6px';}catch(e){}
 ctx.fillText(top,256,78);
 let fs=58;ctx.font='700 '+fs+'px Georgia,serif';
 try{ctx.letterSpacing='1px';}catch(e){}
-while(ctx.measureText(main).width>440&&fs>24){fs-=3;ctx.font='700 '+fs+'px Georgia,serif';}
-ctx.fillText(main,256,152);
+while(ctx.measureText(main).width>430&&fs>40){fs-=3;ctx.font='700 '+fs+'px Georgia,serif';}
+if(ctx.measureText(main).width<=430){ctx.fillText(main,256,152);}
+else{
+const ws=main.split(' ');let best=null;
+for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(' '),b=ws.slice(k).join(' ');const m=Math.max(ctx.measureText(a).width,ctx.measureText(b).width);if(!best||m<best.m)best={a,b,m};}
+fs=44;ctx.font='700 '+fs+'px Georgia,serif';
+while(best&&Math.max(ctx.measureText(best.a).width,ctx.measureText(best.b).width)>420&&fs>22){fs-=2;ctx.font='700 '+fs+'px Georgia,serif';}
+if(best){ctx.fillText(best.a,256,136);ctx.fillText(best.b,256,136+fs*1.15);}else ctx.fillText(main,256,152);
+}
 }catch(e){}
 const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;
 return t;
@@ -1731,16 +1739,22 @@ const scr=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.0),new THREE.MeshStandard
 scr.position.set(0,2.5,-3.2);g.add(scr);
 box(g,6.6,2.2,.12,dark,0,2.5,-3.28);
 for(const s of [-1,1])box(g,.12,2.6,.12,M.timberDk,s*3.4,1.5,-3.2);
-/* panel chairs */
-const arm=(x,z,ry)=>{box(g,.85,.4,.8,chairM,x,.62,z,ry);box(g,.85,.7,.2,chairM,x+Math.sin(ry)*-.3*-1,.97,z-Math.cos(ry)*.36,ry);for(const s of [-1,1])box(g,.14,.28,.7,chairM,x+Math.cos(ry)*s*.5,.88,z-Math.sin(ry)*s*.5,ry);};
-for(const x of [-2.9,-1.65,-.4,.85])arm(x,-1.2,0);
-arm(2.35,-1.2,-1.1);
-box(g,.5,.05,.5,grey,-.9,.84,-.2);cyl(g,.04,.04,.4,M.iron,-.9,.6,-.2,6);
-/* microphone stand */
-cyl(g,.02,.02,1.4,M.iron,3.2,1.05,-.4,6);cyl(g,.18,.18,.03,M.iron,3.2,.38,-.4,12);
-/* audience */
-for(const r of [0,1,2]){const n=5+r;for(let k=0;k<n;k++){const a=(k/(n-1)-.5)*1.5,R=3.0+r*1.15,x=Math.sin(a)*R,z=3.1-Math.cos(a)*R+r*.95;
-box(g,.46,.05,.46,grey,x,.5,z,Math.PI+a);box(g,.46,.5,.05,grey,x+Math.sin(a)*-.22*-1,.78,z+Math.cos(a)*-.22*-1+0,Math.PI+a);for(const q of [[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])box(g,.04,.5,.04,M.iron,x+q[0],.25,z+q[1]);}}
+/* panel chairs: four identical armchairs in a tidy row, a small side table between the middle two */
+const SEATY=.38;
+const chair=(x,z)=>{
+for(const q of [[-.34,-.3],[.34,-.3],[-.34,.3],[.34,.3]])box(g,.06,.2,.06,M.iron,x+q[0],SEATY+.1,z+q[1]);
+box(g,.84,.12,.74,chairM,x,SEATY+.26,z);
+box(g,.84,.62,.12,chairM,x,SEATY+.62,z-.31);
+for(const s2 of [-1,1])box(g,.1,.24,.7,chairM,x+s2*.4,SEATY+.5,z);
+};
+for(const x of [-2.55,-.85,.85,2.55])chair(x,-1.3);
+cyl(g,.26,.26,.05,grey,0,SEATY+.62,-1.3,20);cyl(g,.035,.035,.62,M.iron,0,SEATY+.31,-1.3,8);cyl(g,.18,.18,.03,grey,0,SEATY+.02,-1.3,16);
+/* audience: neat rows of identical chairs facing the stage, with a centre aisle */
+const aud=(x,z)=>{
+for(const q of [[-.19,-.18],[.19,-.18],[-.19,.18],[.19,.18]])box(g,.04,.42,.04,M.iron,x+q[0],.21,z+q[1]);
+box(g,.46,.06,.44,grey,x,.44,z);box(g,.46,.4,.05,grey,x,.68,z+.21);
+};
+for(const z of [2.0,3.0,4.0])for(const x of [-3.2,-2.1,-1.0,1.0,2.1,3.2])aud(x,z);
 for(const s of [-1,1]){const w=W(d,s*5.2,1.2);addCrown(w.x,.9,w.z,.5,.3,.5,lowPower?6:10,.35,pick(BUSH),.6);}
 focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
 }
@@ -1992,7 +2006,7 @@ clear.push({x:sx,z:sz,r:1.6});
 });
 /* a small trail loop off the path (the stroll on the trail) */
 const TRAIL=(()=>{
-const spec=[[.162,2.4],[.172,3.6],[.183,4.4],[.194,4.4],[.203,3.6],[.211,2.4]];
+const spec=[[.157,.9],[.167,2.0],[.178,2.9],[.189,3.1],[.2,2.7],[.209,1.9],[.215,.9]];
 const pts=spec.map(q=>{const sp=sideSpot(q[0],1,q[1]);return new THREE.Vector3(sp.x,0,sp.z);});
 const cv=new THREE.CatmullRomCurve3(pts);
 const N=48,pos=[],idx=[];
@@ -3131,7 +3145,7 @@ case 'pot':p.shLx=p.shRx=-.9;p.elLx=p.elRx=-1.25;p.hd=.35;p.sp=.08;break;
 return p;
 }
 function applyPose(p,dt){
-const a=1-Math.exp(-dt*10);for(const k of KEYS)cur[k]+=(p[k]-cur[k])*a;
+const a=1-Math.exp(-dt*5.5);for(const k of KEYS)cur[k]+=(p[k]-cur[k])*a;
 sp.rotation.x=cur.sp;hd.rotation.set(cur.hd,cur.hdy,0);
 aL.sh.rotation.set(cur.shLx,0,cur.shLz);aR.sh.rotation.set(cur.shRx,0,cur.shRz);
 aL.el.rotation.set(cur.elLx,0,0);aR.el.rotation.set(cur.elRx,0,cur.elRz);
@@ -3205,8 +3219,8 @@ stopActs.push({zone,in:.4,out:.2,say:'Chai by the fountain',fact:FB('Chai & Boll
 const w=W(d,2.75,-.7),bp=W(d,.9,-1.1),yaw=Math.atan2(bp.x-w.x,bp.z-w.z);
 stopActs.push({zone,in:.4,out:.2,say:'Building a tiny model',at:()=>({x:w.x,z:w.z,yaw,pose:'reach',props:[]})});
 }else if(d.type==='stage'){
-const w=W(d,2.35,-1.25),yaw=d.th-1.1;
-stopActs.push({zone,in:.4,out:.2,say:'Moderating the panel',at:()=>({x:w.x,z:w.z,yaw,hy:.93+gy(w.x,w.z),pose:'mic',props:['mic']})});
+const w=W(d,2.55,-1.3),yaw=d.th;
+stopActs.push({zone,in:.4,out:.2,say:'Moderating the panel',at:()=>({x:w.x,z:w.z,yaw,hy:.79+gy(w.x,w.z),pose:'mic',props:['mic']})});
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z),b=benchAt(bpx,bpz,yaw);
 stopActs.push({zone,in:.4,out:.2,say:'Time to plan the space',fact:FB('From IT to interiors'),fp:.5,at:()=>({x:b.x,z:b.z,yaw,hy:hipsOn(b.x,b.z),pose:'laptop',props:['laptop']})});
@@ -3217,7 +3231,7 @@ return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),pose:'wave',props:[]};
 }});
 }
 });
-stopActs.push({zone:()=>[.131,.167],in:.2,out:.2,say:'A little trail stroll',fact:FB('Trail lover'),fp:.5,at:(prog)=>{
+stopActs.push({zone:()=>[.125,.166],in:.32,out:.32,say:'A little trail stroll',fact:FB('Trail lover'),fp:.5,at:(prog)=>{
 const t=cl((prog-.1)/.8,0,1),p=TRAIL.getPointAt(t),tg=TRAIL.getTangentAt(t);
 return {x:p.x,z:p.z,yaw:Math.atan2(tg.x,tg.z),pose:'walk',props:[]};
 }});
@@ -3234,7 +3248,7 @@ return {x:q.x,z:q.z,yaw:bY+sgn*.95,pose:'stand',pdir:{x:(sg.x-q.x)/dd,y:.28,z:(s
 });
 acts.unshift(...stopActs);
 const PV=new THREE.Vector3(),PD=new THREE.Vector3(0,-1,0),PQ=new THREE.Quaternion();
-let prevPw=null,px=0,pz=0,ph=0,yawC=null,mvYaw=0,camV=0,ay=1,label=null;
+let prevPw=null,px=0,pz=0,ph=0,yawC=null,mvYaw=0,camV=0,ay=1,label=null,sX=null,sZ=null;
 function update(dt,time,pw,camPos,aspect){
 if(prevPw===null)prevPw=pw;
 prevPw=pw;
@@ -3246,10 +3260,13 @@ let X=gq.x,Z=gq.z,HY=gy(X,Z)+.89,W=0,Aa=null;
 if(act){
 Aa=act.at(prog,pw,camPos,aspect||1.6);
 const wi=act.in===0?1:prog/(act.in||.22),wo=act.out===0?1:(1-prog)/(act.out||.22);
-W=sm(cl(Math.min(wi,wo,1),0,1));
+W=sm(sm(cl(Math.min(wi,wo,1),0,1)));
 X+=(Aa.x-X)*W;Z+=(Aa.z-Z)*W;
 const hA=Aa.hy!==undefined?Aa.hy:gy(Aa.x,Aa.z)+.89;HY+=(hA-HY)*W;
 }
+if(sX===null){sX=X;sZ=Z;}
+{const dd=Math.hypot(X-sX,Z-sZ);if(dd>10){sX=X;sZ=Z;}else{const k=1-Math.exp(-dt*4.2);sX+=(X-sX)*k;sZ+=(Z-sZ)*k;}}
+X=sX;Z=sZ;
 if(yawC===null){const T=WALK.curve.getTangentAt(Math.min(1,pw+6/Lw));mvYaw=Math.atan2(T.x,T.z);yawC=mvYaw;px=X;pz=Z;}
 const dx=X-px,dz=Z-pz,dm=Math.hypot(dx,dz);
 if(dm>8){px=X;pz=Z;}
@@ -3258,7 +3275,7 @@ const v=dm/Math.max(dt,1e-3);camV+=(Math.min(v,6)-camV)*(1-Math.exp(-dt*9));
 px=X;pz=Z;
 let yawT=mvYaw;
 if(Aa&&Aa.yaw!==undefined)yawT=mvYaw+dA(mvYaw,Aa.yaw)*cl((W-.35)/.4,0,1);
-yawC+=dA(yawC,yawT)*(1-Math.exp(-dt*8));
+yawC+=dA(yawC,yawT)*(1-Math.exp(-dt*4.5));
 const wk=cl(camV/.5,0,1);
 let pose=(Aa&&W>.5)?Aa.pose:'walk';
 if(pose==='walk'&&wk<.12)pose='stand';
@@ -3268,7 +3285,7 @@ const cs2=Math.cos(yawC),sn2=Math.sin(yawC),dx2=Aa.pdir.x*cs2-Aa.pdir.z*sn2,dz2=
 const arm=dx2>=0?aL:aR;
 PV.set(dx2,Aa.pdir.y,dz2).normalize();PQ.setFromUnitVectors(PD,PV);arm.sh.quaternion.slerp(PQ,W);
 }
-ay+=(HY-ay)*(1-Math.exp(-dt*16));
+ay+=(HY-ay)*(1-Math.exp(-dt*7));
 const bob=pose==='walk'?Math.abs(Math.cos(ph))*.035*wk:0;
 root.position.set(X,ay+bob,Z);
 root.rotation.set(Aa&&Aa.pitch?Aa.pitch*W:0,yawC,0);
@@ -3589,6 +3606,60 @@ btn.addEventListener('click',e=>{e.stopPropagation();menu.hidden?open_():close()
 document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!wrap.contains(e.target))close();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();btn.focus();}},true);
 }
+/* ---------- gentle nature sound: wind, birds and soft plucks, all synthesised (no files) ---------- */
+const MUSIC=(()=>{
+const btn=document.getElementById('soundBtn'),lbl=document.getElementById('soundLbl');
+let ctx=null,master=null,on=false,timers=[],pad=[],started=false;
+let pref=true;try{if(localStorage.getItem('dn-music')==='off')pref=false;}catch(e){}
+const show=()=>{btn.setAttribute('aria-pressed',on?'true':'false');lbl.textContent=on?'ON':'OFF';};
+const NOTES=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+function pluck(f,t,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+2.4);
+o.connect(g);g.connect(master);o.start(t);o.stop(t+2.6);
+const o2=ctx.createOscillator(),g2=ctx.createGain();o2.type='sine';o2.frequency.value=f*2;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(v*.25,t+.01);g2.gain.exponentialRampToValueAtTime(.0005,t+1.1);o2.connect(g2);g2.connect(master);o2.start(t);o2.stop(t+1.3);}
+function chirp(t,base){const n=2+Math.floor(Math.random()*3);for(let k=0;k<n;k++){const o=ctx.createOscillator(),g=ctx.createGain(),tt=t+k*.15;o.type='sine';
+o.frequency.setValueAtTime(base,tt);o.frequency.exponentialRampToValueAtTime(base*(1.25+Math.random()*.3),tt+.07);o.frequency.exponentialRampToValueAtTime(base*.95,tt+.12);
+g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.05,tt+.015);g.gain.exponentialRampToValueAtTime(.001,tt+.13);o.connect(g);g.connect(master);o.start(tt);o.stop(tt+.15);}}
+function build(){
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+/* wind: filtered noise that slowly breathes */
+const len=ctx.sampleRate*3,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let l=0;
+for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.04*w)/1.04;d[i]=l*3.2;}
+const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=520;bp.Q.value=.5;
+const wg=ctx.createGain();wg.gain.value=.5;
+const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.09;lg.gain.value=.25;lfo.connect(lg);lg.connect(wg.gain);lfo.start();
+src.connect(bp);bp.connect(wg);wg.connect(master);src.start();
+/* soft pad */
+const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;const pg=ctx.createGain();pg.gain.value=.06;lp.connect(pg);pg.connect(master);
+[130.81,196,261.63,329.63].forEach((f,i)=>{const o=ctx.createOscillator();o.type='triangle';o.frequency.value=f;o.detune.value=(i-1.5)*4;o.connect(lp);o.start();pad.push(o);});
+return true;}
+const CH=[[130.81,196,261.63,329.63],[110,164.81,220,329.63],[87.31,130.81,174.61,261.63],[98,146.83,196,293.66]];
+let ci=0;
+function schedule(){
+timers.push(setInterval(()=>{if(!on||!ctx)return;ci=(ci+1)%CH.length;const t=ctx.currentTime;pad.forEach((o,i)=>o.frequency.linearRampToValueAtTime(CH[ci][i],t+4));},9000));
+const pl=()=>{if(on&&ctx){const t=ctx.currentTime+.05,n=NOTES[Math.floor(Math.random()*NOTES.length)];pluck(n,t,.05);if(Math.random()<.35)pluck(NOTES[Math.floor(Math.random()*NOTES.length)],t+.45,.035);}timers.push(setTimeout(pl,2200+Math.random()*3200));};
+const bd=()=>{if(on&&ctx)chirp(ctx.currentTime+.05,2300+Math.random()*1800);timers.push(setTimeout(bd,3500+Math.random()*7000));};
+setTimeout(pl,1500);setTimeout(bd,2500);}
+function setOn(v){
+if(v){
+if(!ctx){if(!build()){on=false;show();return;}}
+if(ctx.state==='suspended')ctx.resume();
+if(!started){started=true;schedule();}
+on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,.8);
+}else{on=false;if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25);}}
+show();}
+btn.addEventListener('click',()=>{const v=!on;try{localStorage.setItem('dn-music',v?'on':'off');}catch(e){}pref=v;setOn(v);});
+/* browsers only allow sound after a tap or key press: start on the first one unless the visitor turned it off */
+const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#soundBtn'))return;cleanup();if(pref&&!on)setOn(true);};
+const evs=['pointerdown','keydown','touchend'];
+const cleanup=()=>evs.forEach(n=>window.removeEventListener(n,first,true));
+evs.forEach(n=>window.addEventListener(n,first,true));
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
+show();
+return {setOn};
+})();
 let target=0,pos=0,prevPos=0,walk=0,yawS=null,time=0;
 try{const sp=parseFloat(sessionStorage.getItem('dn-pos'));sessionStorage.removeItem('dn-pos');if(sp>0&&sp<1){target=pos=prevPos=sp;}}catch(e){}
 let dwell=0;const dwellDone=[],pauseT=[];
@@ -3598,10 +3669,11 @@ const keys={};
 
 const MAGN=[...STOPS.map(s=>s.t)];
 STOPS.forEach((s,i)=>{if(s.project&&world.rng&&world.rng[i])pauseT[i]=world.rng[i][0]-2/L;});
+const SLOWZ=[...(world.rng||[]).map(r=>[r[0]-.016,Math.min(r[1],1)]),[.124,.176]];
 function slowF(){
-let d=9;
-for(const t of MAGN)d=Math.min(d,Math.abs(pos-t));
-return .4+.6*smooth(clamp((d-.004)/.022,0,1));
+let m=1;
+for(const z of SLOWZ){const d=pos<z[0]?z[0]-pos:(pos>z[1]?pos-z[1]:0);m=Math.min(m,.36+.64*smooth(clamp(d/.016,0,1)));}
+return m;
 }
 function startJump(t){
 t=clamp(t,0,1);
@@ -3613,7 +3685,7 @@ goTo=startJump;
 has3D=true;
 
 /* input */
-const WHEEL=.00015,DRAG=.0011,KEYSPEED=.032;
+const WHEEL=.00012,DRAG=.0009,KEYSPEED=.028;
 window.addEventListener('wheel',e=>{
 if(modalOpen())return;
 e.preventDefault();
@@ -3784,9 +3856,9 @@ target=pos;
 if(jump.e>=jump.dur)jump=null;
 }else{
 if(dirKey)target=clamp(target+dirKey*dt*KEYSPEED*slowF(),0,1);
-pos+=(target-pos)*(1-Math.exp(-dt*(reduce?9:3.4)));
+{let dp=(target-pos)*(1-Math.exp(-dt*(reduce?9:2.6)));const cap=(slowF()<.8?4.6:8.5)/L*dt;pos+=clamp(dp,-cap,cap);}
 if(dwell>0){dwell-=dt;if(target>pos)target=pos;}
-else for(let q=0;q<STOPS.length;q++){const pt=pauseT[q];if(pt===undefined)continue;if(!dwellDone[q]&&prevPos<pt&&pos>=pt&&pos-prevPos<.02){dwellDone[q]=true;dwell=.9;target=Math.min(target,pos);}else if(pos<pt-.03)dwellDone[q]=false;}
+else for(let q=0;q<STOPS.length;q++){const pt=pauseT[q];if(pt===undefined)continue;if(!dwellDone[q]&&prevPos<pt&&pos>=pt&&pos-prevPos<.02){dwellDone[q]=true;dwell=1.5;target=Math.min(target,pos);}else if(pos<pt-.03)dwellDone[q]=false;}
 }
 
 const speed=Math.abs(pos-prevPos)*L/Math.max(dt,1e-4);
