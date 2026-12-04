@@ -185,7 +185,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
 .pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
 .pGallery img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #3b332018;cursor:zoom-in;transition:transform .25s}
-.pGallery img.fit{aspect-ratio:3/2;object-fit:contain}
+.pGallery img.fit{aspect-ratio:3/2;object-fit:contain}.pGallery img.fit169{aspect-ratio:16/9;object-fit:contain}
 .pGallery img.tall{aspect-ratio:4/5;object-fit:contain}
 .pGallery img.crop{aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}
 .pGallery img.bare{background:transparent;box-shadow:none}
@@ -498,7 +498,7 @@ parts:[
 gallery:[
 {src:'images/cd-horizon-scan.jpg',cap:'Horizon Scan',head:true,span:true},
 {src:'images/cd-empathy-map.jpg',cap:'Empathy Mapping',head:true},
-{src:'images/cd-swoc.jpg',cap:'SWOC Analysis',head:true},
+{src:'images/cd-swoc.jpg',cap:'SWOC Analysis',head:true,w:'74%'},
 {src:'images/cd-positioning-1.jpg',cap:'Positioning Map 1',head:true,span:true},
 {src:'images/cd-positioning-2.jpg',cap:'Positioning Map 2',head:true,span:true}
 ],
@@ -522,7 +522,7 @@ after:[
 {h:'Core Values',full:true,items:['Cultural Heritage','Inclusive Connection','Community Co-Creation','Intergenerational Engagement','Reflection & Restoration','Creative Expression']}],
 more:[{one:true,gallery:[{src:'images/cd-inclusive-diagram.jpg',cap:'Inclusive Diagram',head:true,w:'55%'}]}]},
 {h:'04. Spatial Development',one:true,
-gallery:[{src:'images/cd-bubble-diagram.jpg',cap:'Bubble Diagram – Dor',head:true,w:'55%'}]},
+gallery:[{src:'images/cd-bubble-diagram.jpg',cap:'Bubble Diagram – Dor',head:true}]},
 {h:'05. Final Design',two:true,
 gallery:[
 {src:'images/cd-final-floor-plan.jpg',cap:'Floor Plan: The layout is organized around a central co-creation zone, with surrounding spaces arranged to support clear circulation and a connected customer experience.',span:true},
@@ -530,7 +530,7 @@ gallery:[
 {src:'images/cd-final-cocreation.jpg',cap:'Co-creation Zone: A collaborative workspace where customers can rework meaningful garments into contemporary pieces through hands-on design.'},
 {src:'images/cd-final-retail-cafe.jpg',cap:'Retail and Café: A retail display experience showcasing reimagined garments, with an integrated café that encourages connection and community.'},
 {src:'images/cd-final-lounge.jpg',cap:'Lounge Area: A lounge featuring a water fountain, greenery and low seating to create a calming, grounded atmosphere for relaxation and connection.'},
-{src:'images/cd-final-packaging.png',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',fit:true,bare:true}
+{src:'images/cd-final-packaging.png',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',fit169:true,bare:true}
 ]}
 ]}},
 {t:.755,place:'stage',sign:'EVENT HOSTING & PANEL MODERATION',eyebrow:'06 — SKILL',title:'Event Hosting & Panel Moderation',
@@ -3441,7 +3441,7 @@ o.gallery.forEach(it=>{
 const f=document.createElement('figure');
 const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
-if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');
+if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');
 im.addEventListener('click',()=>openLightbox(it.src,it.cap,it.bare));
 if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';
 if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
