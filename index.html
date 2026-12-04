@@ -3163,7 +3163,7 @@ const dA=(x,y)=>((y-x+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sm=x=>x*x*(3-2*x);
 /* intro: she waves hello at the start, then turns and leads the way */
-acts.push({zone:()=>[0,.045],in:0,out:.45,at:(prog,pw,cam)=>{const q=WALK.curve.getPointAt(Math.min(1,pw+6/Lw));return {x:q.x,z:q.z,yaw:Math.atan2(cam.x-q.x,cam.z-q.z),pose:'wave'};}});
+acts.push({zone:()=>[0,.024],in:0,out:.45,at:(prog,pw,cam)=>{const q=WALK.curve.getPointAt(Math.min(1,pw+6/Lw));return {x:q.x,z:q.z,yaw:Math.atan2(cam.x-q.x,cam.z-q.z),pose:'wave'};}});
 /* the stops */
 const stopActs=[];
 dests.forEach((d,i)=>{
@@ -3178,13 +3178,11 @@ const SEG=[
 {t:1.2,a:[-1.62,2.32,-1.65],b:[-2.7,2.32,-1.3],pose:'walk'},
 {t:.6,a:[-2.7,2.32,-1.3],b:[-2.7,1.63,-1.05],pose:'slide',h:0},
 {t:1.7,slide:1,pose:'slide'},
-{t:.7,a:[-2.7,.38,2.6],b:[-2.7,H,2.75],pose:'wave',h:0},
-{t:1.0,a:[-2.7,H,2.75],b:[-1.7,H,2.8],pose:'walk'},
-{t:3.0,a:[-1.7,H,2.8],b:[-1.6,H,-1.1],pose:'walk'}
+{t:.9,a:[-2.7,.38,2.6],b:[-2.7,H,2.75],pose:'wave',h:0}
 ];
-const CT=SEG.reduce((q,s)=>q+s.t,0);
-stopActs.push({zone,in:.1,out:.1,say:'Wheee!',fact:FB('Inner kid'),fp:.62,at:(prog)=>{
-let tm=cl((prog-.1)/.8,0,1)*CT,sg=SEG[0];for(const s of SEG){if(tm<=s.t){sg=s;break;}tm-=s.t;}
+const CT=SEG.reduce((q,s)=>q+s.t,0),SL0=SEG.slice(0,4).reduce((q,s)=>q+s.t,0),SL1=SL0+SEG[4].t,WIN=[.22,.5];
+stopActs.push({zone,in:.24,out:.3,say:(prog)=>{const tm=cl((prog-WIN[0])/WIN[1],0,1)*CT;return tm>SL0+.15&&tm<SL1-.1?'Wheee!':null;},fact:FB('Inner kid'),fp:.22+.5*(SL1+.5)/CT,at:(prog)=>{
+let tm=cl((prog-WIN[0])/WIN[1],0,1)*CT,sg=SEG[0];for(const s of SEG){if(tm<=s.t){sg=s;break;}tm-=s.t;}
 const k=Math.min(1,tm/sg.t);let lx,ly,lz,phi,pitch=0;
 if(sg.slide){const s=Math.pow(k,1.5),ys=yb+1.17*Math.pow(1-s,1.7)+.14;lx=-2.7;lz=-1.05+3.65*s;ly=ys+.12;phi=0;pitch=Math.atan(1.99*Math.pow(1-s,.7)/3.6);}
 else{lx=sg.a[0]+(sg.b[0]-sg.a[0])*k;ly=sg.a[1]+(sg.b[1]-sg.a[1])*k;lz=sg.a[2]+(sg.b[2]-sg.a[2])*k;
@@ -3194,7 +3192,7 @@ return {x:w.x,z:w.z,yaw:d.th+phi,hy:ly,pitch,pose:sg.pose};
 }});
 }else if(d.type==='lake'&&d.dock){
 const w=L2W(d.x,d.z,d.th,-1.0,d.dock.z1+.6),yaw=d.th+Math.PI,hy=d.dock.yd+.59;
-stopActs.push({zone,in:.45,out:.15,say:'Filming for Instagram',fact:FB('Content creator'),fp:.55,at:(prog,pw,cam)=>{const x=w.x+Math.sin(d.th)*.0,z=w.z;return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),hy:d.dock.yd+.98,pose:'film',props:['phone']};}});
+stopActs.push({zone,in:.45,out:.35,fact:FB('Content creator'),fp:.55,at:(prog,pw,cam)=>{const x=w.x+Math.sin(d.th)*.0,z=w.z;return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),hy:d.dock.yd+.98,pose:'film',props:['phone']};}});
 }else if(d.type==='fountain'){
 const C={x:d.x+u.x*3.2+n.x*5.7,z:d.z+u.z*3.2+n.z*5.7},A={x:d.x+u.x*3.7+n.x*3.7,z:d.z+u.z*3.7+n.z*3.7};
 const cy2=Math.atan2(-n.x,-n.z);
@@ -3213,32 +3211,32 @@ if(sgn){const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.3),new THREE.MeshSt
 for(const q of [-.45,0,.45]){cyl(g,.0,.05,.14,mk(0xd9a860),q,1.22,.25,8);const sc=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),[pink,mint,cream][Math.round((q+.45)/.45)]);sc.position.set(q,1.33,.25);g.add(sc);}
 clear.push({x:C.x,z:C.z,r:2});
 const bY=Math.atan2(-u.x,-u.z),bn=benchAt(A.x,A.z,bY);
-stopActs.push({zone,in:.4,out:.2,say:'Chai by the fountain',fact:FB('Chai & Bollywood'),fp:.5,at:()=>({x:bn.x,z:bn.z,yaw:bY,hy:hipsOn(bn.x,bn.z),pose:'chai',props:['cup']})});
+stopActs.push({zone,in:.4,out:.35,fact:FB('Chai & Bollywood'),fp:.5,at:()=>({x:bn.x,z:bn.z,yaw:bY,hy:hipsOn(bn.x,bn.z),pose:'chai',props:['cup']})});
 
 }else if(d.type==='workshop'){
 const w=W(d,2.75,-.7),bp=W(d,.9,-1.1),yaw=Math.atan2(bp.x-w.x,bp.z-w.z);
-stopActs.push({zone,in:.4,out:.2,say:'Building a tiny model',at:()=>({x:w.x,z:w.z,yaw,pose:'reach',props:[]})});
+stopActs.push({zone,in:.4,out:.35,at:()=>({x:w.x,z:w.z,yaw,pose:'reach',props:[]})});
 }else if(d.type==='stage'){
 const w=W(d,2.55,-1.3),yaw=d.th;
-stopActs.push({zone,in:.4,out:.2,say:'Moderating the panel',at:()=>({x:w.x,z:w.z,yaw,hy:.79+gy(w.x,w.z),pose:'mic',props:['mic']})});
+stopActs.push({zone,in:.4,out:.35,at:()=>({x:w.x,z:w.z,yaw,hy:.79+gy(w.x,w.z),pose:'mic',props:['mic']})});
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z),b=benchAt(bpx,bpz,yaw);
-stopActs.push({zone,in:.4,out:.2,say:'Time to plan the space',fact:FB('From IT to interiors'),fp:.5,at:()=>({x:b.x,z:b.z,yaw,hy:hipsOn(b.x,b.z),pose:'laptop',props:['laptop']})});
+stopActs.push({zone,in:.4,out:.35,fact:FB('From IT to interiors'),fp:.5,at:()=>({x:b.x,z:b.z,yaw,hy:hipsOn(b.x,b.z),pose:'laptop',props:['laptop']})});
 }else{
-stopActs.push({zone,in:.3,out:outV,say:'Take a look!',at:(prog,pw,cam,asp)=>{
+stopActs.push({zone,in:.3,out:.35,at:(prog,pw,cam,asp)=>{
 const lat=asp<1?.8:1.9,x=cam.x+u.x*3.1+n.x*lat,z=cam.z+u.z*3.1+n.z*lat;
 return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),pose:'wave',props:[]};
 }});
 }
 });
-stopActs.push({zone:()=>[.125,.166],in:.32,out:.32,say:'A little trail stroll',fact:FB('Trail lover'),fp:.5,at:(prog)=>{
+stopActs.push({zone:()=>[.125,.166],in:.32,out:.32,fact:FB('Trail lover'),fp:.5,at:(prog)=>{
 const t=cl((prog-.1)/.8,0,1),p=TRAIL.getPointAt(t),tg=TRAIL.getTangentAt(t);
 return {x:p.x,z:p.z,yaw:Math.atan2(tg.x,tg.z),pose:'walk',props:[]};
 }});
 dests.forEach((d,i)=>{
 if(!stops[i].project)return;
 const r=()=>WALK.rng[i][0];
-acts.push({zone:()=>[r()-2/Lw-.016,r()-.0015],in:.35,out:.35,at:(prog,pw,camPosG)=>{
+acts.push({pi:i,zone:()=>[r()-2/Lw-.019,r()-.0015],in:.3,out:.3,at:(prog,pw,camPosG)=>{
 const q0=WALK.curve.getPointAt(Math.min(1,pw+5/Lw)),sg=signPos[i];
 const q={x:q0.x+(sg.x-q0.x)*.38,z:q0.z+(sg.z-q0.z)*.38};
 const bY=Math.atan2(sg.x-q.x,sg.z-q.z),cY=Math.atan2(camPosG.x-q.x,camPosG.z-q.z),sgn=dA(bY,cY)>=0?1:-1;
@@ -3248,24 +3246,25 @@ return {x:q.x,z:q.z,yaw:bY+sgn*.95,pose:'stand',pdir:{x:(sg.x-q.x)/dd,y:.28,z:(s
 });
 acts.unshift(...stopActs);
 const PV=new THREE.Vector3(),PD=new THREE.Vector3(0,-1,0),PQ=new THREE.Quaternion();
-let prevPw=null,px=0,pz=0,ph=0,yawC=null,mvYaw=0,camV=0,ay=1,label=null,sX=null,sZ=null;
+let prevPw=null,px=0,pz=0,ph=0,yawC=null,mvYaw=0,camV=0,ay=1,label=null,sX=null,sZ=null,PT=null;
 function update(dt,time,pw,camPos,aspect){
 if(prevPw===null)prevPw=pw;
 prevPw=pw;
 const sT=pw*Lw*.9;
 let act=null,prog=0;
 for(const A of acts){const z=A.zone();if(pw>=z[0]&&pw<=z[1]){act=A;prog=(pw-z[0])/(z[1]-z[0]);break;}}
+PT=null;
 const gq=WALK.curve.getPointAt(Math.min(1,pw+6/Lw));
 let X=gq.x,Z=gq.z,HY=gy(X,Z)+.89,W=0,Aa=null;
 if(act){
 Aa=act.at(prog,pw,camPos,aspect||1.6);
 const wi=act.in===0?1:prog/(act.in||.22),wo=act.out===0?1:(1-prog)/(act.out||.22);
 W=sm(sm(cl(Math.min(wi,wo,1),0,1)));
-X+=(Aa.x-X)*W;Z+=(Aa.z-Z)*W;
+X+=(Aa.x-X)*W;Z+=(Aa.z-Z)*W;if(act.pi!==undefined)PT={i:act.pi,W};
 const hA=Aa.hy!==undefined?Aa.hy:gy(Aa.x,Aa.z)+.89;HY+=(hA-HY)*W;
 }
 if(sX===null){sX=X;sZ=Z;}
-{const dd=Math.hypot(X-sX,Z-sZ);if(dd>10){sX=X;sZ=Z;}else{const k=1-Math.exp(-dt*4.2);sX+=(X-sX)*k;sZ+=(Z-sZ)*k;}}
+{const dd=Math.hypot(X-sX,Z-sZ);if(dd>18){sX=X;sZ=Z;}else{const k=1-Math.exp(-dt*4.2);sX+=(X-sX)*k;sZ+=(Z-sZ)*k;}}
 X=sX;Z=sZ;
 if(yawC===null){const T=WALK.curve.getTangentAt(Math.min(1,pw+6/Lw));mvYaw=Math.atan2(T.x,T.z);yawC=mvYaw;px=X;pz=Z;}
 const dx=X-px,dz=Z-pz,dm=Math.hypot(dx,dz);
@@ -3295,12 +3294,12 @@ if(cup.visible)steam.forEach((m,i)=>{const u2=((sT*.4+i*.33)%1+1)%1;m.position.s
 if(pot.visible)pot.rotation.y=sT*1.5;
 root.visible=true;
 label=null;
-if(act&&W>.8){
-if(act.fact&&prog>act.fp)label={title:'Fun fact · '+act.fact.title,text:act.fact.text,x:X,y:ay+.75,z:Z};
-else if(act.say)label={text:act.say,x:X,y:ay+.75,z:Z};
+if(act){
+if(act.fact&&prog>act.fp&&W>.25)label={title:'Fun fact · '+act.fact.title,text:act.fact.text,x:X,y:ay+.75,z:Z};
+else if(act.say&&W>.8){const tx=typeof act.say==='function'?act.say(prog):act.say;if(tx)label={text:tx,x:X,y:ay+.75,z:Z};}
 }
 }
-return {update,label:()=>label,root};
+return {update,label:()=>label,point:()=>PT,root};
 })();
 
 function update(dt,time,pw,camPos,aspect){
@@ -3352,7 +3351,7 @@ petals.geometry.attributes.position.needsUpdate=true;
 }
 
 if(typeof window!=='undefined')window.__park={spawn:wildSpawn,season:SEASON,stage:STAGE,count:()=>wild.length,dbg:()=>{const P=curve.getPointAt(wCurP),T=curve.getTangentAt(wCurP);return JSON.stringify({p:wCurP,len:length,dir:wDir,P:[P.x,P.z],T:[T.x,T.z]})+JSON.stringify(wild.map(a=>[a.kind,a.g.position.x.toFixed(1),a.g.position.y.toFixed(1),a.g.position.z.toFixed(1),a.state]))},face:(p)=>{const a=wLast;if(!a)return 0;const P=curve.getPointAt(p),T=curve.getTangentAt(p);return Math.atan2(-(a.g.position.x-P.x),-(a.g.position.z-P.z))-Math.atan2(-T.x,-T.z);}};
-return {curve:WALK.curve,length:WALK.length,avLabel:AV.label,signPos,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng,yawInfo:WALK.yawInfo};
+return {curve:WALK.curve,length:WALK.length,avLabel:AV.label,avPoint:AV.point,signPos,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng,yawInfo:WALK.yawInfo};
 }
 // </world>
 
@@ -3662,7 +3661,7 @@ return {setOn};
 })();
 let target=0,pos=0,prevPos=0,walk=0,yawS=null,time=0;
 try{const sp=parseFloat(sessionStorage.getItem('dn-pos'));sessionStorage.removeItem('dn-pos');if(sp>0&&sp<1){target=pos=prevPos=sp;}}catch(e){}
-let dwell=0;const dwellDone=[],pauseT=[];
+let dwell=0;const dwellDone=[],pauseT=[],popGate=[];
 let jump=null,dragging=false,lastX=0,lastY=0,dirKey=0;
 const look={yaw:0};
 const keys={};
@@ -3682,6 +3681,7 @@ if(d<.002){target=t;return;}
 jump={from:pos,to:t,e:0,dur:clamp(d*L/38,1.6,5.5)};
 }
 goTo=startJump;
+window.__goto=p=>{jump=null;target=pos=prevPos=p;};window.__pg=popGate;
 has3D=true;
 
 /* input */
@@ -3805,6 +3805,11 @@ if(sg){
 _v.set(sg.x,sg.y,sg.z);dist=camera.position.distanceTo(_v);_v.project(camera);
 const on=_v.z<1&&Math.abs(_v.x)<1.2&&_v.y>-1.2&&_v.y<1.3;
 co=on?smooth(clamp((19-dist)/5,0,1))*smooth(clamp((dist-2.6)/2.4,0,1)):0;
+if(STOPS[i].project&&world.rng&&world.rng[i]){
+const pp=world.avPoint&&world.avPoint(),r0=world.rng[i][0];
+if(pp&&pp.i===i&&pp.W>.7)popGate[i]=true;else if(pos<r0-2/L-.034)popGate[i]=false;
+if(!popGate[i]&&pos<r0)co=0;
+}
 sx=(_v.x*.5+.5)*innerWidth;sy=(-_v.y*.5+.5)*innerHeight;
 if(co>0){const hh=sh.ctr.offsetHeight||230,ov=(hh+64)-(sy-30);co*=clamp(1-(ov-34)/46,0,1);}
 }
