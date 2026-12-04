@@ -581,6 +581,8 @@ paras:[
 ],
 closing:'There is a little something around every corner. Come explore.'};
 const FACTS=[
+{t:.15,side:1,title:'Trail lover',text:'I love going for walks, exploring new trails and spending time outdoors. There is something about being surrounded by nature that helps me slow down and recharge.'},
+{t:.2,side:-1,title:'Content creator',text:'I am also a content creator on Instagram, where I share snippets of my everyday life, collaborate with brands and bring stories to life through content.'},
 {t:.195,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
 {t:.345,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
 {t:.495,side:1,title:'Inner kid',text:'I love board games, silly challenges and any excuse to bring out my inner kid.'},
@@ -1988,6 +1990,29 @@ signPost(sx,sz,Math.atan2(vx,vz),st.signTop||('SKILL 0'+(d.i+1)),st.sign||NAMES[
 signPos[d.i]={x:sx,y:gy(sx,sz)+2.35,z:sz};
 clear.push({x:sx,z:sz,r:1.6});
 });
+/* a small trail loop off the path (the stroll on the trail) */
+const TRAIL=(()=>{
+const spec=[[.162,2.4],[.172,3.6],[.183,4.4],[.194,4.4],[.203,3.6],[.211,2.4]];
+const pts=spec.map(q=>{const sp=sideSpot(q[0],1,q[1]);return new THREE.Vector3(sp.x,0,sp.z);});
+const cv=new THREE.CatmullRomCurve3(pts);
+const N=48,pos=[],idx=[];
+for(let k=0;k<=N;k++){const t=k/N,p=cv.getPointAt(t),tg=cv.getTangentAt(t),w=.55+.12*Math.sin(t*9);
+const lx=p.x-tg.z*w,lz=p.z+tg.x*w,rx=p.x+tg.z*w,rz=p.z-tg.x*w;
+pos.push(lx,gy(lx,lz)+.07,lz,rx,gy(rx,rz)+.07,rz);
+if(k<N){const a=k*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+clear.push({x:p.x,z:p.z,r:1.5});}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xa8875c,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+m.receiveShadow=true;scene.add(m);
+/* trail marker post */
+const g=new THREE.Group();scene.add(g);
+const e0=pts[0],tg0=cv.getTangentAt(0);const mx=e0.x-tg0.z*1.4,mz=e0.z+tg0.x*1.4,my=gy(mx,mz);
+box(g,.12,1.1,.12,M.timberDk,mx,my+.55,mz);box(g,.7,.22,.05,M.timber,mx,my+1.0,mz,Math.atan2(tg0.x,tg0.z));
+for(let k=0;k<5;k++){const t=.12+k*.19,p=cv.getPointAt(t),tg=cv.getTangentAt(t),sd=k%2?1:-1;const rx=p.x-tg.z*sd*1.1,rz=p.z+tg.x*sd*1.1;
+const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.16+.05*(k%3),0),M.rock||new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:.95}));r.position.set(rx,gy(rx,rz)+.08,rz);r.scale.y=.6;r.rotation.y=k;g.add(r);}
+if(typeof window!=='undefined')window.__trail=cv;
+return cv;
+})();
 
 /* ---------- plaques (the green boards are no longer used for fun facts) ---------- */
 const plaqueFocus=[];
@@ -3078,7 +3103,9 @@ plant.position.set(0,1.0,.34);rig.add(plant);plant.visible=false;
 const pot=new THREE.Group();part(pot,new THREE.CylinderGeometry(.06,.075,.13,14),mk(0xb5643a,.9),0,0,0);part(pot,new THREE.CylinderGeometry(.045,.045,.02,14),mk(0x7a3f22),0,.06,0);
 pot.position.set(0,1.0,.33);rig.add(pot);pot.visible=false;
 const mic=new THREE.Group();part(mic,new THREE.CylinderGeometry(.014,.016,.15,8),mk(0x222222,.4),0,.03,0);part(mic,new THREE.SphereGeometry(.03,10,8),mk(0x444444,.4),0,.12,0);mic.position.set(0,0,.03);aR.hand.add(mic);mic.visible=false;
-const PR={cup,cone,laptop,plant,pot,mic};
+const phone=new THREE.Group();part(phone,new THREE.BoxGeometry(.075,.15,.012),mk(0x1b1d20,.3),0,0,0);part(phone,new THREE.BoxGeometry(.062,.132,.004),mk(0x9ad0ff,.2),0,0,-.008);part(phone,new THREE.SphereGeometry(.009,6,5),mk(0x555a60,.3),.02,.05,.009);
+phone.position.set(0,-.02,.06);phone.rotation.x=-.3;aR.hand.add(phone);phone.visible=false;
+const PR={cup,cone,laptop,plant,pot,mic,phone};
 /* poses (everything is driven by scroll: t is scroll-distance, never the clock) */
 const KEYS=['sp','hd','hdy','shLx','shLz','shRx','shRz','elLx','elRx','elRz','hpL','hpR','knL','knR'];
 const cur={};KEYS.forEach(k=>cur[k]=0);
@@ -3097,6 +3124,7 @@ case 'reach':p.shRx=-1.5;p.elRx=-.3;break;
 case 'lick':p.shRx=-.9-.5*m;p.elRx=-1.3-.7*m;p.hd=.06;p.shLx=-.1;break;
 case 'chai':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shRx=-.8-.4*m;p.elRx=-1.3-.6*m;p.shLx=-.5;p.elLx=-1.0;break;
 case 'laptop':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shLx=p.shRx=-.9;p.elLx=-1.0+Math.sin(t*5)*.06;p.elRx=-1.0+Math.sin(t*4.6)*.06;p.hd=.3;break;
+case 'film':p.shRx=-1.95;p.shRz=-.15;p.elRx=-.9;p.shLx=-.35+Math.sin(t*3.2)*.55;p.shLz=.35;p.elLx=-.5;p.hd=-.05+Math.sin(t*2.1)*.05;p.hdy=Math.sin(t*1.6)*.12;break;
 case 'present':p.shLx=p.shRx=-1.0;p.elLx=p.elRx=-1.3;break;
 case 'pot':p.shLx=p.shRx=-.9;p.elLx=p.elRx=-1.25;p.hd=.35;p.sp=.08;break;
 }
@@ -3152,7 +3180,7 @@ return {x:w.x,z:w.z,yaw:d.th+phi,hy:ly,pitch,pose:sg.pose};
 }});
 }else if(d.type==='lake'&&d.dock){
 const w=L2W(d.x,d.z,d.th,-1.0,d.dock.z1+.6),yaw=d.th+Math.PI,hy=d.dock.yd+.59;
-stopActs.push({zone,in:.45,out:.15,say:'A quiet moment at the lake',fact:FB('Chai & Bollywood'),fp:.55,at:()=>({x:w.x,z:w.z,yaw,hy,pose:'chai',props:['cup']})});
+stopActs.push({zone,in:.45,out:.15,say:'Filming for Instagram',fact:FB('Content creator'),fp:.55,at:(prog,pw,cam)=>{const x=w.x+Math.sin(d.th)*.0,z=w.z;return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),hy:d.dock.yd+.98,pose:'film',props:['phone']};}});
 }else if(d.type==='fountain'){
 const C={x:d.x+u.x*3.2+n.x*5.7,z:d.z+u.z*3.2+n.z*5.7},A={x:d.x+u.x*3.7+n.x*3.7,z:d.z+u.z*3.7+n.z*3.7};
 const cy2=Math.atan2(-n.x,-n.z);
@@ -3170,10 +3198,9 @@ const sgn=tex(256,64,x=>{x.fillStyle='#e98aa5';x.fillRect(0,0,256,64);x.fillStyl
 if(sgn){const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.3),new THREE.MeshStandardMaterial({map:sgn,roughness:.8}));pl.position.set(0,.66,.46);g.add(pl);}
 for(const q of [-.45,0,.45]){cyl(g,.0,.05,.14,mk(0xd9a860),q,1.22,.25,8);const sc=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),[pink,mint,cream][Math.round((q+.45)/.45)]);sc.position.set(q,1.33,.25);g.add(sc);}
 clear.push({x:C.x,z:C.z,r:2});
-stopActs.push({zone,in:.4,out:.2,say:'Ice cream break!',fact:FB('Plant collector'),fp:.62,at:(prog)=>{
-const toC=Math.atan2(n.x,n.z),toCam=Math.atan2(-u.x,-u.z),a=prog<.5;
-return {x:A.x,z:A.z,yaw:a?toC:toCam,pose:a?'reach':'lick',props:a?[]:['cone']};
-}});
+const bY=Math.atan2(-u.x,-u.z),bn=benchAt(A.x,A.z,bY);
+stopActs.push({zone,in:.4,out:.2,say:'Chai by the fountain',fact:FB('Chai & Bollywood'),fp:.5,at:()=>({x:bn.x,z:bn.z,yaw:bY,hy:hipsOn(bn.x,bn.z),pose:'chai',props:['cup']})});
+
 }else if(d.type==='workshop'){
 const w=W(d,2.75,-.7),bp=W(d,.9,-1.1),yaw=Math.atan2(bp.x-w.x,bp.z-w.z);
 stopActs.push({zone,in:.4,out:.2,say:'Building a tiny model',at:()=>({x:w.x,z:w.z,yaw,pose:'reach',props:[]})});
@@ -3190,6 +3217,10 @@ return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),pose:'wave',props:[]};
 }});
 }
 });
+stopActs.push({zone:()=>[.131,.167],in:.2,out:.2,say:'A little trail stroll',fact:FB('Trail lover'),fp:.5,at:(prog)=>{
+const t=cl((prog-.1)/.8,0,1),p=TRAIL.getPointAt(t),tg=TRAIL.getTangentAt(t);
+return {x:p.x,z:p.z,yaw:Math.atan2(tg.x,tg.z),pose:'walk',props:[]};
+}});
 dests.forEach((d,i)=>{
 if(!stops[i].project)return;
 const r=()=>WALK.rng[i][0];
@@ -3520,6 +3551,7 @@ setFov();
 
 const aniso=renderer.capabilities&&renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1;
 const world=buildWorld(THREE,scene,{lowPower:coarse,shadows:renderer.shadowMap.enabled,stops:STOPS,petals:!reduce,anisotropy:aniso,renderer,facts:FACTS,about:ABOUT});
+if(typeof window!=="undefined")window.__world=world;
 const L=world.length;
 STOPS.forEach((s,i)=>{s.t=world.stopT[i];});
 FACTS.forEach(f=>{f.t=world.b2w(f.t);});
