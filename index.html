@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #restart.show{opacity:1;visibility:visible}
 #curtain{position:fixed;inset:0;z-index:40;background:#f2ede2;opacity:0;pointer-events:none;transition:opacity .8s ease}
 #curtain.on{opacity:1;pointer-events:auto}
-.card.endCard{pointer-events:auto}
+.card.endCard{pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 140px);overflow:auto}
 .endRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .endAward{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 14px;padding:10px 12px;background:#fff;border:1px solid #c65f2640;border-left:3px solid var(--accent);cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 8px 22px #3b332014;transition:transform .2s}
 .endAward:hover{transform:translateY(-2px)}
@@ -542,7 +542,7 @@ after:[
 {h:'Core Values',full:true,items:['Cultural Heritage','Inclusive Connection','Community Co-Creation','Intergenerational Engagement','Reflection & Restoration','Creative Expression']}],
 more:[{one:true,gallery:[{src:'images/cd-inclusive-diagram.jpg',cap:'Inclusive Diagram',head:true,w:'55%'}]}]},
 {h:'04. Spatial Development',one:true,
-gallery:[{src:'images/cd-bubble-diagram.jpg',cap:'Bubble Diagram – Dor',head:true}]},
+gallery:[{src:'images/cd-bubble-diagram-landscape.jpg',cap:'Bubble Diagram – Dor',head:true,w:'68%'}]},
 {h:'05. Final Design',two:true,
 gallery:[
 {src:'images/cd-final-floor-plan.jpg',cap:'Floor Plan: The layout is organized around a central co-creation zone, with surrounding spaces arranged to support clear circulation and a connected customer experience.',span:true},
@@ -3609,7 +3609,7 @@ if(s.kind==='fn'){const r=s.fn(k);return {...r,phase:'act',q,say:s.say?s.say(k):
 const p=polyAt(OUT,0);return {...p,pose:'stand',props:[],phase:'act',q};
 }
 R.at2=at2;
-return {zone:()=>[z0,z1e],route:true,at2,fact:o.fact,fp:o.fp!==undefined?o.fp:.2};
+return {zone:()=>[z0,z1e],route:true,at2,follow:!!o.follow,fact:o.fact,fp:o.fp!==undefined?o.fp:.2};
 }
 dests.forEach((d,i)=>{
 const zone=()=>{const r=WALK.rng[i];return [r[0],d.type==='gazebo'?1.0001:r[1]];};
@@ -3639,7 +3639,7 @@ const fixed=sg.slide||sg.h!==undefined||sg.pose==='climb';
 return {x:w.x,z:w.z,yaw:fixed?d.th+phi:undefined,hy:ly,pitch,pose:sg.pose};
 };
 const say=k=>{const tm=k*CT;return tm>SL0+.15&&tm<SL1-.1?'Wheee!':null;};
-stopActs.push(routeAct(d,i,{entry:[[0,9.6],[0,7.2],[0,4.3,H]],steps:[{fn,cost:1,say,end:[-1.2,4.75]}],exit:[[-1.25,5.2],[-2.3,6.4]],edgeZ:9.4,fact:FB('Inner kid'),fp:(SL1+.4)/CT,hold:4}));
+stopActs.push(routeAct(d,i,{entry:[[0,9.6],[0,7.2],[0,4.3,H]],steps:[{fn,cost:1,say,end:[-1.2,4.75]}],exit:[[-1.25,5.2],[-2.3,6.4]],edgeZ:9.4,follow:true,fact:FB('Inner kid'),fp:(SL1+.4)/CT,hold:4}));
 }else if(d.type==='lake'&&d.dock){
 const sh=lake.shoreLz,DH=d.dock.yd+.035+.89,z1=d.dock.z1;
 stopActs.push(routeAct(d,i,{entry:[[0,sh+3.2],[0,sh+1.4],[0,sh+.7,DH],[.3,z1+6.2,DH],[.5,z1+3.2,DH]],
@@ -3765,8 +3765,10 @@ if(gimbal.visible){const gl=.5*Math.max(.04,(Aa&&Aa.gim!==undefined)?Aa.gim:1);g
 root.visible=true;
 LOOK=null;
 if(RT){let w=0;
-if(RT.phase==='out')w=RT.f<=1?sm(cl(RT.f/.12,0,1)):1-sm(cl(RT.f-1,0,1));
-else if(RT.phase==='in')w=.5*(1-sm(cl((RT.f-.55)/.45,0,1)));
+const FW=act.follow?.95:0;
+if(RT.phase==='out')w=Math.max(FW*(1-sm(cl(RT.f/.15,0,1))),RT.f<=1?sm(cl(RT.f/.12,0,1)):1-sm(cl(RT.f-1,0,1)));
+else if(RT.phase==='in')w=FW?.5+(FW-.5)*sm(cl(RT.f,0,1)):.5*(1-sm(cl((RT.f-.55)/.45,0,1)));
+else if(RT.phase==='act')w=FW;
 if(w>0)LOOK={x:X,y:ay+.3,z:Z,w};}
 label=null;
 if(act&&act.route){
