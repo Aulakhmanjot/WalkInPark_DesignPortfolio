@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f6f1e7;--ink:#24372c;--sage:#6f8467;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+:root{--cream:#f6f1e7;--ink:#24372c;--sage:#6f8467;--accent:#c65f26;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#e4efe0;color:var(--ink);font-family:var(--sans)}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -45,12 +45,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .aboutWrap p{font-size:16.5px;line-height:1.75;color:#3d4d41;margin:0 0 1em}
 .abVals{display:grid;gap:12px}
 .abVals div{background:#faf7f0;padding:18px 22px;box-shadow:0 10px 30px #3b332012}
-.abVals h3{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 8px}
+.abVals h3{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .abVals p{margin:0;font-size:15.5px;line-height:1.65}
 .abPlant{display:block;width:100%;max-width:440px;height:auto;margin:22px 0 0;box-shadow:0 12px 36px #3b332020}
 .msgForm{margin-top:34px;display:grid;gap:14px;position:relative}
 .msgForm h2{font:500 28px/1.2 var(--serif);margin:0;color:#14261b}
-.msgForm label{display:grid;gap:6px;font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage)}
+.msgForm label{display:grid;gap:6px;font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 .msgForm input[type=text],.msgForm input[type=email],.msgForm textarea{font:400 16px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:#14261b;background:#faf7f0;border:1px solid #24372c30;border-radius:4px;padding:13px 14px;width:100%;box-sizing:border-box;resize:vertical}
 .msgForm input:focus,.msgForm textarea:focus{outline:2px solid var(--sage);outline-offset:1px;background:#fff}
 .msgForm .dlBtn{justify-self:start;border:0;cursor:pointer;font-family:var(--sans)}
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cList{display:grid;gap:14px;margin-top:8px}
 .cList a,.cList div{display:block;background:#faf7f0;padding:22px 26px;text-decoration:none;color:#14261b;font:500 22px/1.3 var(--serif);box-shadow:0 12px 40px #3b332014;transition:background .2s,transform .2s;overflow-wrap:anywhere}
 .cList a:hover{background:#fff;transform:translateY(-2px)}
-.cList span{display:block;font:700 11px/1 var(--sans);letter-spacing:.24em;color:var(--sage);margin-bottom:10px}
+.cList span{display:block;font:700 11px/1 var(--sans);letter-spacing:.24em;color:var(--accent);margin-bottom:10px}
 @media(max-width:560px){#topbar{flex-wrap:wrap;row-gap:10px;align-items:flex-start}#brand{width:100%}#topRight{width:100%;justify-content:flex-end;gap:6px}.tbBtn,#indexBtn{padding:8px 11px;font-size:10.5px;letter-spacing:.1em}#seasonBtn{padding:8px 10px!important}#topRight{flex-wrap:wrap}.cList a,.cList div{font-size:19px;padding:18px 20px}}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);z-index:7;opacity:.8}
 
@@ -147,19 +147,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pHero.split{display:flex;gap:4px;height:min(46vh,420px);background:#f2ede2}
 .pHero.split .half{flex:1;position:relative;background:#faf7f0;display:flex;align-items:center;justify-content:center;padding:30px 22px;min-width:0}
 .pHero.split .half img{width:100%;height:100%;object-fit:contain}
-.halfTag{position:absolute;left:18px;bottom:14px;font:700 10.5px/1 var(--sans);letter-spacing:.24em;color:var(--sage)}
+.halfTag{position:absolute;left:18px;bottom:14px;font:700 10.5px/1 var(--sans);letter-spacing:.24em;color:var(--accent)}
 @media(max-width:640px){.pHero.split{flex-direction:column;height:auto}.pHero.split .half{height:24vh;padding:16px 14px}}
 .pHero.contain{background:#fff}
 .pHero.contain img{object-fit:contain}
 .pWrap{max-width:1080px;margin:0 auto;padding:42px max(24px,5vw) 90px}
-.pWrap .eyebrow{font:700 11px var(--sans);letter-spacing:.3em;color:var(--sage)}
+.pWrap .eyebrow{font:700 11px var(--sans);letter-spacing:.3em;color:var(--accent)}
 .pWrap h1{font:500 clamp(38px,6vw,68px)/1.02 var(--serif);margin:14px 0 22px;color:#14261b}
 .pMeta{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0 0 34px;padding:16px 0;border-top:1px solid #24372c22;border-bottom:1px solid #24372c22}
 .pMeta div{font:15px/1.5 var(--sans);color:#3e4f43}
-.pMeta b{display:block;font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+.pMeta b{display:block;font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .pLead{max-width:720px;font-size:clamp(17px,2vw,20px);line-height:1.7;color:#2b4132;margin:0 0 34px}
 .pCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px 40px;margin-bottom:44px}
-.pCols h3{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;color:var(--sage)}
+.pCols h3{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}
 .pCols .full{grid-column:1/-1}
 .pCols .full p{max-width:820px}
 .pCols p+p{margin-top:12px}
@@ -173,6 +173,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pGallery figure{margin:0}
 .pGallery.one{grid-template-columns:1fr}
 .pGallery.two{grid-template-columns:repeat(2,1fr);align-items:start}
+.pGallery.three{grid-template-columns:repeat(3,1fr);align-items:start}
+@media(max-width:860px){.pGallery.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pGallery.three{grid-template-columns:1fr}}
 .pBanner{display:block;width:100%;height:auto;margin:0 0 34px}
 @media(max-width:640px){.pGallery.two{grid-template-columns:1fr}}
 .pPart{margin-top:64px}
@@ -183,7 +186,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pAfter .pCols{margin-bottom:6px}
 .pPart:first-of-type{margin-top:8px}
 .pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
-.pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
+.pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 26px}
 .pGallery img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #3b332018;cursor:zoom-in;transition:transform .25s}
 .pGallery img.fit{aspect-ratio:3/2;object-fit:contain}.pGallery img.fit169{aspect-ratio:16/9;object-fit:contain}
 .pGallery img.tall{aspect-ratio:4/5;object-fit:contain}
@@ -191,7 +194,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pGallery img.bare{background:transparent;box-shadow:none}
 .pGallery figcaption b{color:#2f3d33}
 .pGallery img:hover{transform:translateY(-3px)}
-.pFigH{font:700 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 10px}
+.pFigH{font:700 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 .pGallery figcaption{font:13px/1.5 var(--sans);color:#5d6a60;margin-top:10px}
 #lightbox{position:fixed;inset:0;z-index:50;background:rgba(18,28,22,.93);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 #lightbox.open{display:flex}
@@ -428,13 +431,47 @@ sections:[
 ],
 one:true,
 gallery:[
+{src:'images/cad-sheet-0.png',cap:'Cover Sheet',head:true},
 {src:'images/cad-sheet-1.png',cap:'Base Building Plan',head:true},
 {src:'images/cad-sheet-2.png',cap:'Partition Plan',head:true},
 {src:'images/cad-sheet-3.png',cap:'Furniture Plan',head:true},
 {src:'images/cad-sheet-4.png',cap:'Interior Elevations',head:true},
 {src:'images/cad-sheet-5.png',cap:'Millwork Details',head:true}
 ]}},
-{t:.365,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
+{t:.345,place:'easel',sign:'PERSPECTIVE DRAWING',eyebrow:'03 â SKILL',title:'Perspective Drawing',
+text:'Hand-drawn perspective studies exploring spatial depth, furniture and the history of chair design.',
+project:{
+thumb:'images/pd-living-room.jpg',
+hero:'images/pd-living-room.jpg',
+meta:[['PROJECT','Interior Perspective Drawings'],['PROJECT TYPE','Hand Drawing Studies']],
+sections:[
+{h:'Project overview',full:true,text:'A series of single-point perspective drawings created for a live-work condo project, exploring the living room and pottery studio. The exercises focused on spatial depth, furniture placement and translating interior layouts into perspective views.'}
+],
+parts:[
+{h:'01. Perspective Drawings',sub:'Interior Perspective Drawings',two:true,
+gallery:[
+{src:'images/pd-living-room.jpg',cap:'Single-Point Perspective of the Living Room',head:true},
+{src:'images/pd-pottery-studio.jpg',cap:'Single-Point Perspective of the Pottery Studio',head:true}
+]},
+{h:'02. Textile Study',sub:'Textile Study of a Chair',
+sections:[
+{h:'Project overview',full:true,text:'A study exploring the relationship between upholstery, fabric patterns and chair design. The exercise focused on observing textile details, textures and how fabric choices contribute to the overall appearance of a furniture piece.'}
+],
+one:true,
+gallery:[{src:'images/pd-textile-study.jpg',cap:'Textile Study',head:true,w:'78%'}]},
+{h:'03. History of Chair Design',sub:'Furniture History',three:true,
+sections:[
+{h:'Project overview',full:true,text:'A series of five perspective drawings exploring chair designs from different historical periods. The exercise examined the evolution of furniture forms, materials and construction details, highlighting how design styles changed over time.'}
+],
+gallery:[
+{src:'images/pd-chair-gothic.png',bare:true,tall:true,cap:'High-Backed Gothic Chair: Gothic Period, 12th–15th Century, Europe. A symbol of status and authority, traditionally used by noblemen and clergy in ceremonial spaces. Made from solid oak or walnut, the chair featured a tall back, vertical proportions and intricate carved details inspired by Gothic architecture.'},
+{src:'images/pd-chair-rococo.png',bare:true,tall:true,cap:'French Rococo Armchair: Fauteuil en Cabriolet. Rococo Period, c. 1750–1760, France. Designed for refined interiors and social gatherings, this armchair features flowing curves, a concave back and outward-turned legs. Its lightweight construction and open armrests reflect the Rococo shift toward comfort, elegance and more informal social interaction.'},
+{src:'images/pd-chair-savonarola.png',bare:true,tall:true,cap:'Savonarola Chair: Italian Renaissance, 15th–16th Century, Italy. Featuring a distinctive X-shaped wooden frame inspired by ancient Roman folding chairs, the Savonarola chair combined portability with stability. Often crafted from walnut with leather or velvet seating, it reflected Renaissance craftsmanship and classical influences.'},
+{src:'images/pd-chair-queen-anne.png',bare:true,tall:true,cap:'Queen Anne Chair: Queen Anne Period, Early 18th Century, England. Known for its elegant cabriole legs, curved back and upholstered seat, the Queen Anne chair introduced a lighter and more graceful style of furniture. Often crafted from walnut, it reflected a growing emphasis on comfort, refined craftsmanship and domestic living.'},
+{src:'images/pd-chair-spanish.png',bare:true,tall:true,cap:'Spanish Folding Armchair: Spanish Renaissance, 16th Century, Spain. Featuring a tall back, structured frame and armrests, this folding chair was designed to convey authority and social status. Its combination of portability and formal proportions reflected Spanish Renaissance craftsmanship and the importance of hierarchy and ceremony.'}
+]}
+]}},
+{t:.455,place:'fountain',sign:'RENDERING',eyebrow:'04 — SKILL',title:'Rendering',
 text:'Bringing design ideas to life through hand and digital rendering techniques',
 project:{
 thumb:'images/rn-hand-1.jpg',
@@ -459,7 +496,7 @@ gallery:[
 {src:'images/rn-digital-1-exterior.jpg',cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
 ]}},
-{t:.495,place:'garden',sign:'SPACE PLANNING',eyebrow:'04 — SKILL',title:'Space Planning',
+{t:.560,place:'garden',sign:'SPACE PLANNING',eyebrow:'05 — SKILL',title:'Space Planning',
 text:'Developing functional layouts through zoning, adjacencies and circulation',
 project:{
 thumb:'images/sp-2-bubble-diagram-2.jpg',
@@ -484,7 +521,7 @@ after:[{h:'Planning considerations',full:true,items:['Allowing adequate clearanc
 gallery:[{src:'images/sp-4-final-floor-plan.jpg',cap:'Final Furniture Plan'}],
 after:[{h:'Key design decisions',full:true,items:['Split-level workspace to create separation.','Dual-access ensuite for convenience.','Custom built-ins for integrated storage.','Floating and arched shelving for display.']}]}
 ]}},
-{t:.625,place:'kiosk',sign:'RESEARCH & CONCEPT DEVELOPMENT',eyebrow:'05 — SKILL',title:'Research & Concept Development',
+{t:.665,place:'kiosk',sign:'RESEARCH & CONCEPT DEVELOPMENT',eyebrow:'06 — SKILL',title:'Research & Concept Development',
 text:'Turning research and insight into a clear concept, brand identity and spatial design.',
 project:{
 thumb:'images/cd-logo.png',thumbFit:'contain',
@@ -533,7 +570,7 @@ gallery:[
 {src:'images/cd-final-packaging.png',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',fit169:true,bare:true}
 ]}
 ]}},
-{t:.755,place:'stage',sign:'EVENT HOSTING & PANEL MODERATION',eyebrow:'06 — SKILL',title:'Event Hosting & Panel Moderation',
+{t:.770,place:'stage',sign:'EVENT HOSTING & PANEL MODERATION',eyebrow:'07 — SKILL',title:'Event Hosting & Panel Moderation',
 text:'Hosting events, introducing speakers and engaging audiences.',
 project:{
 thumb:'images/dsc05691.jpg',
@@ -549,7 +586,7 @@ gallery:[
 {src:'images/dsc05710.jpg'},
 {src:'images/img_7230.jpg'}
 ]}},
-{t:.858,place:'workshop',sign:'MODEL MAKING & PROTOTYPING',eyebrow:'07 — SKILL',title:'Model Making & Prototyping',
+{t:.868,place:'workshop',sign:'MODEL MAKING & PROTOTYPING',eyebrow:'08 — SKILL',title:'Model Making & Prototyping',
 text:'Creating physical models and prototypes to explore design concepts, understand spatial relationships and bring ideas into three-dimensional form.',
 project:{
 thumb:'images/mm-livework-top.jpg',
@@ -566,8 +603,8 @@ sections:[
 ],
 two:true,
 gallery:[
-{src:'images/mm-livework-top.jpg'},
-{src:'images/mm-livework-3d.jpg'}
+{src:'images/mm-livework-top.jpg',fit:true},
+{src:'images/mm-model-photo.png',bare:true,fit:true}
 ]},
 {h:'02. Lantern Design',
 meta:[['PROJECT TYPE','Creative Exploration | Story-telling']],
@@ -584,7 +621,7 @@ gallery:[
 {src:'images/mm-lantern-detail.png',bare:true,tall:true}
 ]}
 ]}},
-{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'08 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
+{t:.961,place:'gazebo',sign:'ABOUT & CONTACT',signTop:'ABOUT',eyebrow:'09 — ABOUT & CONTACT',title:"Let's make something good",text:'A little about me, and how to start a conversation. My resume and contact details are always up at the top of the page.'}
 ];
 
 /* ---------- ABOUT ME: the intro on the landing page, then one plaque per fun fact along the path ----------
@@ -600,7 +637,7 @@ const FACTS=[
 {t:.15,side:1,title:'Trail lover',text:'I love going for walks, exploring new trails and spending time outdoors. There is something about being surrounded by nature that helps me slow down and recharge.'},
 {t:.2,side:-1,title:'Content creator',text:'I am also a content creator on Instagram, where I share snippets of my everyday life, collaborate with brands and bring stories to life through content.'},
 {t:.195,side:1,title:'Chai & Bollywood',text:'I can never say no to a good cup of chai and a Bollywood movie.'},
-{t:.345,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
+{t:.300,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
 {t:.495,side:1,title:'Inner kid',text:'I love board games, silly challenges and any excuse to bring out my inner kid.'},
 {t:.84,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
 ];
@@ -1125,7 +1162,7 @@ return {x:p.x-tg.z*side*off,z:p.z+tg.x*side*off,px:p.x,pz:p.z};
 function L2W(cx,cz,th,lx,lz){return {x:cx+lx*Math.cos(th)+lz*Math.sin(th),z:cz-lx*Math.sin(th)+lz*Math.cos(th)};}
 
 /* ---------- the destinations: every project is a place in the park ---------- */
-const TYPES=['playground','lake','fountain','garden','kiosk','stage','workshop','gazebo'];
+const TYPES=['playground','lake','easel','fountain','garden','kiosk','stage','workshop','gazebo'];
 const dests=stops.map((st,i)=>{
 const type=st.place||TYPES[i%4];
 const P=curve.getPointAt(st.t);
@@ -1139,7 +1176,7 @@ const sp=sideSpot(st.t,side,off);
 x=sp.x;z=sp.z;fx=P.x-x;fz=P.z-z;
 }
 const fl=Math.hypot(fx,fz)||1;
-return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,fountain:7.6,garden:6.9,kiosk:7.6,stage:7.6,workshop:7.6,gazebo:8.4}[type]||8};
+return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,easel:7.2,fountain:7.6,garden:6.9,kiosk:7.6,stage:7.6,workshop:7.6,gazebo:8.4}[type]||8};
 });
 const lake=dests.find(d=>d.type==='lake')||null;
 if(lake){lake.rx=22;lake.rz=17;}
@@ -1816,6 +1853,83 @@ const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),new THREE.MeshStandardMa
 sg.position.set(0,Ht-.15,Zf+.62);g.add(sg);}catch(e){}
 focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
 }
+function buildEasel(d){
+const g=destGroup(d);
+plaza(g,6.4,4.0);
+const dk=M.timberDk,wd=M.timber;
+const canvasM=new THREE.MeshStandardMaterial({color:0xf7f1e2,roughness:.95});
+/* a big open timber frame: the view that gets drawn */
+const FW=4.8,FH=3.2,FZ=-2.7;
+for(const s of [-1,1])box(g,.2,FH,.2,dk,s*FW/2,FH/2+.04,FZ);
+box(g,FW+.6,.22,.24,dk,0,FH+.12,FZ);
+box(g,FW+.2,.14,.2,dk,0,1.0,FZ);
+for(const s of [-1,1])box(g,.9,.12,.12,dk,s*(FW/2-.35),FH-.3,FZ,0,0,s*.5);
+/* two easels, angled to the frame */
+let sketchTex=null,gridTex=null;
+try{
+const c=document.createElement('canvas');c.width=320;c.height=400;const x=c.getContext('2d');
+x.fillStyle='#f8f2e3';x.fillRect(0,0,320,400);
+x.strokeStyle='#6a6256';x.lineWidth=2.6;
+const vx=170,vy=200;
+x.beginPath();x.moveTo(0,vy);x.lineTo(320,vy);x.stroke();
+x.strokeStyle='#8f8775';x.lineWidth=2;
+for(const q of [[10,30],[10,370],[310,30],[310,370],[10,200],[310,200]]){x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(vx,vy);x.stroke();}
+x.strokeStyle='#3f4a42';x.lineWidth=4;
+x.strokeRect(104,146,118,112);
+x.lineWidth=3;x.strokeStyle='#5d6a60';
+x.strokeRect(36,236,96,62);x.strokeRect(228,150,64,96);
+x.fillStyle='#c65f26';x.beginPath();x.arc(vx,vy,3.4,0,6.3);x.fill();
+sketchTex=new THREE.CanvasTexture(c);sketchTex.colorSpace=THREE.SRGBColorSpace;
+}catch(e){}
+try{
+const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d');
+x.fillStyle='#fbf6ea';x.fillRect(0,0,256,320);
+x.strokeStyle='#c8bfaa';x.lineWidth=2;
+for(let k=16;k<256;k+=24){x.beginPath();x.moveTo(k,0);x.lineTo(k,320);x.stroke();}
+for(let k=16;k<320;k+=24){x.beginPath();x.moveTo(0,k);x.lineTo(256,k);x.stroke();}
+x.strokeStyle='#45563f';x.lineWidth=4.5;
+x.beginPath();x.moveTo(40,250);x.lineTo(40,120);x.lineTo(150,86);x.lineTo(216,132);x.lineTo(216,250);x.stroke();
+x.beginPath();x.moveTo(40,120);x.lineTo(216,132);x.stroke();
+gridTex=new THREE.CanvasTexture(c);gridTex.colorSpace=THREE.SRGBColorSpace;
+}catch(e){}
+function easelAt(lx,lz,ry,t){
+const e=new THREE.Group();e.position.set(lx,0,lz);e.rotation.y=ry;g.add(e);
+rod(e,-.44,.02,.22,-.16,1.66,-.02,.046,dk,6);
+rod(e,.44,.02,.22,.16,1.66,-.02,.046,dk,6);
+rod(e,0,.02,-.78,0,1.54,-.04,.046,dk,6);
+box(e,1.04,.08,.17,dk,0,.96,.13);
+box(e,.1,.1,.4,dk,0,.78,-.3);
+const m=t?new THREE.MeshStandardMaterial({map:t,roughness:.95}):canvasM;
+box(e,.94,1.1,.05,m,0,1.52,.08,0,-.1);
+return e;
+}
+easelAt(-1.5,-.1,.42,sketchTex);
+easelAt(1.55,.35,-.5,gridTex);
+/* a stool and a small supply table */
+cyl(g,.26,.23,.48,wd,-.1,.26,1.15,12);
+for(let k=0;k<3;k++){const a=k*2.094;rod(g,Math.sin(a)*.2,.02,1.15+Math.cos(a)*.2,Math.sin(a)*.1,.46,1.15+Math.cos(a)*.1,.03,dk,5);}
+cyl(g,.52,.5,.08,wd,3.0,.76,-.5,18);
+cyl(g,.08,.08,.74,M.iron,3.0,.38,-.5,10);
+cyl(g,.3,.3,.04,M.iron,3.0,.06,-.5,14);
+const jar=new THREE.MeshStandardMaterial({color:0xcfd9cf,roughness:.35,metalness:.1});
+cyl(g,.1,.1,.2,jar,2.86,.9,-.5,10);
+cyl(g,.09,.09,.17,new THREE.MeshStandardMaterial({color:0xc65f26,roughness:.7}),3.14,.88,-.42,10);
+for(let k=0;k<5;k++)rod(g,2.86+k*.02-.04,.98,-.54,2.9+k*.03-.05,1.2,-.46,.012,dk,4);
+/* a portfolio leaning against the frame */
+box(g,.72,.96,.06,new THREE.MeshStandardMaterial({color:0xb08a5e,roughness:.9}),-2.3,.5,-2.1,-.35,0,.2);
+/* seating and planting */
+bench(g,-3.4,.04,1.7,1.05);
+bench(g,3.3,.04,1.9,-1.05);
+for(const q of [[-3.0,-2.3],[3.1,-2.4]]){
+const w=W(d,q[0],q[1]);
+cyl(g,.42,.36,.5,M.paver||wd,q[0],.3,q[1],12);
+addCrown(w.x,.85,w.z,.5,.3,.5,lowPower?6:10,.34,pick(BUSH),.65);
+}
+for(const q of [[-6.2,-4.2],[6.3,-4.0],[-3.4,-7.6],[3.6,-7.4]]){const w=W(d,q[0],q[1]);forcedTrees.push({x:w.x,z:w.z,s:1.5});}
+for(const q of [[-5.0,2.6],[5.0,2.6]]){const w=W(d,q[0],q[1]);lampSpots.push({x:w.x,z:w.z});}
+const wf=W(d,0,-4.3);patch(wf.x,wf.z,1.5,12,pick(PINKS),pick(PINKS),.7);
+focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
+}
 function buildKiosk(d){
 const g=destGroup(d);
 plaza(g,6.8,4.4);
@@ -2000,7 +2114,7 @@ focus[d.i]={t:stops[d.i].t,x:d.x,y:2.0,z:d.z};
 }
 
 /* ---------- build the destinations and their signs ---------- */
-const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',workshop:'THE WORKSHOP',gazebo:'THE PAVILION'};
+const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',easel:'THE SKETCH SPOT',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',workshop:'THE WORKSHOP',gazebo:'THE PAVILION'};
 const signPos=[];
 dests.forEach(d=>{
 if(d.type==='playground')buildPlayground(d);
@@ -2010,6 +2124,7 @@ else if(d.type==='garden')buildGarden(d);
 else if(d.type==='kiosk')buildKiosk(d);
 else if(d.type==='stage')buildStage(d);
 else if(d.type==='workshop')buildWorkshop(d);
+else if(d.type==='easel')buildEasel(d);
 else buildGazebo(d);
 const st=stops[d.i],T=curve.getTangentAt(st.t);
 let sx,sz,vx,vz;
@@ -3235,6 +3350,9 @@ stopActs.push({zone,in:.4,out:.35,fact:FB('Chai & Bollywood'),fp:.5,at:()=>({x:b
 }else if(d.type==='workshop'){
 const w=W(d,2.75,-.7),bp=W(d,.9,-1.1),yaw=Math.atan2(bp.x-w.x,bp.z-w.z);
 stopActs.push({zone,in:.4,out:.35,at:()=>({x:w.x,z:w.z,yaw,pose:'reach',props:[]})});
+}else if(d.type==='easel'){
+const w=W(d,-1.5,1.05),fp=W(d,-1.5,-.1),yaw=Math.atan2(fp.x-w.x,fp.z-w.z);
+stopActs.push({zone,in:.4,out:.35,at:()=>({x:w.x,z:w.z,yaw,pose:'reach',props:[]})});
 }else if(d.type==='stage'){
 const w=W(d,2.55,-1.3),yaw=d.th;
 stopActs.push({zone,in:.4,out:.35,at:()=>({x:w.x,z:w.z,yaw,hy:.79+gy(w.x,w.z),pose:'mic',props:['mic']})});
@@ -3436,7 +3554,7 @@ host.appendChild(m);
 if(o.lead)host.appendChild(mk('p','pLead',o.lead));
 if(o.sections)secs(host,o.sections);
 if(o.gallery&&o.gallery.length){
-const g=mk('div','pGallery'+(o.one?' one':'')+(o.two?' two':''));
+const g=mk('div','pGallery'+(o.one?' one':'')+(o.two?' two':'')+(o.three?' three':''));
 o.gallery.forEach(it=>{
 const f=document.createElement('figure');
 const im=document.createElement('img');
