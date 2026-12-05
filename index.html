@@ -128,6 +128,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #curtain.on{opacity:1;pointer-events:auto}
 .card.endCard{pointer-events:auto}
 .endRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.endAward{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 14px;padding:10px 12px;background:#fff;border:1px solid #c65f2640;border-left:3px solid var(--accent);cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 8px 22px #3b332014;transition:transform .2s}
+.endAward:hover{transform:translateY(-2px)}
+.endAward img{width:52px;height:68px;object-fit:cover;box-shadow:0 3px 8px #0002;flex:none}
+.endAward .eyebrow{color:var(--accent)}
+.endAward strong{display:block;font:600 20px/1.15 var(--serif);margin:6px 0 4px;color:#14261b}
+.eaGo{font:700 11px var(--sans);letter-spacing:.14em;color:var(--accent)}
 .endBtn{display:inline-block;border-radius:30px;padding:12px 18px;font:600 12px var(--sans);letter-spacing:.1em;text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
 .endBtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .endBtn.primary:hover{filter:brightness(1.06)}
@@ -637,6 +643,21 @@ gallery:[
 /* ---------- ABOUT ME: the intro on the landing page, then one plaque per fun fact along the path ----------
    ABOUT.photo: put a file name here later (for example 'images/manjot.jpg') and a round photo appears above the greeting.
    t = how far along the path; side: -1 = left of the path, 1 = right. Edit the words freely. */
+const AWARD={eyebrow:'AWARD · 2026',title:'Design Proficiency Award',
+text:'The Irvine Carpet One Design Proficiency Award, presented to me by Georgian College’s Interior Design program and sponsored by Irvine Carpet One.',
+project:{
+hero:'images/award-exhibit.jpg',heroPos:'50% 24%',
+meta:[['AWARD','Irvine Carpet One Design Proficiency Award'],['PRESENTED BY','Georgian College, Interior Design'],['SPONSORED BY','Irvine Carpet One'],['YEAR','2026']],
+sections:[{h:'The award',full:true,text:'The Irvine Carpet One Design Proficiency Award, presented to me by Georgian College’s Interior Design program and sponsored by Irvine Carpet One.'}],
+parts:[
+{h:'01. The presentation',two:true,gallery:[
+{src:'images/award-presented.jpg',cap:'Receiving the Design Proficiency Award',head:true},
+{src:'images/award-certificate.jpg',cap:'Award certificate',head:true}]},
+{h:'02. At the exhibition',one:true,gallery:[{src:'images/award-exhibit.jpg',cap:'With my work and the award at the exhibition',head:true,w:'62%'}]},
+{h:'03. The poster',two:true,gallery:[
+{src:'images/award-poster-1.jpg',cap:'Live-Work Condo',head:true},
+{src:'images/award-poster-2.jpg',cap:'Fashion Retail Concept: Dor',head:true}]}
+]}};
 const ABOUT={photo:'',title:'Hi, I am Manjot.',
 paras:[
 'I am an interior design student with a curiosity for how spaces shape the way we live, feel and connect. I believe the most meaningful spaces are the ones that tell a story and reflect the people who inhabit them.',
@@ -1823,6 +1844,20 @@ const PEOPLE=[
 {top:0xc96f3f,pants:0x2a2d35,skin:0xe8bf9c,hair:0x6e6e6e}
 ];
 
+function standingFigure(par,x,z,ry,o){
+const f=new THREE.Group();f.position.set(x,o.y||0,z);f.rotation.y=ry;par.add(f);
+const top=fm(o.top),pants=fm(o.pants),skin=fm(o.skin),hair=fm(o.hair),shoe=fm(o.shoe||0xeeeeee);
+const ball=(m,px,py,pz,sx,sy,sz)=>{const b=addMesh(f,FIG.sph,m,px,py,pz);b.scale.set(sx,sy,sz);return b;};
+for(const s of [-1,1]){rod(f,s*.09,.9,0,s*.1,.08,0,.06,o.dress?top:pants,8);box(f,.1,.07,.22,shoe,s*.1,.035,.05);}
+if(o.dress){const sk=cyl(f,.17,.27,.62,top,0,.62,0,14);sk.scale.z=.8;}
+ball(o.dress?top:pants,0,.92,0,.17,.1,.15);
+const tor=cyl(f,.13,.155,.5,top,0,1.2,0,12);tor.scale.z=.72;
+ball(top,0,1.44,0,.2,.09,.13);cyl(f,.045,.05,.1,skin,0,1.53,0,8);
+ball(skin,0,1.66,.02,.105,.12,.11);ball(hair,0,1.7,-.01,.115,.11,.115);
+if(o.long)ball(hair,0,1.45,-.07,.13,.27,.07);
+rod(f,.19,1.42,0,.24,1.12,.12,.045,top,8);rod(f,.24,1.12,.12,.16,1.08,.34,.036,skin,8);ball(skin,.15,1.08,.37,.04,.035,.045);
+rod(f,-.19,1.42,0,-.22,1.15,0,.045,top,8);rod(f,-.22,1.15,0,-.2,.92,.04,.036,skin,8);
+return f;}
 function buildStage(d){
 const g=destGroup(d);
 plaza(g,6.8,4.4);
@@ -2279,7 +2314,22 @@ addMesh(g,new THREE.SphereGeometry(.15,10,8),M.white,0,yb+4.75,0,0);
 cyl(g,.015,.05,.5,M.iron,0,yb+5.0,0,6);
 /* furniture inside */
 bench(g,-1.9,yb,-1.2,Math.PI/2-.4);bench(g,1.9,yb,-1.2,-Math.PI/2+.4);
-cyl(g,.34,.4,.6,M.timber,0,yb+.3,.1,12);cyl(g,.6,.6,.05,M.timber,0,yb+.62,.1,16);
+/* the award: certificate on an easel, the red-cube award on a plinth */
+{const TL=new THREE.TextureLoader();const cT=TL.load('images/award-certificate.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;});cT.colorSpace=THREE.SRGBColorSpace;
+const e=new THREE.Group();e.position.set(1.15,yb,-.6);e.rotation.y=-.38;g.add(e);
+rod(e,-.32,0,.16,-.12,1.55,-.02,.03,M.timberDk,6);rod(e,.32,0,.16,.12,1.55,-.02,.03,M.timberDk,6);rod(e,0,0,-.6,0,1.45,-.04,.03,M.timberDk,6);
+box(e,.82,.05,.12,M.timberDk,0,.78,.1);
+const fr=box(e,.66,.86,.04,M.timberDk,0,1.24,.06,0,-.1);
+const cert=new THREE.Mesh(new THREE.PlaneGeometry(.58,.76),new THREE.MeshStandardMaterial({map:cT,roughness:.8}));cert.position.set(0,1.24,.085);cert.rotation.x=-.1;e.add(cert);
+const red=new THREE.MeshStandardMaterial({color:0xd0262b,roughness:.5});
+const p=new THREE.Group();p.position.set(-1.05,yb,-.75);g.add(p);
+box(p,.5,.9,.5,M.white,0,.45,0);
+box(p,.14,.14,.14,M.timberDk,-.07,.97,.02,.3);box(p,.12,.12,.12,M.timberDk,.12,.96,-.05,-.2);
+const wire=new THREE.Mesh(new THREE.TorusGeometry(.14,.004,6,30,Math.PI*1.4),M.iron);wire.position.set(.02,1.1,0);wire.rotation.z=.4;p.add(wire);
+box(p,.09,.09,.09,red,-.02,1.26,.0,.5);
+const sp=new THREE.SpotLight(0xfff1d6,1.2,6,.5,.6);sp.position.set(0,yb+2.5,.6);sp.target.position.set(0,yb+.8,-.6);g.add(sp,sp.target);}
+standingFigure(g,-.6,-.3,.6,{y:yb,top:0x6f8fb8,pants:0x6f8fb8,skin:0xe8c4a6,hair:0x9a7448,long:true,dress:true});
+d.award=true;
 /* string lights between the posts */
 const bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,6,5),lampMat,8*6);
 let li=0;
@@ -3436,7 +3486,9 @@ const gHead=new THREE.Group();gStick.add(gHead);gHead.position.y=-1;
 part(gHead,new THREE.SphereGeometry(.022,8,6),mk(0x1b1d20,.4),0,0,0);
 const ph2=new THREE.Group();gHead.add(ph2);ph2.rotation.x=Math.PI/2;part(ph2,new THREE.BoxGeometry(.1,.19,.016),mk(0x1b1d20,.3),0,.08,0);part(ph2,new THREE.BoxGeometry(.085,.17,.004),new THREE.MeshStandardMaterial({color:0x9ad0ff,emissive:0x4a90c8,emissiveIntensity:.6,roughness:.2}),0,.07,.009);
 gimbal.position.set(0,-.02,.02);aR.hand.add(gimbal);gimbal.visible=false;
-const PR={cup,cone,laptop,plant,pot,mic,phone,roll,brush,gimbal};
+const certP=new THREE.Group();part(certP,new THREE.BoxGeometry(.24,.31,.006),mk(0xf4efe4,.7),0,0,0);part(certP,new THREE.BoxGeometry(.08,.08,.003),mk(0xd0262b,.6),0,.03,.004);part(certP,new THREE.BoxGeometry(.24,.012,.003),mk(0xa8433a,.6),0,.145,.004);
+certP.position.set(0,.93,.27);certP.rotation.x=-.25;rig.add(certP);certP.visible=false;
+const PR={cup,cone,laptop,plant,pot,mic,phone,roll,brush,gimbal,cert:certP};
 /* poses (everything is driven by scroll: t is scroll-distance, never the clock) */
 const KEYS=['sp','hd','hdy','shLx','shLz','shRx','shRz','elLx','elRx','elRz','hpL','hpR','knL','knR'];
 const cur={};KEYS.forEach(k=>cur[k]=0);
@@ -3612,6 +3664,8 @@ steps:[{stay:5,pose:'present',props:['roll'],yaw:Math.PI}],exit:[[.4,2.6],[1.9,3
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],
 steps:[{stay:6,pose:'pot',props:['brush'],yaw:0}],exit:[[2.3,-2.15],[2.4,-.3],[2.1,2.6],[2.0,5.0]],hold:3}));
+}else if(d.type==='gazebo'&&d.award){
+stopActs.push({zone,in:.3,out:0,at:(prog,pw,cam)=>{const w=W(d,.2,-.25),x=w.x,z=w.z;return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z)-.25,hy:gy(x,z)+.89+.4,pose:'present',props:['cert']};}});
 }else if(d.type==='stage'&&d.panel){
 const pm=d.panel[0],fr=[pm.x+Math.sin(pm.ry)*.62,pm.z+Math.cos(pm.ry)*.62],SH=.41+.89;
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[0,5.2],[0,1.2],[0,.88],[0,.65,.155+.89],[0,.4,.305+.89],[0,.05,SH],[-1.3,-.25,SH],[fr[0],fr[1],SH]],
@@ -3808,7 +3862,7 @@ lightEl.classList.add('open');
 lightEl.addEventListener('click',()=>lightEl.classList.remove('open'));
 
 function openProject(i){
-const s=STOPS[i],pr=s&&s.project;
+const s=typeof i==='object'?i:STOPS[i],pr=s&&s.project;
 if(!pr)return;
 projectBody.textContent='';
 const hero=mk('div','pHero'+(pr.heroFit==='contain'?' contain':'')+(pr.heroSplit?' split':''));
@@ -3902,7 +3956,13 @@ const cardEls=STOPS.map((s,i)=>{
 const c=document.createElement('article');
 c.className='card';
 c.append(mk('div','eyebrow',s.eyebrow),mk('h2','',s.title),mk('p','',s.text));
-if(s.end){c.classList.add('endCard');const row=mk('div','endRow');
+if(s.end){c.classList.add('endCard');
+const aw=document.createElement('button');aw.type='button';aw.className='endAward';
+const ai=document.createElement('img');ai.src='images/award-certificate.jpg';ai.alt='';
+const at=mk('div','eaTx');at.append(mk('div','eyebrow',AWARD.eyebrow),mk('strong','',AWARD.title),mk('span','eaGo','View the award \u2192'));
+aw.append(ai,at);aw.addEventListener('click',()=>openProject(AWARD));
+c.insertBefore(aw,c.querySelector('p'));
+const row=mk('div','endRow');
 const dl=document.createElement('a');dl.className='endBtn primary';dl.href='portfolio.pdf';dl.setAttribute('download','Manjot-Aulakh-Portfolio.pdf');dl.textContent='Download my portfolio (PDF)';
 const rs=document.createElement('button');rs.type='button';rs.className='endBtn ghost';rs.textContent='\u21ba Back to the start';rs.addEventListener('click',()=>{if(window.__restart)window.__restart();});
 row.append(dl,rs);c.appendChild(row);}
