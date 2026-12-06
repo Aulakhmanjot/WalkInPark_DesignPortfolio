@@ -195,6 +195,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.pGallery.three{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.pGallery.three{grid-template-columns:1fr}}
 .pBanner{display:block;width:100%;height:auto;margin:0 0 34px}
+.pGallery video.gVid{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 78%;background:#0d0b09;box-shadow:0 10px 30px #2c3a2a26}
 .pVid{display:flex;justify-content:center;background:#0d0b09;margin:0 0 34px;box-shadow:0 14px 40px #2c3a2a30}
 .pVid video{display:block;height:min(78vh,760px);max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0d0b09}
 @media(max-width:640px){.pGallery.two{grid-template-columns:1fr}}
@@ -588,7 +589,7 @@ gallery:[
 {src:'images/mm-livework-top.jpg',fit:true},
 {src:'images/mm-model-photo.png',bare:true,fit:true}
 ]},
-{h:'02. Lantern Design',video:'images/mm-lantern-video.mp4',poster:'images/mm-lantern-video-poster.jpg',
+{h:'02. Lantern Design',
 meta:[['PROJECT TYPE','Creative Exploration | Story-telling']],
 sections:[
 {h:'Overview',full:true,text:[
@@ -600,7 +601,8 @@ two:true,
 gallery:[
 {src:'images/mm-lantern.png',bare:true,tall:true},
 {src:'images/mm-lantern-glow.jpg',crop:true},
-{src:'images/mm-lantern-detail.png',bare:true,tall:true}
+{src:'images/mm-lantern-detail.png',bare:true,tall:true},
+{video:'images/mm-lantern-video.mp4',poster:'images/mm-lantern-video-poster.jpg'}
 ]}
 ]}},
 {t:.868,place:'easel',sign:'PERSPECTIVE DRAWINGS',eyebrow:'08 — SKILL',title:'Perspective Drawings',
@@ -638,19 +640,13 @@ gallery:[
    ABOUT.photo: put a file name here later (for example 'images/manjot.jpg') and a round photo appears above the greeting.
    t = how far along the path; side: -1 = left of the path, 1 = right. Edit the words freely. */
 const AWARD={eyebrow:'AWARD · 2026',title:'Design Proficiency Award',
-text:'The Irvine Carpet One Design Proficiency Award, presented to me by Georgian College’s Interior Design program and sponsored by Irvine Carpet One.',
+text:'Presented by Georgian College, Interior Design. Sponsored by Irvine Carpet One.',
 project:{
 hero:'images/award-exhibit.jpg',heroPos:'50% 24%',
-meta:[['AWARD','Irvine Carpet One Design Proficiency Award'],['PRESENTED BY','Georgian College, Interior Design'],['SPONSORED BY','Irvine Carpet One'],['YEAR','2026']],
-sections:[{h:'The award',full:true,text:'The Irvine Carpet One Design Proficiency Award, presented to me by Georgian College’s Interior Design program and sponsored by Irvine Carpet One.'}],
 parts:[
-{h:'01. The presentation',two:true,gallery:[
-{src:'images/award-presented.jpg',cap:'Receiving the Design Proficiency Award',head:true},
-{src:'images/award-certificate.jpg',cap:'Award certificate',head:true}]},
-{h:'02. At the exhibition',one:true,gallery:[{src:'images/award-exhibit.jpg',cap:'With my work and the award at the exhibition',head:true,w:'62%'}]},
-{h:'03. The poster',two:true,gallery:[
-{src:'images/award-poster-1.jpg',cap:'Live-Work Condo',head:true},
-{src:'images/award-poster-2.jpg',cap:'Fashion Retail Concept: Dor',head:true}]}
+{two:true,gallery:[{src:'images/award-presented.jpg'},{src:'images/award-certificate.jpg'}]},
+{one:true,gallery:[{src:'images/award-exhibit.jpg',w:'62%'}]},
+{two:true,gallery:[{src:'images/award-poster-1.jpg'},{src:'images/award-poster-2.jpg'}]}
 ]}};
 const ABOUT={photo:'',title:'Hi, I am Manjot.',
 paras:[
@@ -3876,7 +3872,7 @@ const cols=mk('div','pCols');
 list.forEach(sec=>{
 const d=document.createElement('div');
 if(sec.full)d.className='full';
-d.appendChild(mk('h3','',sec.h));
+if(sec.h)d.appendChild(mk('h3','',sec.h));
 if(sec.text)[].concat(sec.text).forEach(t=>d.appendChild(mk('p','',t)));
 if(sec.items){const ul=document.createElement('ul');
 sec.items.forEach(t=>ul.appendChild(mk('li','',t)));
@@ -3897,6 +3893,7 @@ if(o.gallery&&o.gallery.length){
 const g=mk('div','pGallery'+(o.one?' one':'')+(o.two?' two':'')+(o.three?' three':''));
 o.gallery.forEach(it=>{
 const f=document.createElement('figure');
+if(it.video){const v=document.createElement('video');v.src=it.video;if(it.poster)v.poster=it.poster;v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.disablePictureInPicture=true;v.className='gVid';f.appendChild(v);g.appendChild(f);v.play&&v.play().catch(()=>{});return;}
 const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
 if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');
@@ -3916,7 +3913,7 @@ pr.parts.forEach(pt=>{
 const sec=mk('div','pPart'+(pr.partsTitle?' step':''));
 if(pt.video){const vw=mk('div','pVid');const v=document.createElement('video');v.src=pt.video;if(pt.poster)v.poster=pt.poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.controls=false;v.disablePictureInPicture=true;vw.appendChild(v);sec.appendChild(vw);v.play&&v.play().catch(()=>{});}
 if(pt.banner){const bn=document.createElement('img');bn.src=pt.banner;bn.alt='';bn.className='pBanner';bn.loading='lazy';bn.decoding='async';sec.appendChild(bn);}
-sec.appendChild(mk('h2',pr.partsTitle?'pStepH':'pPartH',pt.h));
+if(pt.h)sec.appendChild(mk('h2',pr.partsTitle?'pStepH':'pPartH',pt.h));
 if(pt.sub)sec.appendChild(mk('div','pSub',pt.sub));
 block(sec,pt);
 if(pt.more)pt.more.forEach(b=>block(sec,b));
