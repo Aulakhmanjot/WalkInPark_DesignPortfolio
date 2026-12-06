@@ -195,6 +195,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.pGallery.three{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.pGallery.three{grid-template-columns:1fr}}
 .pBanner{display:block;width:100%;height:auto;margin:0 0 34px}
+.pVid{display:flex;justify-content:center;background:#0d0b09;margin:0 0 34px;box-shadow:0 14px 40px #2c3a2a30}
+.pVid video{display:block;height:min(78vh,760px);max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0d0b09}
 @media(max-width:640px){.pGallery.two{grid-template-columns:1fr}}
 .pPart{margin-top:64px}
 .pPart.step{margin-top:44px}
@@ -211,6 +213,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pGallery img.crop{aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}
 .pGallery img.bare{background:transparent;box-shadow:none}
 .pGallery figcaption b{color:#2f3d33}
+.pCapX b,.pCapX span{display:block}.pCapT{font:600 15px/1.35 var(--sans);color:#14261b;margin-bottom:2px}.pCapP{font:italic 13px/1.5 var(--sans);color:#5d6a60;margin-bottom:8px}.pCapD{font:13.5px/1.6 var(--sans);color:#46564a}
 .pGallery img:hover{transform:translateY(-3px)}
 .pFigH{font:700 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 .pGallery figcaption{font:13px/1.5 var(--sans);color:#5d6a60;margin-top:10px}
@@ -585,7 +588,7 @@ gallery:[
 {src:'images/mm-livework-top.jpg',fit:true},
 {src:'images/mm-model-photo.png',bare:true,fit:true}
 ]},
-{h:'02. Lantern Design',
+{h:'02. Lantern Design',video:'images/mm-lantern-video.mp4',poster:'images/mm-lantern-video-poster.jpg',
 meta:[['PROJECT TYPE','Creative Exploration | Story-telling']],
 sections:[
 {h:'Overview',full:true,text:[
@@ -605,32 +608,27 @@ text:'Hand-drawn perspective studies exploring spatial depth, furniture and the 
 project:{
 thumb:'images/pd-living-room.jpg',
 hero:'images/pd-living-room.jpg',
-meta:[['PROJECT','Interior Perspective Drawings']],
-sections:[
-{h:'Project overview',full:true,text:'A series of single-point perspective drawings created for a live-work condo project, exploring the living room and pottery studio. The exercises focused on spatial depth, furniture placement and translating interior layouts into perspective views.'}
-],
 parts:[
-{h:'01. Perspective Drawings',sub:'Interior Perspective Drawings',two:true,
-gallery:[
-{src:'images/pd-living-room.jpg',cap:'Single-Point Perspective of the Living Room',head:true},
-{src:'images/pd-pottery-studio.jpg',cap:'Single-Point Perspective of the Pottery Studio',head:true}
-]},
-{h:'02. Textile Study',sub:'Textile Study of a Chair',
-sections:[
-{h:'Project overview',full:true,text:'A study exploring the relationship between upholstery, fabric patterns and chair design. The exercise focused on observing textile details, textures and how fabric choices contribute to the overall appearance of a furniture piece.'}
-],
+{h:'Perspective Drawings',
+meta:[['PROJECT TYPE','Interior Perspective Drawings']],
+sections:[{h:'Project Overview',full:true,text:'A series of single-point perspective drawings created for a live-work condo project, exploring the living room and pottery studio. The exercises focused on spatial depth, furniture placement and translating interior layouts into perspective views.'}],
+two:true,
+gallery:[{src:'images/pd-living-room.jpg'},{src:'images/pd-pottery-studio.jpg'}]},
+{h:'Textile Study',
+meta:[['PROJECT TYPE','Textile Study of a Chair']],
+sections:[{h:'Project Overview',full:true,text:'A study exploring the relationship between upholstery, fabric patterns and chair design. The exercise focused on observing textile details, textures and how fabric choices contribute to the overall appearance of a furniture piece.'}],
 one:true,
-gallery:[{src:'images/pd-textile-study.jpg',cap:'Textile Study',head:true,w:'78%'}]},
-{h:'03. History of Chair Design',sub:'Furniture History',three:true,
-sections:[
-{h:'Project overview',full:true,text:'A series of five perspective drawings exploring chair designs from different historical periods. The exercise examined the evolution of furniture forms, materials and construction details, highlighting how design styles changed over time.'}
-],
+gallery:[{src:'images/pd-textile-study.jpg',w:'78%'}]},
+{h:'History of Chair Design',
+meta:[['PROJECT TYPE','Furniture History']],
+sections:[{h:'Project Overview',full:true,text:'A series of five perspective drawings exploring chair designs from different historical periods. The exercise examined the evolution of furniture forms, materials and construction details, highlighting how design styles changed over time.'}],
+three:true,
 gallery:[
-{src:'images/pd-chair-gothic.png',bare:true,tall:true,cap:'High-Backed Gothic Chair: Gothic Period, 12th–15th Century, Europe. A symbol of status and authority, traditionally used by noblemen and clergy in ceremonial spaces. Made from solid oak or walnut, the chair featured a tall back, vertical proportions and intricate carved details inspired by Gothic architecture.'},
-{src:'images/pd-chair-rococo.png',bare:true,tall:true,cap:'French Rococo Armchair: Fauteuil en Cabriolet. Rococo Period, c. 1750–1760, France. Designed for refined interiors and social gatherings, this armchair features flowing curves, a concave back and outward-turned legs. Its lightweight construction and open armrests reflect the Rococo shift toward comfort, elegance and more informal social interaction.'},
-{src:'images/pd-chair-savonarola.png',bare:true,tall:true,cap:'Savonarola Chair: Italian Renaissance, 15th–16th Century, Italy. Featuring a distinctive X-shaped wooden frame inspired by ancient Roman folding chairs, the Savonarola chair combined portability with stability. Often crafted from walnut with leather or velvet seating, it reflected Renaissance craftsmanship and classical influences.'},
-{src:'images/pd-chair-queen-anne.png',bare:true,tall:true,cap:'Queen Anne Chair: Queen Anne Period, Early 18th Century, England. Known for its elegant cabriole legs, curved back and upholstered seat, the Queen Anne chair introduced a lighter and more graceful style of furniture. Often crafted from walnut, it reflected a growing emphasis on comfort, refined craftsmanship and domestic living.'},
-{src:'images/pd-chair-spanish.png',bare:true,tall:true,cap:'Spanish Folding Armchair: Spanish Renaissance, 16th Century, Spain. Featuring a tall back, structured frame and armrests, this folding chair was designed to convey authority and social status. Its combination of portability and formal proportions reflected Spanish Renaissance craftsmanship and the importance of hierarchy and ceremony.'}
+{src:'images/pd-chair-gothic.png',bare:true,tall:true,ttl:'High-Backed Gothic Chair',per:'Gothic Period, 12th–15th Century, Europe',cap:'A symbol of status and authority, traditionally used by noblemen and clergy in ceremonial spaces. Made from solid oak or walnut, the chair featured a tall back, vertical proportions and intricate carved details inspired by Gothic architecture.'},
+{src:'images/pd-chair-rococo.png',bare:true,tall:true,ttl:'French Rococo Armchair (Fauteuil en Cabriolet)',per:'Rococo Period, c. 1750–1760, France',cap:'Designed for refined interiors and social gatherings, this armchair features flowing curves, a concave back and outward-turned legs. Its lightweight construction and open armrests reflect the Rococo shift toward comfort, elegance and more informal social interaction.'},
+{src:'images/pd-chair-savonarola.png',bare:true,tall:true,ttl:'Savonarola Chair',per:'Italian Renaissance, 15th–16th Century, Italy',cap:'Featuring a distinctive X-shaped wooden frame inspired by ancient Roman folding chairs, the Savonarola chair combined portability with stability. Often crafted from walnut with leather or velvet seating, it reflected Renaissance craftsmanship and classical influences.'},
+{src:'images/pd-chair-queen-anne.png',bare:true,tall:true,ttl:'Queen Anne Chair',per:'Queen Anne Period, Early 18th Century, England',cap:'Known for its elegant cabriole legs, curved back and upholstered seat, the Queen Anne chair introduced a lighter and more graceful style of furniture. Often crafted from walnut, it reflected a growing emphasis on comfort, refined craftsmanship and domestic living.'},
+{src:'images/pd-chair-spanish.png',bare:true,tall:true,ttl:'Spanish Folding Armchair',per:'Spanish Renaissance, 16th Century, Spain',cap:'Featuring a tall back, structured frame and armrests, this folding chair was designed to convey authority and social status. Its combination of portability and formal proportions reflected Spanish Renaissance craftsmanship and the importance of hierarchy and ceremony.'}
 ]}
 ]}},
 {t:.961,place:'gazebo',end:true,eyebrow:'END OF THE JOURNEY',title:'Thanks for walking with me',text:'Take my portfolio with you, or say hello. My resume and contact details are always up at the top of the page.'}
@@ -3904,7 +3902,7 @@ im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
 if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');
 im.addEventListener('click',()=>openLightbox(it.src,it.cap,it.bare));
 if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';
-if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
+if(it.ttl){const fc=mk('figcaption','pCapX');fc.append(mk('b','pCapT',it.ttl),mk('span','pCapP',it.per||''),mk('span','pCapD',it.cap||''));f.append(im,fc);}else if(!it.cap){f.append(im);}else if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
 g.appendChild(f);
 });
 host.appendChild(g);
@@ -3916,6 +3914,7 @@ if(pr.meta||pr.sections)block(wrap,{meta:pr.meta,sections:pr.sections});
 if(pr.partsTitle)wrap.appendChild(mk('h2','pPartH pProc',pr.partsTitle));
 pr.parts.forEach(pt=>{
 const sec=mk('div','pPart'+(pr.partsTitle?' step':''));
+if(pt.video){const vw=mk('div','pVid');const v=document.createElement('video');v.src=pt.video;if(pt.poster)v.poster=pt.poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.controls=false;v.disablePictureInPicture=true;vw.appendChild(v);sec.appendChild(vw);v.play&&v.play().catch(()=>{});}
 if(pt.banner){const bn=document.createElement('img');bn.src=pt.banner;bn.alt='';bn.className='pBanner';bn.loading='lazy';bn.decoding='async';sec.appendChild(bn);}
 sec.appendChild(mk('h2',pr.partsTitle?'pStepH':'pPartH',pt.h));
 if(pt.sub)sec.appendChild(mk('div','pSub',pt.sub));
