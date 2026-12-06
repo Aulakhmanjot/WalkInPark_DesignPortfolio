@@ -4130,14 +4130,15 @@ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
 ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
 const len=ctx.sampleRate*2;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
 return true;}
-function loop(fn,a,b,first){const run=()=>{if(on&&ctx)fn();timers.push(setTimeout(run,R(a,b)*1000));};timers.push(setTimeout(run,first*1000));}
+let away=false;
+function loop(fn,a,b,first){const run=()=>{if(on&&ctx&&!away)fn();timers.push(setTimeout(run,R(a,b)*1000));};timers.push(setTimeout(run,first*1000));}
 function schedule(){loop(()=>{if(Math.random()<.7)bird();},7,18,5);loop(()=>{if(Math.random()<.6)gust();},25,50,12);loop(()=>{if(Math.random()<.6)rustle();},16,36,9);}
 function setOn(v){
 if(v){
 if(!ctx){if(!build()){on=false;show();return;}}
 if(ctx.state==='suspended')ctx.resume();
 if(!started){started=true;schedule();}
-on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.55,ctx.currentTime,2.5);
+on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(away?0:.55,ctx.currentTime,2.5);
 }else{on=false;if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25);}}
 show();}
 btn.addEventListener('click',()=>{const v=!on;try{localStorage.setItem('dn-music',v?'on':'off');}catch(e){}pref=v;setOn(v);});
@@ -4147,6 +4148,9 @@ const evs=['pointerdown','keydown','touchend'];
 const cleanup=()=>evs.forEach(n=>window.removeEventListener(n,first,true));
 evs.forEach(n=>window.addEventListener(n,first,true));
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
+/* nature sounds only in the park: fade out while a project, About, Resume or Contact page is open */
+setInterval(()=>{const m=modalOpen();if(m===away)return;away=m;
+if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(m?0:.55,ctx.currentTime,m?.25:1.5);}},200);
 show();
 return {setOn};
 })();
