@@ -572,15 +572,11 @@ gallery:[
 {t:.770,place:'workshop',sign:'MODEL MAKING & PROTOTYPING',eyebrow:'07 — SKILL',title:'Model Making & Prototyping',
 text:'Creating physical models and prototypes to explore design concepts, understand spatial relationships and bring ideas into three-dimensional form.',
 project:{
-thumb:'images/mm-livework-top.jpg',
-hero:'images/mm-livework-top.jpg',
-meta:[['SKILL','Model Making & Prototyping'],['PROJECTS','Live/Work Condo, Lantern Design']],
-sections:[
-{h:'Overview',full:true,text:'Creating physical models and prototypes to explore design concepts, understand spatial relationships and bring ideas into three-dimensional form.'}
-],
+thumb:'images/mm-model-photo.png',
+hero:'images/mm-model-photo.png',heroFit:'contain',
 parts:[
-{h:'01. Live/Work Condo',
-meta:[['PROJECT TYPE','Residential Design | Live/Work Space']],
+{h:'01. Live-Work Condo',
+meta:[['PROJECT TYPE','Residential Design | Live-Work Space']],
 sections:[
 {h:'Overview',full:true,text:'A residential design project developed for a pottery artist who works from home. The design explores how living and working spaces can come together while maintaining a balance between professional activities and everyday life. A physical scale model was created to represent the proposed space in three dimensions and better understand its form and spatial relationships.'}
 ],
@@ -604,12 +600,12 @@ gallery:[
 {src:'images/mm-lantern-detail.png',bare:true,tall:true}
 ]}
 ]}},
-{t:.868,place:'easel',sign:'PERSPECTIVE DRAWING',eyebrow:'08 — SKILL',title:'Perspective Drawing',
+{t:.868,place:'easel',sign:'PERSPECTIVE DRAWINGS',eyebrow:'08 — SKILL',title:'Perspective Drawings',
 text:'Hand-drawn perspective studies exploring spatial depth, furniture and the history of chair design.',
 project:{
 thumb:'images/pd-living-room.jpg',
 hero:'images/pd-living-room.jpg',
-meta:[['PROJECT','Interior Perspective Drawings'],['PROJECT TYPE','Hand Drawing Studies']],
+meta:[['PROJECT','Interior Perspective Drawings']],
 sections:[
 {h:'Project overview',full:true,text:'A series of single-point perspective drawings created for a live-work condo project, exploring the living room and pottery studio. The exercises focused on spatial depth, furniture placement and translating interior layouts into perspective views.'}
 ],
@@ -4339,7 +4335,9 @@ sh.arrow.style.opacity=(sy-30>=h+64?co:0).toFixed(3);
 const c=cardEls[i];
 c.style.opacity=a.toFixed(3);
 c.style.visibility=a>.01?'visible':'hidden';
-c.style.transform='translateY('+((1-a)*16).toFixed(1)+'px)';
+let tx=0;
+if(s.end&&rg&&innerWidth>760){const k=smooth(clamp((pos-rg[0]-.014)/Math.max(.004,(1-rg[0]-.014)*.55),0,1));tx=-k*(innerWidth/2-c.offsetWidth/2-Math.max(20,innerWidth*.05));}
+c.style.transform='translate('+tx.toFixed(1)+'px,'+((1-a)*16).toFixed(1)+'px)';
 }
 if(d<nd){nd=d;nearest=i;}
 });
