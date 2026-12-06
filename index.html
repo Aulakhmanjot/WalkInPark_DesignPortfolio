@@ -214,6 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pPartH{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);margin:0 0 8px;color:#14261b}
 .pSub{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#2f3d33;margin:0 0 26px}
 .pGallery img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #3b332018;cursor:zoom-in;transition:transform .25s}
+.pGallery img.cover32{aspect-ratio:3/2;object-fit:cover}
 .pGallery img.fit{aspect-ratio:3/2;object-fit:contain}.pGallery img.fit169{aspect-ratio:16/9;object-fit:contain}
 .pGallery img.tall{aspect-ratio:4/5;object-fit:contain}
 .pGallery img.crop{aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}
@@ -584,10 +585,10 @@ sections:[
 ],
 two:true,
 gallery:[
-{src:'images/dsc05693.jpg'},
-{src:'images/dsc05698.jpg'},
-{src:'images/dsc05710.jpg'},
-{src:'images/img_7230.jpg'}
+{src:'images/dsc05693.jpg',cover:true},
+{src:'images/dsc05698.jpg',cover:true},
+{src:'images/dsc05710.jpg',cover:true},
+{src:'images/img_7230.jpg',cover:true}
 ]}},
 {t:.770,place:'workshop',sign:'MODEL MAKING & PROTOTYPING',eyebrow:'07 — SKILL',title:'Model Making & Prototyping',
 text:'Creating physical models and prototypes to explore design concepts, understand spatial relationships and bring ideas into three-dimensional form.',
@@ -3496,14 +3497,14 @@ cup.position.set(0,-.01,.05);aR.hand.add(cup);cup.visible=false;
 const cone=new THREE.Group();const cm=part(cone,new THREE.ConeGeometry(.036,.13,8),mk(0xd9a860),0,.0,0);cm.rotation.x=Math.PI;
 part(cone,new THREE.SphereGeometry(.052,10,8),mk(0xf29bb4,.6),0,.1,0);part(cone,new THREE.SphereGeometry(.042,10,8),mk(0xf6ecd2,.6),0,.16,0);
 cone.position.set(0,.02,.03);aR.hand.add(cone);cone.visible=false;
-const laptop=new THREE.Group();bx(laptop,.32,.02,.22,mk(0x9aa0a6,.4),0,0,0);const scr=bx(laptop,.32,.21,.015,mk(0x2a3138,.4),0,.11,-.11);scr.rotation.x=-.25;bx(laptop,.28,.17,.004,mk(0xbfe3ff,.3),0,.11,-.1).rotation.x=-.25;
-laptop.position.set(0,.93,.3);rig.add(laptop);laptop.visible=false;
+const laptop=new THREE.Group();bx(laptop,.32,.02,.22,mk(0x9aa0a6,.4),0,0,0);const scr=bx(laptop,.32,.21,.015,mk(0x2a3138,.4),0,.11,.12);scr.rotation.x=.25;bx(laptop,.28,.17,.004,mk(0xbfe3ff,.3),0,.11,.11).rotation.x=.25;
+laptop.position.set(0,1.155,.86);rig.add(laptop);laptop.visible=false;
 const plant=new THREE.Group();part(plant,new THREE.CylinderGeometry(.08,.06,.11,12),mk(0xb5643a),0,0,0);
 for(const q of [[0,.12,0,.07],[.05,.09,.02,.05],[-.05,.1,-.02,.055],[0,.17,.01,.045]])part(plant,new THREE.SphereGeometry(q[3],8,6),mk(0x4f8a3e),q[0],q[1],q[2]);
 plant.position.set(0,1.0,.34);rig.add(plant);plant.visible=false;
 const pot=new THREE.Group();part(pot,new THREE.CylinderGeometry(.06,.075,.13,14),mk(0xb5643a,.9),0,0,0);part(pot,new THREE.CylinderGeometry(.045,.045,.02,14),mk(0x7a3f22),0,.06,0);
 pot.position.set(0,1.0,.33);rig.add(pot);pot.visible=false;
-const mic=new THREE.Group();part(mic,new THREE.CylinderGeometry(.022,.028,.21,10),mk(0x1b1b1b,.35),0,.05,0);part(mic,new THREE.SphereGeometry(.046,12,10),new THREE.MeshStandardMaterial({color:0xc9ccd0,roughness:.25,metalness:.8}),0,.18,0);mic.position.set(0,0,.04);aR.hand.add(mic);mic.visible=false;
+const mic=new THREE.Group();part(mic,new THREE.CylinderGeometry(.022,.028,.21,10),mk(0x1b1b1b,.35),0,.05,0);part(mic,new THREE.SphereGeometry(.046,12,10),new THREE.MeshStandardMaterial({color:0xc9ccd0,roughness:.25,metalness:.8}),0,.18,0);mic.position.set(0,0,.04);mic.rotation.x=Math.PI;aR.hand.add(mic);mic.visible=false;
 const phone=new THREE.Group();part(phone,new THREE.BoxGeometry(.075,.15,.012),mk(0x1b1d20,.3),0,0,0);part(phone,new THREE.BoxGeometry(.062,.132,.004),mk(0x9ad0ff,.2),0,0,-.008);part(phone,new THREE.SphereGeometry(.009,6,5),mk(0x555a60,.3),.02,.05,.009);
 phone.position.set(0,-.02,.06);phone.rotation.x=-.3;aR.hand.add(phone);phone.visible=false;
 const roll=new THREE.Group();const rl=part(roll,new THREE.CylinderGeometry(.035,.035,.46,10),mk(0xf3ead6,.9),0,0,0);rl.rotation.z=Math.PI/2;part(roll,new THREE.CylinderGeometry(.037,.037,.05,10),mk(0x2a8a99,.7),.12,0,0).rotation.z=Math.PI/2;
@@ -3538,7 +3539,7 @@ case 'mic':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shRx=-1.15;p.shRz=-.25;p.elRx=-1.3
 case 'reach':p.shRx=-1.5;p.elRx=-.3;break;
 case 'lick':p.shRx=-.9-.5*m;p.elRx=-1.3-.7*m;p.hd=.06;p.shLx=-.1;break;
 case 'chai':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shRx=-.8-.4*m;p.elRx=-1.3-.6*m;p.shLx=-.5;p.elLx=-1.0;break;
-case 'laptop':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shLx=p.shRx=-.9;p.elLx=-1.0+Math.sin(t*5)*.06;p.elRx=-1.0+Math.sin(t*4.6)*.06;p.hd=.3;break;
+case 'laptop':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shLx=p.shRx=-1.25;p.shLz=-.12;p.shRz=.12;p.elLx=-.35+Math.sin(t*5)*.06;p.elRx=-.35+Math.sin(t*4.6)*.06;p.hd=.28;break;
 case 'film':p.shRx=-1.95;p.shRz=-.15;p.elRx=-.9;p.shLx=-.35+Math.sin(t*3.2)*.55;p.shLz=.35;p.elLx=-.5;p.hd=-.05+Math.sin(t*2.1)*.05;p.hdy=Math.sin(t*1.6)*.12;break;
 case 'present':p.shLx=p.shRx=-1.0;p.elLx=p.elRx=-1.3;break;
 case 'hold':p.shLx=p.shRx=-.75;p.shLz=-.28;p.shRz=.28;p.elLx=p.elRx=-1.05;p.hd=-.03;break;
@@ -3628,6 +3629,7 @@ function at2(pw,cam){
 if(pw<=pA){if(o.onIn)o.onIn();const p=polyAt(IN,(pw-z0)/(pA-z0)*IN.len);return {...p,pose:'walk',props:o.inProps||[],phase:'in',q:0,f:(pw-z0)/(pA-z0)};}
 const pE=pwM;
 if(pw>=pB&&o.onOut)o.onOut();
+if(pw>=pE&&R.tailAt){const ft=cl((pw-pE)/Math.max(1e-4,z1e-pE),0,1),r=R.tailAt(ft,pw);return {...r,phase:'out',q:1,f:1+ft,tail:true};}
 if(pw>=pE){const p=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1)),ft=(pw-pE)/Math.max(1e-4,z1e-pE);return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose:'walk',props:R.tailProps?R.tailProps(ft):(o.outProps||[]),phase:'out',q:1,f:1+(pw-pE)/Math.max(1e-4,z1e-pE)};}
 if(pw>=pB){const f=cl((pw-pB)/(pE-pB),0,1),p=polyAt(OUT,f*OUT.len);return {...p,pose:'walk',props:o.outProps||[],phase:'out',q:1,f};}
 const q=(pw-pA)/(pB-pA);let c=q*ACT;
@@ -3697,7 +3699,7 @@ stopActs.push(routeAct(d,i,{entry:[[0,6.5],[-.4,2.6],[-.68,.9],[-.68,.05]],onIn:
 steps:[{stay:6.5,pose:'draw',props:['brush'],yaw:-1.36,fx:k=>d.sketch&&d.sketch(clamp((k-.08)/.84,0,1))}],exit:[[-.9,1.2],[-2.0,3.0],[-2.3,5.4]],hold:3}));
 }else if(d.type==='kiosk'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[-.55,3.4],[-.9,1.75]],
-steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],tail:true,hold:3}));
+steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],hold:3}));
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],steps:[{stay:3.8,pose:'pot',props:['brush'],yaw:0},{to:[-.75,-2.05],props:['brush']},
 {stay:3.6,pose:'draw',props:['brush'],yaw:0},
@@ -3743,9 +3745,9 @@ return {z0,z1,tip,h,h2,s1:seg(z0,tip),s2:seg(tip,z1)};
 });
 function camT(p){for(const c of CAMT){if(p<c.z0||p>c.z1)continue;const S=p<=c.tip?c.s1:c.s2,f=(p-S.a)/(S.b-S.a)*(S.cum.length-1),i=Math.min(S.cum.length-2,Math.floor(f));return S.cum[i]+(S.cum[i+1]-S.cum[i])*(f-i);}return p;}
 camTF=camT;holdZ=CAMT.map(c=>[c.tip-c.h,c.tip+c.h2]);
-{const R=ROUTES[4];if(R&&R.act){
-const wm=R.pwM+(R.z1e-R.pwM)*.3+LEAD,P=WALK.curve.getPointAt(cl(wm,0,1)),T=WALK.curve.getTangentAt(cl(wm,0,1)),d4=dests[4];
-const nx=T.z,nz=-T.x,sd=((d4.x-P.x)*nx+(d4.z-P.z)*nz)>0?-1:1,vx=P.x+nx*sd*3.0,vz=P.z+nz*sd*3.0;
+{const R=ROUTES[5];if(R&&R.act){
+const wm=R.pwM+(R.z1e-R.pwM)*.55+LEAD,P=WALK.curve.getPointAt(cl(wm,0,1)),T=WALK.curve.getTangentAt(cl(wm,0,1)),d4=dests[5];
+const nx=T.z,nz=-T.x,sd=((d4.x-P.x)*nx+(d4.z-P.z)*nz)>0?-1:1,vx=P.x+nx*sd*3.4,vz=P.z+nz*sd*3.4;
 const v=new THREE.Group();v.position.set(vx,gy(vx,vz),vz);v.rotation.y=Math.atan2(-nx*sd,-nz*sd);scene.add(v);clear.push({x:vx,z:vz,r:2.2});
 const wood=new THREE.MeshStandardMaterial({color:0x9a6b3f,roughness:.85}),wdk=new THREE.MeshStandardMaterial({color:0x6b4528,roughness:.85});
 const terr=new THREE.MeshStandardMaterial({color:0xb5643a,roughness:.9}),leafA=new THREE.MeshStandardMaterial({color:0x4f8a3e,roughness:.85}),leafB=new THREE.MeshStandardMaterial({color:0x6aa84f,roughness:.85}),flw=new THREE.MeshStandardMaterial({color:0xe0708a,roughness:.7});
@@ -3765,7 +3767,16 @@ let kk=0;for(const z of [-.2,.2])for(let i=0;i<6;i++)potAt(-.85+i*.34,.82,z,1,(k
 for(let i=0;i<5;i++)potAt(-.8+i*.4,.35,.05,1.3,(i+1)%3);
 for(const q of [[-1.5,.3],[1.5,.4],[1.35,-.3]])potAt(q[0],0,q[1],1.9,q[0]>0?1:0);
 standingFigure(v,.2,-.75,0,{top:0x8a5a3c,pants:0x3a3530,skin:0xc58c64,hair:0x2b1d14,long:true,dress:false});
-R.tailProps=ft=>ft>.42?['plant']:[];
+const Vx=vx-nx*sd*1.05,Vz=vz-nz*sd*1.05,vyaw=Math.atan2(vx-Vx,vz-Vz);
+const lerp2=(a,b,k)=>({x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k});
+R.tailAt=(ft,pw)=>{
+const start=WALK.curve.getPointAt(cl(R.pwM+LEAD,0,1)),back=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1));
+let p,pose='walk',props=[],yaw,still=false;
+if(ft<.22){p=lerp2(start,{x:Vx,z:Vz},sm(ft/.22));}
+else if(ft<.74){p={x:Vx,z:Vz};still=true;yaw=vyaw;
+if(ft<.5)pose='wave';else if(ft<.62)pose='reach';else{pose='hold';props=['plant'];}}
+else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.74)/.26));props=['plant'];}
+return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose,props,yaw,still};};
 R.act.tailFact=FB('Plant collector');
 holdZ.push([R.pwM,R.z1e]);}}
 /* she leaves while the visitor is still easing out of the side path, and is back in front by the time the main path resumes */
@@ -3834,14 +3845,15 @@ root.visible=true;
 LOOK=null;
 if(RT){let w=0;
 const FW=act.follow?.95:0;
-if(RT.phase==='out')w=Math.max(FW*(1-sm(cl(RT.f/.15,0,1))),RT.f<=1?sm(cl(RT.f/.12,0,1)):1-sm(cl(RT.f-1,0,1)));
+if(RT.tail)w=Math.min(1,.4+sm(cl((RT.f-1)/.1,0,1)))*(1-sm(cl((RT.f-1.85)/.15,0,1)));
+else if(RT.phase==='out')w=Math.max(FW*(1-sm(cl(RT.f/.15,0,1))),RT.f<=1?sm(cl(RT.f/.12,0,1)):1-sm(cl(RT.f-1,0,1)));
 else if(RT.phase==='in')w=FW?.5+(FW-.5)*sm(cl(RT.f,0,1)):.5*(1-sm(cl((RT.f-.55)/.45,0,1)));
 else if(RT.phase==='act')w=FW;
 if(w>0)LOOK={x:X,y:ay+.3,z:Z,w};}
 label=null;
 if(act&&act.route){
 const show=act.fact&&((RT.phase==='act'&&RT.q>act.fp)||(RT.phase==='out'&&RT.f<.35));
-if(!show&&act.tailFact&&RT.phase==='out'&&RT.f>1.22&&RT.f<1.97){label={title:'Fun fact · '+act.tailFact.title,text:act.tailFact.text,x:X,y:ay+.75,z:Z};}else
+if(!show&&act.tailFact&&RT.phase==='out'&&RT.f>1.55&&RT.f<1.99){label={title:'Fun fact · '+act.tailFact.title,text:act.tailFact.text,x:X,y:ay+.75,z:Z};}else
 if(show)label={title:'Fun fact · '+act.fact.title,text:act.fact.text,x:X,y:ay+.75,z:Z};
 else if(RT.say)label={text:RT.say,x:X,y:ay+.75,z:Z};
 }else if(act){
@@ -3975,7 +3987,7 @@ const f=document.createElement('figure');
 if(it.video){const v=document.createElement('video');v.src=it.video;if(it.poster)v.poster=it.poster;v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.disablePictureInPicture=true;v.className='gVid';f.appendChild(v);g.appendChild(f);v.play&&v.play().catch(()=>{});return;}
 const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
-if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');
+if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');if(it.cover)im.classList.add('cover32');
 im.addEventListener('click',()=>openLightbox(it.src,it.cap,it.bare));
 if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';if(it.imgW){im.style.width=it.imgW;im.style.margin='0 auto';im.style.display='block';f.style.textAlign='center';}
 if(it.ttl){const fc=mk('figcaption','pCapX');fc.append(mk('b','pCapT',it.ttl),mk('span','pCapP',it.per||''),mk('span','pCapD',it.cap||''));f.append(im,fc);}else if(!it.cap){f.append(im);}else if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
