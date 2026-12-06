@@ -351,8 +351,8 @@ window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+
 <section id="story" class="sheet" aria-label="The story behind the park">
 <button class="sheetClose" type="button">CLOSE ✕</button>
 <div class="sheetWrap narrow storyWrap">
-<div class="eyebrow">THE STORY BEHIND THE PARK</div>
-<h1>A Little Place Called Comfort</h1>
+<div class="eyebrow">MY STORY</div>
+<h1>The Story Behind the Park</h1>
 <p>I grew up in a small village in India, where life felt a little more open. Our family home was being built while I was growing up and I remember my dad bringing home magazines filled with house designs, beautiful interiors and little playgrounds.</p>
 <p>Those magazines probably set some pretty unrealistic expectations because I genuinely thought our new home would have its own mini park, complete with a slide, swing and seesaw! That part never happened, but our home did have something just as special. It sat on the outskirts of the village, surrounded by farms and greenery, with plenty of open space to enjoy.</p>
 <p>When I moved to Canada at 18, I found myself adjusting to a very different way of living. Homes and neighbourhoods felt more enclosed, without the courtyards and openness I had grown up with.</p>
@@ -563,7 +563,7 @@ after:[
 {h:'Core Values',full:true,items:['Cultural Heritage','Inclusive Connection','Community Co-Creation','Intergenerational Engagement','Reflection & Restoration','Creative Expression']}],
 more:[{one:true,gallery:[{src:'images/cd-inclusivity-diagram.webp',cap:'Inclusivity Diagram',head:true,w:'55%',bare:true}]}]},
 {h:'04. Spatial Development',one:true,
-gallery:[{src:'images/cd-bubble-diagram-landscape.jpg',cap:'Bubble Diagram – Dor',head:true,w:'68%'}]},
+gallery:[{src:'images/cd-bubble-diagram-landscape.jpg',cap:'Bubble Diagram – Dor',head:true}]},
 {h:'05. Final Design',two:true,
 gallery:[
 {src:'images/cd-final-floor-plan.jpg',cap:'Floor Plan: The layout is organized around a central co-creation zone, with surrounding spaces arranged to support clear circulation and a connected customer experience.',span:true},
@@ -673,7 +673,7 @@ paras:[
 ],
 closing:'There is a little something around every corner. Come explore.'};
 const FACTS=[
-{t:.15,side:1,title:'Trail lover',text:'I love exploring new trails and spending time in nature. It is my favourite way to slow down and recharge.'},
+{t:.15,side:1,title:'Nature lover',text:'I love exploring new trails and spending time in nature. It is my favourite way to slow down and recharge.'},
 {t:.2,side:-1,title:'Content creator',text:'I am also a content creator on Instagram, where I share snippets of my everyday life, collaborate with brands and bring stories to life through content.'},
 {t:.195,side:1,title:'Chai (Tea) & Bollywood',text:'I can never say no to a good cup of chai (tea) and a Bollywood movie.'},
 {t:.300,side:-1,title:'Plant collector',text:'I have a growing collection of plants and somehow I always find room for one more.'},
@@ -691,10 +691,9 @@ it.textContent='';
 const head=el('div','introHead');head.appendChild(el('h1','',ABOUT.title));
 if(ABOUT.photo){const ph=el('img');ph.id='introPhoto';ph.alt='Manjot';ph.src=ABOUT.photo;ph.onerror=()=>ph.remove();head.appendChild(ph);}
 it.append(el('div','eyebrow','AN INTERIOR DESIGN PORTFOLIO'),head);
-ABOUT.paras.forEach(p=>it.appendChild(el('p','',p)));
+it.appendChild(el('p','',ABOUT.paras.join(' ')));
 it.appendChild(el('p','closing',ABOUT.closing));
-it.appendChild(el('div','storyLbl','A LITTLE PLACE CALLED COMFORT · THE STORY BEHIND THE PARK'));
-const sb=el('button','storyBtn','Click to read my story');sb.type='button';sb.addEventListener('click',()=>{document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open'));const st=document.getElementById('story');st.classList.add('open');st.scrollTop=0;});it.appendChild(sb);
+const sb=el('button','storyBtn','The story behind the park');sb.type='button';sb.addEventListener('click',()=>{document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open'));const st=document.getElementById('story');st.classList.add('open');st.scrollTop=0;});it.appendChild(sb);
 const cue=el('div','cue','SCROLL TO WALK');cue.appendChild(document.createElement('i'));it.appendChild(cue);
 }
 
@@ -2248,8 +2247,8 @@ cyl(st,.11,.11,.24,new THREE.MeshStandardMaterial({color:0xd8ecf0,roughness:.1,t
 /* two low woven stools beside the stall */
 for(const q of [[3.3,2.3],[4.15,2.55]]){cyl(g,.22,.25,.42,new THREE.MeshStandardMaterial({color:0xc79a5a,roughness:.95}),q[0],.25,q[1],14);cyl(g,.23,.23,.04,new THREE.MeshStandardMaterial({color:0xa8432e,roughness:.9}),q[0],.47,q[1],14);}
 /* a litter bin by the stools */
-{const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,4.55,.35,3.55,14);cyl(g,.235,.235,.05,M.iron,4.55,.67,3.55,14);
-const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(4.55,.69,3.55);g.add(lid);}
+{const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,-3.9,.35,2.3,14);cyl(g,.235,.235,.05,M.iron,-3.9,.67,2.3,14);
+const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(-3.9,.69,2.3);g.add(lid);}
 /* the chaiwala on a high stool behind the counter */
 seatedFigure(st,0,-.75,0,.68,.26,PEOPLE[4]);
 clear.push({x:W(d,4.4,.6).x,z:W(d,4.4,.6).z,r:1.6});
@@ -2306,9 +2305,6 @@ const cert=new THREE.Mesh(new THREE.PlaneGeometry(.58,.76),new THREE.MeshStandar
 const red=new THREE.MeshStandardMaterial({color:0xd0262b,roughness:.5});
 const p=new THREE.Group();p.position.set(-1.05,yb,-.75);g.add(p);
 box(p,.5,.9,.5,M.white,0,.45,0);
-box(p,.14,.14,.14,M.timberDk,-.07,.97,.02,.3);box(p,.12,.12,.12,M.timberDk,.12,.96,-.05,-.2);
-const wire=new THREE.Mesh(new THREE.TorusGeometry(.14,.004,6,30,Math.PI*1.4),M.iron);wire.position.set(.02,1.1,0);wire.rotation.z=.4;p.add(wire);
-box(p,.09,.09,.09,red,-.02,1.26,.0,.5);
 const sp=new THREE.SpotLight(0xfff1d6,1.2,6,.5,.6);sp.position.set(0,yb+2.5,.6);sp.target.position.set(0,yb+.8,-.6);g.add(sp,sp.target);}
 standingFigure(g,-.6,-.3,.6,{y:yb,top:0x6f8fb8,pants:0x6f8fb8,skin:0xe8c4a6,hair:0x9a7448,long:true,dress:true});
 d.award=true;
@@ -3353,11 +3349,11 @@ const lifeTex=[{top:0x7a4b8a,pants:0x2f2f33,skin:0xd9a27c,hair:0x2b1d14,long:tru
 {top:0xb5463a,pants:0x23324a,skin:0xb07a55,hair:0x1e1914},{top:0xe7e0d2,pants:0x2f3a4a,skin:0xc58c64,hair:0x6e6e6e}];
 /* strollers: each keeps walking the same way along the whole path, and quietly re-enters at the far end */
 const PL=curve.getLength();
-for(let j=0;j<11;j++){
+for(let j=0;j<5;j++){
 const dir=j%3===2?-1:1,side=(j%2?1:-1)*1.2,sp=.75+.3*((j*37)%10)/10;
 const w=makeWalker(lifeTex[j%lifeTex.length],1);scene.add(w.r);
-LIFE.push({w,dir,side,sp,u0:j/11,kind:'stroll'});
-if(j%4===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);LIFE.push({w:c,dir,side:side+(side>0?.55:-.55),sp,u0:j/11-.6/PL,kind:'stroll'});}
+LIFE.push({w,dir,side,sp,u0:j/5+.07,kind:'stroll'});
+if(j===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);LIFE.push({w:c,dir,side:side+(side>0?.55:-.55),sp,u0:j/5+.07-.6/PL,kind:'stroll'});}
 }
 }
 ANIM.push(pw=>{
@@ -3369,7 +3365,11 @@ const PL=curve.getLength(),U=((p.u0+p.dir*t*p.sp/PL)%1+1)%1,tt=.02+.95*U;
 const P=curve.getPointAt(tt),T=curve.getTangentAt(tt),N={x:T.z,z:-T.x};
 let sd=p.side*1.3;if(CP){const dd=Math.hypot(P.x-CP.x,P.z-CP.z);sd+=Math.sign(p.side)*1.4*clamp((5-dd)/3,0,1);}
 const x=P.x+N.x*sd,z=P.z+N.z*sd;
-const edge=Math.min(U,1-U)*PL;p.w.r.visible=edge>1.5;
+const edge=Math.min(U,1-U)*PL;let vis=edge>1.5;
+/* keep clear of her and of the side paths into each stop */
+for(const dd of dests){if(dd.P&&Math.hypot(P.x-dd.P.x,P.z-dd.P.z)<5.5){vis=false;break;}}
+if(vis&&AV&&AV.root){const ax=AV.root.position.x,az=AV.root.position.z;if(Math.hypot(x-ax,z-az)<2.2)vis=false;}
+p.w.r.visible=vis;
 p.w.r.position.set(x,gy(x,z)+.02,z);
 p.w.r.rotation.y=Math.atan2(T.x,T.z)+(p.dir>0?0:Math.PI);
 const g=t*p.sp*4.4/p.w.sc+p.u0*20;
@@ -3456,13 +3456,13 @@ let camTF=p=>p,holdZ=[];
 const AV=(()=>{
 const Lw=WALK.length;
 const mk=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.8:r});
-const skin=mk(0xb97d57,.7),hairM=mk(0x14100d,.45),topM=mk(0x6f9a7c,.85),pantsM=mk(0x3a4f6a,.9),shoeM=mk(0xf2eee2,.7),frameM=mk(0x1b1b1b,.35),darkM=mk(0x120d0a,.5);
+const skin=mk(0xb97d57,.7),hairM=mk(0x14100d,.45),topM=mk(0x8a5a3c,.85),pantsM=mk(0x3a4f6a,.9),shoeM=mk(0xf2eee2,.7),frameM=mk(0x1b1b1b,.35),darkM=mk(0x120d0a,.5);
 const root=new THREE.Group(),rig=new THREE.Group();root.rotation.order='YXZ';rig.position.y=-.86;root.add(rig);root.visible=false;scene.add(root);
 const part=(par,geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m;};
 const bx=(par,w,h,d,mat,x,y,z)=>part(par,new THREE.BoxGeometry(w,h,d),mat,x,y,z);
 const sph=(par,r,mat,x,y,z,sx,sy,sz)=>{const m=part(par,new THREE.SphereGeometry(r,14,10),mat,x,y,z);m.scale.set(sx||1,sy||1,sz||1);return m;};
 const cy=(par,r0,r1,h,mat,x,y,z)=>part(par,new THREE.CylinderGeometry(r0,r1,h,12),mat,x,y,z);
-const sp=new THREE.Group();sp.position.y=.86;rig.add(sp);
+const sp=new THREE.Group();sp.position.y=.86;sp.scale.setScalar(.9);rig.add(sp);
 /* pelvis + torso */
 sph(rig,.15,pantsM,0,.84,0,1.05,.7,.75);
 const tor=cy(sp,.165,.125,.5,topM,0,.27,0);tor.scale.z=.68;
@@ -3482,13 +3482,15 @@ const lens=part(hd,new THREE.TorusGeometry(.036,.0045,6,16),frameM,s*.046,.16,.1
 bx(hd,.03,.005,.005,frameM,0,.165,.114);
 const smile=part(hd,new THREE.TorusGeometry(.024,.0035,6,10,Math.PI),mk(0x7a2f2a,.6),0,.1,.104);smile.rotation.z=Math.PI;smile.castShadow=false;
 /* long dark hair */
-sph(hd,.122,hairM,0,.185,-.025,1.03,.95,1.02);
-for(const s of [-1,1]){const lk=part(hd,new THREE.CapsuleGeometry(.032,.34,4,8),hairM,s*.108,-.05,.01);lk.scale.set(1,1,.8);}
-const back=part(hd,new THREE.CapsuleGeometry(.105,.5,4,10),hairM,0,-.2,-.07);back.scale.set(1.05,1,.55);
+sph(hd,.12,hairM,0,.19,-.03,1.02,.9,1.0);
+/* hair pulled back into a single ponytail, no bangs */
+sph(hd,.05,hairM,0,.2,-.13,1,1,1);
+part(hd,new THREE.TorusGeometry(.03,.009,6,14),mk(0x2a2622,.5),0,.19,-.165).rotation.x=Math.PI/2.4;
+const pony=part(hd,new THREE.CapsuleGeometry(.04,.28,4,10),hairM,0,.02,-.2);pony.rotation.x=.28;pony.scale.set(1,1,.8);
 /* arms */
 function arm(s){const sh=new THREE.Group();sh.position.set(s*.2,.47,0);sp.add(sh);cy(sh,.043,.038,.3,topM,0,-.15,0);const el=new THREE.Group();el.position.y=-.3;sh.add(el);sph(el,.04,topM,0,0,0);cy(el,.036,.03,.26,skin,0,-.14,0);const hand=new THREE.Group();hand.position.y=-.29;el.add(hand);sph(hand,.042,skin,0,0,0,1,1.15,.85);return {sh,el,hand};}
 const aL=arm(1),aR=arm(-1);
-function leg(s){const hp=new THREE.Group();hp.position.set(s*.085,.86,0);rig.add(hp);cy(hp,.075,.06,.43,pantsM,0,-.215,0);const kn=new THREE.Group();kn.position.y=-.43;hp.add(kn);sph(kn,.06,pantsM,0,0,0);cy(kn,.058,.045,.41,pantsM,0,-.2,0);sph(kn,.058,shoeM,0,-.4,.045,.95,.7,1.9);return {hp,kn};}
+function leg(s){const hp=new THREE.Group();hp.position.set(s*.085,.86,0);rig.add(hp);cy(hp,.074,.07,.43,pantsM,0,-.215,0);const kn=new THREE.Group();kn.position.y=-.43;hp.add(kn);sph(kn,.07,pantsM,0,0,0);cy(kn,.07,.072,.4,pantsM,0,-.2,0);sph(kn,.058,shoeM,0,-.4,.045,.95,.7,1.9);return {hp,kn};}
 const lgL=leg(1),lgR=leg(-1);
 /* props */
 const cup=new THREE.Group();part(cup,new THREE.CylinderGeometry(.042,.032,.085,10),mk(0xf0e6d0),0,.03,0);part(cup,new THREE.CylinderGeometry(.036,.036,.01,10),mk(0x8a5a3a),0,.074,0);
@@ -3519,7 +3521,7 @@ const gHead=new THREE.Group();gStick.add(gHead);gHead.position.y=-1;
 part(gHead,new THREE.SphereGeometry(.022,8,6),mk(0x1b1d20,.4),0,0,0);
 const ph2=new THREE.Group();gHead.add(ph2);ph2.rotation.x=Math.PI/2;part(ph2,new THREE.BoxGeometry(.1,.19,.016),mk(0x1b1d20,.3),0,.08,0);part(ph2,new THREE.BoxGeometry(.085,.17,.004),new THREE.MeshStandardMaterial({color:0x9ad0ff,emissive:0x4a90c8,emissiveIntensity:.6,roughness:.2}),0,.07,.009);
 gimbal.position.set(0,-.02,.02);aR.hand.add(gimbal);gimbal.visible=false;
-const certP=new THREE.Group();part(certP,new THREE.BoxGeometry(.24,.31,.006),mk(0xf4efe4,.7),0,0,0);part(certP,new THREE.BoxGeometry(.08,.08,.003),mk(0xd0262b,.6),0,.03,.004);part(certP,new THREE.BoxGeometry(.24,.012,.003),mk(0xa8433a,.6),0,.145,.004);
+const certP=new THREE.Group();part(certP,new THREE.BoxGeometry(.14,.05,.12),mk(0xf4f1ea,.5),0,-.06,0);part(certP,new THREE.BoxGeometry(.05,.05,.05),mk(0x3a2a1f,.6),-.025,-.01,0).rotation.y=.3;part(certP,new THREE.BoxGeometry(.045,.045,.045),mk(0x3a2a1f,.6),.03,-.012,-.01).rotation.y=-.2;part(certP,new THREE.TorusGeometry(.05,.002,5,20,Math.PI*1.4),mk(0x777777,.4),0,.04,0).rotation.z=.4;const rc=part(certP,new THREE.BoxGeometry(.035,.035,.035),mk(0xd0262b,.5),0,.09,0);rc.rotation.set(.5,.5,0);
 certP.position.set(0,.93,.27);certP.rotation.x=-.25;rig.add(certP);certP.visible=false;
 const PR={cup,cone,laptop,plant,pot,mic,phone,roll,brush,gimbal,cert:certP};
 /* poses (everything is driven by scroll: t is scroll-distance, never the clock) */
@@ -3631,7 +3633,7 @@ const pE=pwM;
 if(pw>=pB&&o.onOut)o.onOut();
 if(pw>=pE&&R.tailAt){const ft=cl((pw-pE)/Math.max(1e-4,z1e-pE),0,1),r=R.tailAt(ft,pw);return {...r,phase:'out',q:1,f:1+ft,tail:true};}
 if(pw>=pE){const p=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1)),ft=(pw-pE)/Math.max(1e-4,z1e-pE);return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose:'walk',props:R.tailProps?R.tailProps(ft):(o.outProps||[]),phase:'out',q:1,f:1+(pw-pE)/Math.max(1e-4,z1e-pE)};}
-if(pw>=pB){const f=cl((pw-pB)/(pE-pB),0,1),p=polyAt(OUT,f*OUT.len);return {...p,pose:'walk',props:o.outProps||[],phase:'out',q:1,f};}
+if(pw>=pB){const f=cl((pw-pB)/(pE-pB),0,1),p=polyAt(OUT,f*OUT.len);return {...p,pose:'walk',props:(o.dropAt&&f>o.dropAt)?[]:(o.outProps||[]),phase:'out',q:1,f};}
 const q=(pw-pA)/(pB-pA);let c=q*ACT;
 for(const s of SEGS){
 if(c>s.cost&&s!==SEGS[SEGS.length-1]){c-=s.cost;continue;}
@@ -3683,12 +3685,12 @@ stopActs.push(routeAct(d,i,{entry:[[0,9.6],[0,7.2],[0,4.3,H]],steps:[{fn,cost:1,
 const sh=lake.shoreLz,DH=d.dock.yd+.035+.89,z1=d.dock.z1;
 stopActs.push(routeAct(d,i,{entry:[[0,sh+3.2],[0,sh+1.4],[0,sh+.7,DH],[0,z1+3.0,DH],[1.0,z1+1.35,DH]],
 steps:[{stay:7,at:[1.0,z1+.62],pose:'sit',hy:DH-.89+.565,yaw:Math.PI}],
-exit:[[1.0,z1+1.35,DH],[.95,z1+3.4,DH],[.95,sh+.7,DH],[.9,sh+1.4],[1.9,sh+2.6]],noLane:true,edgeZ:sh+2.6,fact:FB('Trail lover'),fp:.15,hold:3}));
+exit:[[1.0,z1+1.35,DH],[.95,z1+3.4,DH],[.95,sh+.7,DH],[.9,sh+1.4],[1.9,sh+2.6]],noLane:true,edgeZ:sh+2.6,fact:FB('Nature lover'),fp:.15,hold:3}));
 }else if(d.type==='fountain'){
 stopActs.push(routeAct(d,i,{entry:[[0,7.0],[1.4,4.0],[2.6,2.0],[3.66,1.34]],
 steps:[{stay:2.6,pose:'reach',yaw:2.356},{to:[3.1,2.75],props:['cup']},
-{stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6},{to:[3.55,3.05],props:['cup']},{to:[4.1,3.25],props:['cup']},{stay:.7,pose:'reach',props:['cup'],yaw:.98},{stay:.6,pose:'reach',props:[],yaw:.98}],
-exit:[[3.6,2.6],...[72,95,120,150,180,210,240,270,300].map(a=>[3.4*Math.sin(a*Math.PI/180),3.4*Math.cos(a*Math.PI/180)]),[-2.4,3.1],[-2.3,5.2]],fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
+{stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6}],
+exit:[[3.6,2.6],...[72,95,120,150,180,210,240,270,290].map(a=>[3.4*Math.sin(a*Math.PI/180),3.4*Math.cos(a*Math.PI/180)]),[-3.45,2.0],[-2.6,3.3],[-2.3,5.2]],outProps:['cup'],dropAt:.62,fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z);benchAt(bpx,bpz,yaw);
 stopActs.push(routeAct(d,i,{entry:[[0,6.4],[0,3.1],[-1.75,.9],[-1.8,-.6]],
@@ -3839,7 +3841,7 @@ const want=(Aa&&W>.8&&Aa.props)?Aa.props:[];
 for(const k in PR)PR[k].visible=want.indexOf(k)>=0;
 if(cup.visible)steam.forEach((m,i)=>{const u2=((sT*.4+i*.33)%1+1)%1;m.position.set(Math.sin(sT+i)*.01,.1+u2*.14,0);m.material.opacity=.5*(1-u2);});
 if(pot.visible)pot.rotation.y=sT*1.5;
-if(certP.visible){root.updateMatrixWorld(true);const hl=new THREE.Vector3(),hr=new THREE.Vector3();aL.hand.getWorldPosition(hl);aR.hand.getWorldPosition(hr);hl.add(hr).multiplyScalar(.5);rig.worldToLocal(hl);certP.position.copy(hl);certP.position.y+=.1;certP.position.z+=.03;certP.rotation.set(-.15,0,0);}
+if(certP.visible){root.updateMatrixWorld(true);const hl=new THREE.Vector3(),hr=new THREE.Vector3();aL.hand.getWorldPosition(hl);aR.hand.getWorldPosition(hr);hl.add(hr).multiplyScalar(.5);rig.worldToLocal(hl);certP.position.copy(hl);certP.position.y+=.06;certP.position.z+=.02;certP.rotation.set(0,0,0);}
 if(gimbal.visible){const gl=.5*Math.max(.04,(Aa&&Aa.gim!==undefined)?Aa.gim:1);gStick.scale.y=gl;gHead.scale.set(1,1/gl,1);}
 root.visible=true;
 LOOK=null;
