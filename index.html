@@ -489,13 +489,13 @@ gallery:[
 {src:'images/rn-hand-1.webp',bare:true,cap:'Interior Elevation 1: Foyer, Living Room and Pottery Studio'},
 {src:'images/rn-hand-2.webp',bare:true,cap:'Interior Elevation 2: Kitchen, Living Room and Bedroom'}
 ]},
-{h:'Digital Rendering',two:true,sub:'Zado Residence',
+{h:'Digital Rendering',one:true,sub:'Zado Residence',
 meta:[['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevations and Adobe Photoshop for Exterior Elevation']],
 sections:[{h:'Project overview',full:true,text:'A residential passive house designed for a family of four, with a secondary dwelling unit incorporated on the property. The project focused on creating a comfortable and functional home for the family while considering the needs of both the main residence and the additional living space.'}],
 gallery:[
 {src:'images/rn-digital-2-kitchen-living.webp',bare:true,cap:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)'},
 {src:'images/rn-digital-3-dining-entry-stairs.webp',bare:true,cap:'Interior Elevation 2: Dining Room, Foyer and Stairs (Primary Unit)'},
-{src:'images/rn-digital-4-ensuite.webp',bare:true,cap:'Interior Elevation 3: Ensuite (Primary Unit)',w:'62%'},
+{src:'images/rn-digital-4-ensuite.webp',bare:true,cap:'Interior Elevation 3: Ensuite (Primary Unit)',w:'50%'},
 {src:'images/rn-digital-5-secondary-unit.webp',bare:true,cap:'Interior Elevation 4: Living Room and Kitchen (Secondary Unit)'},
 {src:'images/rn-digital-1-exterior.webp',bare:true,cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
@@ -675,9 +675,9 @@ const FACTS=[
 {t:.15,side:1,title:'Trail lover',text:'I love exploring new trails and spending time in nature. It is my favourite way to slow down and recharge.'},
 {t:.2,side:-1,title:'Content creator',text:'I am also a content creator on Instagram, where I share snippets of my everyday life, collaborate with brands and bring stories to life through content.'},
 {t:.195,side:1,title:'Chai (Tea) & Bollywood',text:'I can never say no to a good cup of chai (tea) and a Bollywood movie.'},
-{t:.300,side:-1,title:'Plant collector',text:'I have a growing collection of plants because somehow I always find room for just one more.'},
+{t:.300,side:-1,title:'Plant collector',text:'I have a growing collection of plants and somehow I always find room for one more.'},
 {t:.495,side:1,title:'Inner kid',text:'I love board games, silly challenges and any excuse to bring out my inner kid.'},
-{t:.84,side:-1,title:'From IT to interiors',text:'I spent almost eight years working in IT support before making the switch to interior design, bringing my problem-solving skills along for the journey.'}
+{t:.84,side:-1,title:'From IT to interiors',text:'I spent almost 8 years in IT support before switching to interior design. So, if your computer starts acting up, I might be able to help with that too.'}
 ];
 
 /* ========================================================== */
@@ -3628,7 +3628,7 @@ function at2(pw,cam){
 if(pw<=pA){if(o.onIn)o.onIn();const p=polyAt(IN,(pw-z0)/(pA-z0)*IN.len);return {...p,pose:'walk',props:o.inProps||[],phase:'in',q:0,f:(pw-z0)/(pA-z0)};}
 const pE=pwM;
 if(pw>=pB&&o.onOut)o.onOut();
-if(pw>=pE){const p=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1));return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose:'walk',props:o.outProps||[],phase:'out',q:1,f:1+(pw-pE)/Math.max(1e-4,z1e-pE)};}
+if(pw>=pE){const p=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1)),ft=(pw-pE)/Math.max(1e-4,z1e-pE);return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose:'walk',props:R.tailProps?R.tailProps(ft):(o.outProps||[]),phase:'out',q:1,f:1+(pw-pE)/Math.max(1e-4,z1e-pE)};}
 if(pw>=pB){const f=cl((pw-pB)/(pE-pB),0,1),p=polyAt(OUT,f*OUT.len);return {...p,pose:'walk',props:o.outProps||[],phase:'out',q:1,f};}
 const q=(pw-pA)/(pB-pA);let c=q*ACT;
 for(const s of SEGS){
@@ -3646,7 +3646,7 @@ if(s.kind==='fn'){const r=s.fn(k);return {...r,phase:'act',q,say:s.say?s.say(k):
 const p=polyAt(OUT,0);return {...p,pose:'stand',props:[],phase:'act',q};
 }
 R.at2=at2;
-return {zone:()=>[z0,z1e],route:true,at2,follow:!!o.follow,fact:o.fact,fp:o.fp!==undefined?o.fp:.2};
+R.act={zone:()=>[z0,z1e],route:true,at2,follow:!!o.follow,fact:o.fact,fp:o.fp!==undefined?o.fp:.2};return R.act;
 }
 dests.forEach((d,i)=>{
 const zone=()=>{const r=WALK.rng[i];return [r[0],d.type==='gazebo'?1.0001:r[1]];};
@@ -3697,7 +3697,7 @@ stopActs.push(routeAct(d,i,{entry:[[0,6.5],[-.4,2.6],[-.68,.9],[-.68,.05]],onIn:
 steps:[{stay:6.5,pose:'draw',props:['brush'],yaw:-1.36,fx:k=>d.sketch&&d.sketch(clamp((k-.08)/.84,0,1))}],exit:[[-.9,1.2],[-2.0,3.0],[-2.3,5.4]],hold:3}));
 }else if(d.type==='kiosk'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[-.55,3.4],[-.9,1.75]],
-steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],hold:3}));
+steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],tail:true,hold:3}));
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],steps:[{stay:3.8,pose:'pot',props:['brush'],yaw:0},{to:[-.75,-2.05],props:['brush']},
 {stay:3.6,pose:'draw',props:['brush'],yaw:0},
@@ -3743,6 +3743,31 @@ return {z0,z1,tip,h,h2,s1:seg(z0,tip),s2:seg(tip,z1)};
 });
 function camT(p){for(const c of CAMT){if(p<c.z0||p>c.z1)continue;const S=p<=c.tip?c.s1:c.s2,f=(p-S.a)/(S.b-S.a)*(S.cum.length-1),i=Math.min(S.cum.length-2,Math.floor(f));return S.cum[i]+(S.cum[i+1]-S.cum[i])*(f-i);}return p;}
 camTF=camT;holdZ=CAMT.map(c=>[c.tip-c.h,c.tip+c.h2]);
+{const R=ROUTES[4];if(R&&R.act){
+const wm=R.pwM+(R.z1e-R.pwM)*.3+LEAD,P=WALK.curve.getPointAt(cl(wm,0,1)),T=WALK.curve.getTangentAt(cl(wm,0,1)),d4=dests[4];
+const nx=T.z,nz=-T.x,sd=((d4.x-P.x)*nx+(d4.z-P.z)*nz)>0?-1:1,vx=P.x+nx*sd*3.0,vz=P.z+nz*sd*3.0;
+const v=new THREE.Group();v.position.set(vx,gy(vx,vz),vz);v.rotation.y=Math.atan2(-nx*sd,-nz*sd);scene.add(v);clear.push({x:vx,z:vz,r:2.2});
+const wood=new THREE.MeshStandardMaterial({color:0x9a6b3f,roughness:.85}),wdk=new THREE.MeshStandardMaterial({color:0x6b4528,roughness:.85});
+const terr=new THREE.MeshStandardMaterial({color:0xb5643a,roughness:.9}),leafA=new THREE.MeshStandardMaterial({color:0x4f8a3e,roughness:.85}),leafB=new THREE.MeshStandardMaterial({color:0x6aa84f,roughness:.85}),flw=new THREE.MeshStandardMaterial({color:0xe0708a,roughness:.7});
+/* a wooden plant cart with a striped awning */
+box(v,2.2,.08,.9,wood,0,.78,0);box(v,2.0,.06,.7,wood,0,.32,0);
+for(const sx of [-1,1])for(const sz of [-1,1])box(v,.07,.82,.07,wdk,sx*1.02,.41,sz*.4);
+for(const sx of [-1,1]){const w=cyl(v,.26,.26,.07,wdk,sx*.85,.26,.5,14);w.rotation.x=Math.PI/2;}
+for(const sx of [-1,1])box(v,.06,1.3,.06,wdk,sx*1.02,1.45,-.4);
+let aT=null;try{const c=document.createElement('canvas');c.width=128;c.height=16;const x=c.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#f1e3c6':'#4f8a3e';x.fillRect(k*16,0,16,16);}aT=new THREE.CanvasTexture(c);aT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+box(v,2.3,.04,1.1,new THREE.MeshStandardMaterial({map:aT,color:aT?0xffffff:0x4f8a3e,roughness:.9,side:THREE.DoubleSide}),0,2.1,.1,0,.18);
+let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#f4ead6';x.fillRect(0,0,256,72);x.strokeStyle='#4f8a3e';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#2f5a3a';x.font='italic 700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plants',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+const sg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.26),new THREE.MeshStandardMaterial({map:sT,color:sT?0xffffff:0xf4ead6,roughness:.8,side:THREE.DoubleSide}));sg.position.set(0,1.85,.62);v.add(sg);
+const potAt=(x,y,z,s2,kind)=>{cyl(v,.1*s2,.075*s2,.15*s2,terr,x,y+.075*s2,z,12);
+const n=kind===2?3:6;for(let k=0;k<n;k++){const a=k*2.4;const l=addMesh(v,new THREE.SphereGeometry(.07*s2,8,6),k%2?leafA:leafB,x+Math.sin(a)*.05*s2,y+.19*s2+k*.025*s2,z+Math.cos(a)*.05*s2);l.scale.set(1,kind===1?1.8:.7,1);}
+if(kind===2)for(let k=0;k<3;k++)addMesh(v,new THREE.SphereGeometry(.03*s2,6,5),flw,x+(k-1)*.05*s2,y+.3*s2,z);};
+let kk=0;for(const z of [-.2,.2])for(let i=0;i<6;i++)potAt(-.85+i*.34,.82,z,1,(kk++)%3);
+for(let i=0;i<5;i++)potAt(-.8+i*.4,.35,.05,1.3,(i+1)%3);
+for(const q of [[-1.5,.3],[1.5,.4],[1.35,-.3]])potAt(q[0],0,q[1],1.9,q[0]>0?1:0);
+standingFigure(v,.2,-.75,0,{top:0x8a5a3c,pants:0x3a3530,skin:0xc58c64,hair:0x2b1d14,long:true,dress:false});
+R.tailProps=ft=>ft>.42?['plant']:[];
+R.act.tailFact=FB('Plant collector');
+holdZ.push([R.pwM,R.z1e]);}}
 /* she leaves while the visitor is still easing out of the side path, and is back in front by the time the main path resumes */
 ROUTES.forEach(R=>{if(!R)return;R.pE=R.pwM;R.outSpeed=R.OUT.len/(R.hOut*Lw);let mx=0;for(let k=0;k<200;k++){const a=R.tip+(R.z1e-R.tip)*k/200,b=a+(R.z1e-R.tip)/200;mx=Math.max(mx,(camT(b)-camT(a))/(b-a));}R.camMax=mx;});
 
@@ -3816,6 +3841,7 @@ if(w>0)LOOK={x:X,y:ay+.3,z:Z,w};}
 label=null;
 if(act&&act.route){
 const show=act.fact&&((RT.phase==='act'&&RT.q>act.fp)||(RT.phase==='out'&&RT.f<.35));
+if(!show&&act.tailFact&&RT.phase==='out'&&RT.f>1.22&&RT.f<1.97){label={title:'Fun fact · '+act.tailFact.title,text:act.tailFact.text,x:X,y:ay+.75,z:Z};}else
 if(show)label={title:'Fun fact · '+act.fact.title,text:act.fact.text,x:X,y:ay+.75,z:Z};
 else if(RT.say)label={text:RT.say,x:X,y:ay+.75,z:Z};
 }else if(act){
