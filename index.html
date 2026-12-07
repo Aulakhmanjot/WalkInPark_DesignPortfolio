@@ -1659,9 +1659,6 @@ const kidA={top:0xe0533f,pants:0x2f4f7a,skin:0xc58c64,hair:0x1b1411},kidB={top:0
 const sw=swings[swings.length-1];
 const kg=new THREE.Group();kg.position.set(0,-1.75,0);kg.scale.setScalar(.6);sw.pg.add(kg);
 seatedFigure(kg,0,-.02,0,.02,-.78,kidB);
-const sb=new THREE.Group();sb.position.set(bx-.75,yb+.21,bz-.45);sb.scale.setScalar(.6);g.add(sb);
-seatedFigure(sb,0,0,.6,.04,0,kidC);
-const bucket=cyl(g,.09,.07,.13,new THREE.MeshStandardMaterial({color:0xe0533f,roughness:.6}),bx-.35,yb+.28,bz-.75,10);
 const KZ={x0:.7,x1:4.9,z0:.0,z1:4.3};
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 const pick2=()=>{let x,z;do{x=KZ.x0+rnd()*(KZ.x1-KZ.x0);z=KZ.z0+rnd()*(KZ.z1-KZ.z0);}while(Math.abs(x-1.2)<1.7&&Math.abs(z-2.3)<.5);return {x,z};};
@@ -3762,12 +3759,18 @@ let aT=null;try{const c=document.createElement('canvas');c.width=128;c.height=16
 box(v,2.3,.04,1.1,new THREE.MeshStandardMaterial({map:aT,color:aT?0xffffff:0x4f8a3e,roughness:.9,side:THREE.DoubleSide}),0,2.1,.1,0,.18);
 let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#f4ead6';x.fillRect(0,0,256,72);x.strokeStyle='#4f8a3e';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#2f5a3a';x.font='italic 700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plants',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
 const sg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.26),new THREE.MeshStandardMaterial({map:sT,color:sT?0xffffff:0xf4ead6,roughness:.8,side:THREE.DoubleSide}));sg.position.set(0,1.85,.62);v.add(sg);
-const potAt=(x,y,z,s2,kind)=>{cyl(v,.1*s2,.075*s2,.15*s2,terr,x,y+.075*s2,z,12);
-const n=kind===2?3:6;for(let k=0;k<n;k++){const a=k*2.4;const l=addMesh(v,new THREE.SphereGeometry(.07*s2,8,6),k%2?leafA:leafB,x+Math.sin(a)*.05*s2,y+.19*s2+k*.025*s2,z+Math.cos(a)*.05*s2);l.scale.set(1,kind===1?1.8:.7,1);}
-if(kind===2)for(let k=0;k<3;k++)addMesh(v,new THREE.SphereGeometry(.03*s2,6,5),flw,x+(k-1)*.05*s2,y+.3*s2,z);};
-let kk=0;for(const z of [-.2,.2])for(let i=0;i<6;i++)potAt(-.85+i*.34,.82,z,1,(kk++)%3);
-for(let i=0;i<5;i++)potAt(-.8+i*.4,.35,.05,1.3,(i+1)%3);
-for(const q of [[-1.5,.3],[1.5,.4],[1.35,-.3]])potAt(q[0],0,q[1],1.9,q[0]>0?1:0);
+const potCols=[0xb5643a,0xd8cbb3,0x5a6b7a,0xc98a4b,0x3f5a4a,0xe6e1d6];
+const leafCols=[0x3f7a35,0x6aa84f,0x2f5a3a,0x88b04b,0x4f8a6e];
+const lm=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+const potAt=(x,y,z,s2,kind,ci)=>{const pm=lm(potCols[ci%potCols.length]);cyl(v,.1*s2,.075*s2,.15*s2,pm,x,y+.075*s2,z,12);const top=y+.15*s2,L=lm(leafCols[(ci*3+kind)%leafCols.length]);
+if(kind===0){for(let k=0;k<7;k++){const a=k*.9,l=addMesh(v,new THREE.SphereGeometry(.06*s2,8,6),L,x+Math.sin(a)*.06*s2,top+.05*s2+(k%3)*.03*s2,z+Math.cos(a)*.06*s2);l.scale.set(1,.6,1.3);}}
+else if(kind===1){for(let k=0;k<5;k++){const a=k*1.25,bl=cyl(v,.012*s2,.02*s2,.32*s2,L,x+Math.sin(a)*.03*s2,top+.15*s2,z+Math.cos(a)*.03*s2,6);bl.rotation.set(Math.cos(a)*.25,0,Math.sin(a)*.25);}}
+else if(kind===2){const c=cyl(v,.045*s2,.05*s2,.2*s2,lm(0x5f8f4a),x,top+.1*s2,z,10);for(const sd of[-1,1]){const ar=cyl(v,.025*s2,.03*s2,.09*s2,lm(0x5f8f4a),x+sd*.06*s2,top+.13*s2,z,8);ar.rotation.z=sd*.9;}}
+else if(kind===3){addMesh(v,new THREE.SphereGeometry(.09*s2,10,8),L,x,top+.07*s2,z).scale.set(1,.8,1);const f=lm([0xe0708a,0xf2c230,0xffffff,0xc65f26][ci%4]);for(let k=0;k<5;k++){const a=k*1.26;addMesh(v,new THREE.SphereGeometry(.026*s2,6,5),f,x+Math.sin(a)*.06*s2,top+.13*s2,z+Math.cos(a)*.06*s2);}}
+else {for(let k=0;k<4;k++){const a=k*1.57+.4,lf=addMesh(v,new THREE.SphereGeometry(.07*s2,8,6),L,x+Math.sin(a)*.08*s2,top+.12*s2+k*.03*s2,z+Math.cos(a)*.08*s2);lf.scale.set(1.3,.25,.8);lf.rotation.y=a;}cyl(v,.008*s2,.008*s2,.2*s2,lm(0x5a3d26),x,top+.1*s2,z,5);}};
+let kk=0;for(const z of [-.2,.2])for(let i=0;i<6;i++){potAt(-.85+i*.34,.82,z,1,(i+(z>0?2:0))%5,kk);kk++;}
+for(let i=0;i<5;i++)potAt(-.8+i*.4,.35,.05,1.3,(i*2+1)%5,i+3);
+for(const [q,kd,ci] of [[[-1.5,.3],4,4],[[1.5,.4],1,0],[[1.35,-.3],0,2]])potAt(q[0],0,q[1],1.9,kd,ci);
 standingFigure(v,.2,-.75,0,{top:0x8a5a3c,pants:0x3a3530,skin:0xc58c64,hair:0x2b1d14,long:true,dress:false});
 const Vx=vx-nx*sd*1.05,Vz=vz-nz*sd*1.05,vyaw=Math.atan2(vx-Vx,vz-Vz);
 const lerp2=(a,b,k)=>({x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k});
@@ -3776,8 +3779,8 @@ const start=WALK.curve.getPointAt(cl(R.pwM+LEAD,0,1)),back=WALK.curve.getPointAt
 let p,pose='walk',props=[],yaw,still=false;
 if(ft<.22){p=lerp2(start,{x:Vx,z:Vz},sm(ft/.22));}
 else if(ft<.74){p={x:Vx,z:Vz};still=true;yaw=vyaw;
-if(ft<.5)pose='wave';else if(ft<.62)pose='reach';else{pose='hold';props=['plant'];}}
-else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.74)/.26));props=['plant'];}
+if(ft<.42)pose='wave';else pose='gaze';}
+else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.74)/.26));}
 return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose,props,yaw,still};};
 R.act.tailFact=FB('Plant collector');
 holdZ.push([R.pwM,R.z1e]);}}
@@ -3855,7 +3858,7 @@ if(w>0)LOOK={x:X,y:ay+.3,z:Z,w};}
 label=null;
 if(act&&act.route){
 const show=act.fact&&((RT.phase==='act'&&RT.q>act.fp)||(RT.phase==='out'&&RT.f<.35));
-if(!show&&act.tailFact&&RT.phase==='out'&&RT.f>1.55&&RT.f<1.99){label={title:'Fun fact · '+act.tailFact.title,text:act.tailFact.text,x:X,y:ay+.75,z:Z};}else
+if(!show&&act.tailFact&&RT.phase==='out'&&RT.f>1.4&&RT.f<1.9){label={title:'Fun fact · '+act.tailFact.title,text:act.tailFact.text,x:X,y:ay+.75,z:Z};}else
 if(show)label={title:'Fun fact · '+act.fact.title,text:act.fact.text,x:X,y:ay+.75,z:Z};
 else if(RT.say)label={text:RT.say,x:X,y:ay+.75,z:Z};
 }else if(act){
@@ -4023,16 +4026,19 @@ const closeSheets=()=>sheetEls.forEach(x=>x.classList.remove('open'));
 sheetEls.forEach(x=>{x.querySelector('.sheetClose').addEventListener('click',closeSheets);x.addEventListener('click',e=>{if(e.target===x)closeSheets();});});
 $('resumeBtn').addEventListener('click',()=>{closeSheets();$('resume').classList.add('open');$('resume').scrollTop=0;});
 $('aboutBtn').addEventListener('click',()=>{closeSheets();$('aboutme').classList.add('open');$('aboutme').scrollTop=0;});
+/* Contact form: Web3Forms. Paste the access key from your Web3Forms email between the quotes. */
+const WEB3FORMS_KEY='ed38d0f1-6579-4848-abd7-915606587499';
 (()=>{const f=$('msgForm');if(!f)return;const st=f.querySelector('.msgStatus'),btn=f.querySelector('button');
 f.addEventListener('submit',async e=>{e.preventDefault();st.className='msgStatus';
 const d=new FormData(f);const nm=(d.get('name')||'').trim(),em=(d.get('email')||'').trim(),ms=(d.get('message')||'').trim();
 if(!nm||!ms||!/^\S+@\S+\.\S+$/.test(em)){st.className='msgStatus err';st.textContent='Please fill in your name, a valid email and a message.';return;}
 if(d.get('_honey'))return;
 btn.disabled=true;st.textContent='Sending…';
-try{const r=await fetch('https://formsubmit.co/ajax/jotaulakh71@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:nm,email:em,message:ms,_subject:'New portfolio message from '+nm,_replyto:em,_template:'table',_captcha:'false'})});
-const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error('fail');
+try{if(!WEB3FORMS_KEY||/PASTE/.test(WEB3FORMS_KEY))throw new Error('form not set up yet');
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'New portfolio message from '+nm,from_name:'Portfolio website',name:nm,email:em,replyto:em,message:ms})});
+const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||('HTTP '+r.status));
 f.reset();st.textContent='Thank you! Your message was sent. I’ll get back to you soon.';}
-catch(err){st.className='msgStatus err';st.innerHTML='Sorry, that didn’t go through. Please email me directly at <a href="mailto:jotaulakh71@gmail.com?subject='+encodeURIComponent('Portfolio message from '+nm)+'&body='+encodeURIComponent(ms)+'">jotaulakh71@gmail.com</a>.';}
+catch(err){console.warn('Contact form:',err&&err.message);st.className='msgStatus err';st.dataset.reason=(err&&err.message)||'';st.innerHTML='Sorry, that didn’t go through'+(err&&err.message?' <span style="opacity:.6">('+String(err.message).replace(/[<>&]/g,'')+')</span>':'')+'. Please email me directly at <a href="mailto:jotaulakh71@gmail.com?subject='+encodeURIComponent('Portfolio message from '+nm)+'&body='+encodeURIComponent(ms)+'">jotaulakh71@gmail.com</a>.';}
 btn.disabled=false;});})();
 $('contactBtn').addEventListener('click',()=>{closeSheets();$('contact').classList.add('open');$('contact').scrollTop=0;});
 const modalOpen=()=>indexEl.classList.contains('open')||projectEl.classList.contains('open')||sheetEls.some(x=>x.classList.contains('open'));
