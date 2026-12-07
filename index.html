@@ -130,7 +130,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #restart.show{opacity:1;visibility:visible}
 #curtain{position:fixed;inset:0;z-index:40;background:#f2ede2;opacity:0;pointer-events:none;transition:opacity .8s ease}
 #curtain.on{opacity:1;pointer-events:auto}
-.card.endCard{pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 140px);overflow:auto}
+.card.endCard{pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 140px);overflow:auto}
+.card.endCard{padding:18px 20px}
+.card.endCard h2{font-size:clamp(22px,2.6vw,28px);margin:8px 0 10px}
+.card.endCard p{font-size:12.5px;line-height:1.5;margin:0}
+.card.endCard .endAward{padding:7px 9px;gap:10px;margin:0 0 10px}
+.card.endCard .endAward img{width:36px;height:48px}
+.card.endCard .endAward strong{font-size:15px;margin:3px 0 2px}
+.card.endCard .endRow{margin-top:12px;gap:7px}
+.card.endCard .endBtn{padding:8px 12px;font-size:10.5px}
 .endRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .endAward{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 14px;padding:10px 12px;background:#fff;border:1px solid #c65f2640;border-left:3px solid var(--accent);cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 8px 22px #3b332014;transition:transform .2s}
 .endAward:hover{transform:translateY(-2px)}
