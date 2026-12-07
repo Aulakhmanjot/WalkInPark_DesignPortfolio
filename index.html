@@ -669,7 +669,6 @@ project:{
 hero:'images/award-exhibit.jpg',heroPos:'50% 24%',
 parts:[
 {two:true,gallery:[{src:'images/award-presented.jpg'},{src:'images/award-certificate.jpg'}]},
-{one:true,gallery:[{src:'images/award-exhibit.jpg',w:'62%'}]},
 {two:true,gallery:[{src:'images/award-poster-1.jpg'},{src:'images/award-poster-2.jpg'}]}
 ]}};
 const ABOUT={photo:'',title:'Hi, I am Manjot.',
@@ -1783,7 +1782,7 @@ box(g,.06,.07,len-3.3,M.timberDk,s*1.22,yd+yy-.2,(z0+z1+3.3)/2);
 box(g,.06,.07,3.3,M.timberDk,s*1.9,yd+yy-.2,z1+1.65);
 }
 for(const yy of [.72,1.1])box(g,3.8,.07,.06,M.timberDk,0,yd+yy-.2,z1+.02);
-bench(g,-1.0,yd+.03,z1+.55,Math.PI);bench(g,1.0,yd+.03,z1+.55,Math.PI);
+bench(g,0,yd+.03,z1+.55,Math.PI);
 d.dock={yd,z1};
 /* rowing boat tied up alongside */
 const bs=new THREE.Shape();
@@ -2300,8 +2299,8 @@ cyl(st,.11,.11,.24,new THREE.MeshStandardMaterial({color:0xd8ecf0,roughness:.1,t
 /* two low woven stools beside the stall */
 for(const q of [[3.3,2.3],[4.15,2.55]]){cyl(g,.22,.25,.42,new THREE.MeshStandardMaterial({color:0xc79a5a,roughness:.95}),q[0],.25,q[1],14);cyl(g,.23,.23,.04,new THREE.MeshStandardMaterial({color:0xa8432e,roughness:.9}),q[0],.47,q[1],14);}
 /* a litter bin by the stools */
-{const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,-3.9,.35,2.3,14);cyl(g,.235,.235,.05,M.iron,-3.9,.67,2.3,14);
-const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(-3.9,.69,2.3);g.add(lid);}
+{const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,-4.0,.35,-.14,14);cyl(g,.235,.235,.05,M.iron,-4.0,.67,-.14,14);
+const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(-4.0,.69,-.14);g.add(lid);}
 /* the chaiwala on a high stool behind the counter */
 seatedFigure(st,0,-.75,0,.68,.26,PEOPLE[4]);
 clear.push({x:W(d,4.4,.6).x,z:W(d,4.4,.6).z,r:1.6});
@@ -3745,14 +3744,14 @@ const say=k=>{const tm=k*CT;return tm>SL0+.15&&tm<SL1-.1?'Wheee!':null;};
 stopActs.push(routeAct(d,i,{entry:[[0,9.6],[0,7.2],[0,4.3,H]],steps:[{fn,cost:1,say,end:[-1.2,4.75]}],exit:[[-1.25,5.2],[-2.3,6.4]],edgeZ:9.4,follow:true,fact:FB('Inner kid'),fp:(SL1+.4)/CT,hold:4}));
 }else if(d.type==='lake'&&d.dock){
 const sh=lake.shoreLz,DH=d.dock.yd+.035+.89,z1=d.dock.z1;
-stopActs.push(routeAct(d,i,{entry:[[0,sh+3.2],[0,sh+1.4],[0,sh+.7,DH],[0,z1+3.0,DH],[1.0,z1+1.35,DH]],
-steps:[{stay:7,at:[1.0,z1+.62],pose:'sit',hy:DH-.89+.565,yaw:Math.PI}],
-exit:[[1.0,z1+1.35,DH],[.95,z1+3.4,DH],[.95,sh+.7,DH],[.9,sh+1.4],[1.9,sh+2.6]],noLane:true,edgeZ:sh+2.6,fact:FB('Nature lover'),fp:.15,hold:3}));
+stopActs.push(routeAct(d,i,{entry:[[0,sh+3.2],[0,sh+1.4],[0,sh+.7,DH],[.3,z1+3.0,DH],[1.3,z1+1.5,DH],[1.3,z1+.2,DH],[.1,z1+.18,DH]],
+steps:[{stay:7,at:[0,z1+.6],pose:'sit',hy:DH-.89+.565,yaw:Math.PI}],
+exit:[[.1,z1+.18,DH],[1.3,z1+.2,DH],[1.3,z1+1.5,DH],[.95,z1+3.4,DH],[.95,sh+.7,DH],[.9,sh+1.4],[1.9,sh+2.6]],noLane:true,edgeZ:sh+2.6,fact:FB('Nature lover'),fp:.15,hold:3}));
 }else if(d.type==='fountain'){
 stopActs.push(routeAct(d,i,{entry:[[0,7.0],[1.4,4.0],[2.6,2.0],[3.66,1.34]],
 steps:[{stay:2.6,pose:'reach',yaw:2.356},{to:[3.1,2.75],props:['cup']},
 {stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6}],
-exit:[[3.6,2.6],...[72,95,120,150,180,210,240,270,290].map(a=>[3.4*Math.sin(a*Math.PI/180),3.4*Math.cos(a*Math.PI/180)]),[-3.45,2.0],[-2.6,3.3],[-2.3,5.2]],outProps:['cup'],dropAt:.62,fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
+exit:[[3.6,2.6],...[72,95,120,150,180,210,240,270,290].map(a=>[3.4*Math.sin(a*Math.PI/180),3.4*Math.cos(a*Math.PI/180)]),[-3.45,2.0],[-2.6,3.3],[-2.3,5.2]],outProps:['cup'],dropAt:.64,fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z);benchAt(bpx,bpz,yaw);
 stopActs.push(routeAct(d,i,{entry:[[0,6.4],[0,3.1],[-1.75,.9],[-1.8,-.6]],
@@ -3881,7 +3880,7 @@ RT=act.at2(pw,camPos);X=RT.x;Z=RT.z;HY=RT.hy;W=1;Aa=RT;
 Aa=act.at(prog,pw,camPos,aspect||1.6);
 const wi=act.in===0?1:prog/(act.in||.22),wo=act.out===0?1:(1-prog)/(act.out||.22);
 W=sm(sm(cl(Math.min(wi,wo,1),0,1)));
-X+=(Aa.x-X)*W;Z+=(Aa.z-Z)*W;if(act.pi!==undefined)PT={i:act.pi,W};
+X+=(Aa.x-X)*W;Z+=(Aa.z-Z)*W;if(act.pi!==undefined)PT={i:act.pi,W,x:X,z:Z};
 const hA=Aa.hy!==undefined?Aa.hy:gy(Aa.x,Aa.z)+.89;HY+=(hA-HY)*W;
 }
 const jump=lastPw!==null&&Math.abs(pw-lastPw)>.03;lastPw=pw;
@@ -4372,14 +4371,9 @@ setTimeout(()=>{cu.classList.remove('on');restarting=false;},1700);
 };
 /* side dots: fade straight to the spot where that stop's green board comes into view */
 function boardPos(i){
-const sg=world.signPos&&world.signPos[i],r=world.rng&&world.rng[i];
-if(!r)return STOPS[i].t;
-if(!sg)return Math.max(0,r[0]-.03);
-let best=r[0]-.03,bd=1e9;
-for(let k=0;k<=200;k++){const p=r[0]-.12+.12*k/200;if(p<0)continue;const cp=world.camT?world.camT(p):p,c=world.curve.getPointAt(cp),T=world.curve.getTangentAt(cp);
-const vx=sg.x-c.x,vz=sg.z-c.z,dist=Math.hypot(vx,vz),ahead=(vx*T.x+vz*T.z)/Math.max(dist,1e-4);
-const sc=Math.abs(dist-8)+(ahead<.82?40:0);if(sc<bd){bd=sc;best=p;}}
-return best;}
+const r=world.rng&&world.rng[i];if(!r)return STOPS[i].t;
+/* the same spot where a normal walk pauses: she is pointing at the board and the card is up */
+return pauseT[i]!==undefined?pauseT[i]:Math.max(0,r[0]-2/world.length);}
 window.__dotJump=function(i){
 if(restarting)return;restarting=true;
 const cu=$('curtain');cu.classList.add('on');
@@ -4518,7 +4512,7 @@ if(!popGate[i]&&pos<r0)co=0;
 if(popPin[i]!==undefined&&pos>=popPin[i]-.008&&pos<r0)co=Math.max(co,on?1:0);
 }
 sx=(_v.x*.5+.5)*innerWidth;sy=(-_v.y*.5+.5)*innerHeight;
-if(co>0){const hh=sh.ctr.offsetHeight||230,ov=(hh+64)-(sy-30);co*=clamp(1-(ov-34)/46,0,1);}
+if(co>0){const hh=sh.ctr.offsetHeight||230,ov=(hh+64)-(sy-30),pq=world.avPoint&&world.avPoint(),pin=pq&&pq.i===i&&pq.W>.7?60:0;co*=clamp(1-(ov-34-pin)/46,0,1);}
 }
 const vis=co>.02;
 sh.root.style.opacity=vis?1:0;
@@ -4616,6 +4610,11 @@ if(lk){const ddx=lk.x-P.x,ddz=lk.z-P.z,dd=Math.hypot(ddx,ddz);
 if(dd>.8){const yl=Math.atan2(-ddx,-ddz),df=((yl-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 const w=lk.w*smooth(clamp((dd-.8)/1.2,0,1));yawT+=w*df;
 const pl=Math.max(-.22,Math.atan2(lk.y-1.62,dd))*.6;pitchF+=(pl-pitchF)*w;}}}
+/* while she points at a board, frame her and the board together in the middle of the view */
+{const pp=world.avPoint&&world.avPoint(),sg=pp&&world.signPos&&world.signPos[pp.i];
+if(sg&&pp.x!==undefined){const mx=pp.x*.45+sg.x*.55,mz=pp.z*.45+sg.z*.55,ddx=mx-P.x,ddz=mz-P.z;
+if(Math.hypot(ddx,ddz)>1){const ym=Math.atan2(-ddx,-ddz),df=((ym-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI,w=smooth(clamp((pp.W-.2)/.6,0,1));
+yawT+=w*df;pitchF+=(.07-pitchF)*w;}}}
 yawS=yawS===null?yawT:angleLerp(yawS,yawT,1-Math.exp(-dt*3.8));
 
 const phase=pos*L*2.1,bob=reduce?0:Math.sin(phase)*.03*walk,sway=reduce?0:Math.sin(phase*.5)*.025*walk;
