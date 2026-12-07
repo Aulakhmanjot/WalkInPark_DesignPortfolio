@@ -3397,6 +3397,9 @@ rod(ap,0,0,0,s*.03,-.3,0,.045,top,8);rod(ap,s*.03,-.3,0,s*.02,-.56,.04,.036,skin
 return {r,legs,arms,sc:sc||1};
 }
 const LIFE=[];
+/* each walker gets its own materials so it can fade in and out softly */
+function ownMats(w){w.mats=[];w.r.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;w.mats.push(o.material);}});w.op=1;}
+function setOp(w,a){if(Math.abs(a-w.op)<.004)return;w.op=a;for(const m of w.mats){m.opacity=a;m.depthWrite=a>.98;}w.r.visible=a>.01;}
 {
 const lifeTex=[{top:0x7a4b8a,pants:0x2f2f33,skin:0xd9a27c,hair:0x2b1d14,long:true},{top:0x3c6e5a,pants:0x3a3530,skin:0xe2b896,hair:0x5a3b22},
 {top:0xc9853f,pants:0x2b2f38,skin:0x8a5a3c,hair:0x120d0a},{top:0x2f4f7a,pants:0x4a4038,skin:0xf0c8a8,hair:0xa8732f,long:true,dress:true},
@@ -3405,9 +3408,9 @@ const lifeTex=[{top:0x7a4b8a,pants:0x2f2f33,skin:0xd9a27c,hair:0x2b1d14,long:tru
 const PL=curve.getLength();
 for(let j=0;j<5;j++){
 const dir=j%3===2?-1:1,side=(j%2?1:-1)*1.2,sp=.75+.3*((j*37)%10)/10;
-const w=makeWalker(lifeTex[j%lifeTex.length],1);scene.add(w.r);
+const w=makeWalker(lifeTex[j%lifeTex.length],1);scene.add(w.r);ownMats(w);
 LIFE.push({w,dir,side,sp,u0:j/5+.07,kind:'stroll'});
-if(j===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);LIFE.push({w:c,dir,side:side+(side>0?.55:-.55),sp,u0:j/5+.07-.6/PL,kind:'stroll'});}
+if(j===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);ownMats(c);LIFE.push({w:c,dir,side:side+(side>0?.55:-.55),sp,u0:j/5+.07-.6/PL,kind:'stroll'});}
 }
 }
 ANIM.push(pw=>{
@@ -3417,13 +3420,17 @@ for(const p of LIFE){
 if(p.kind!=='stroll')continue;
 const PL=curve.getLength(),U=((p.u0+p.dir*t*p.sp/PL)%1+1)%1,tt=.02+.95*U;
 const P=curve.getPointAt(tt),T=curve.getTangentAt(tt),N={x:T.z,z:-T.x};
-let sd=p.side*1.3;if(CP){const dd=Math.hypot(P.x-CP.x,P.z-CP.z);sd+=Math.sign(p.side)*1.4*clamp((5-dd)/3,0,1);}
+let sd=p.side*1.3;if(CP){const dd=Math.hypot(P.x-CP.x,P.z-CP.z);sd+=Math.sign(sd)*1.4*clamp((5-dd)/3,0,1);}
+/* near a side path into a stop, drift over to the far side of the main path */
+for(const dd of dests){if(!dd.P)continue;const k=clamp((8-Math.hypot(P.x-dd.P.x,P.z-dd.P.z))/4,0,1);if(k<=0)continue;
+const ds=Math.sign((dd.x-P.x)*N.x+(dd.z-P.z)*N.z)||1;const want=-ds*2.6;sd+=(want-sd)*smooth(k);}
+/* step aside from her */
+if(AV&&AV.root&&AV.root.visible){const ax=AV.root.position.x,az=AV.root.position.z;const ox=P.x+N.x*sd-ax,oz=P.z+N.z*sd-az,od=Math.hypot(ox,oz);
+if(od<2.6){const away=Math.sign(ox*N.x+oz*N.z)||Math.sign(sd)||1;sd+=away*(2.6-od)*.9;}}
+p.sdS=p.sdS===undefined?sd:p.sdS+(sd-p.sdS)*.08;sd=p.sdS;
 const x=P.x+N.x*sd,z=P.z+N.z*sd;
-const edge=Math.min(U,1-U)*PL;let vis=edge>1.5;
-/* keep clear of her and of the side paths into each stop */
-for(const dd of dests){if(dd.P&&Math.hypot(P.x-dd.P.x,P.z-dd.P.z)<5.5){vis=false;break;}}
-if(vis&&AV&&AV.root){const ax=AV.root.position.x,az=AV.root.position.z;if(Math.hypot(x-ax,z-az)<2.2)vis=false;}
-p.w.r.visible=vis;
+/* fade in at the start of the path and out at the far end, instead of popping */
+const edge=Math.min(U,1-U)*PL;setOp(p.w,smooth(clamp((edge-1)/5,0,1)));
 p.w.r.position.set(x,gy(x,z)+.02,z);
 p.w.r.rotation.y=Math.atan2(T.x,T.z)+(p.dir>0?0:Math.PI);
 const g=t*p.sp*4.4/p.w.sc+p.u0*20;
