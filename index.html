@@ -312,7 +312,7 @@ body.no3d #indexNote{display:block}
 <!-- Shows any error on the page itself (remove this block once the site is stable) -->
 <pre id="errbox"></pre>
 <script>
-window.__err=function(m){var d=document.getElementById('errbox');if(!d)return;d.style.display='block';d.textContent+=m+'\n';};
+window.__err=function(m){try{console.warn(m);}catch(e){}};
 window.addEventListener('error',function(e){window.__err('Error: '+e.message+(e.lineno?' (line '+e.lineno+')':''));});
 window.addEventListener('unhandledrejection',function(e){window.__err('Error: '+String(e.reason));});
 </script>
@@ -490,16 +490,16 @@ project:{
 thumb:'images/rn-hand-1.webp',
 hero:'images/rn-hand-1.webp',heroSplit:[{src:'images/rn-hand-1.webp',bare:true,label:'HAND RENDERING'},{src:'images/rn-digital-2-kitchen-living.webp',bare:true,label:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)'}],
 parts:[
-{h:'Hand Rendering',sub:'Live-Work Condo',
-meta:[['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['MEDIUM','Marker rendering']],
+{h:'Hand Rendering',
+meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['MEDIUM','Marker rendering']],
 sections:[{h:'Project overview',full:true,text:"A live-work condominium designed to balance the client's everyday living needs with their pottery practice. The project explored how residential spaces could accommodate both personal living and a dedicated creative workspace within a compact condominium."}],
 one:true,
 gallery:[
 {src:'images/rn-hand-1.webp',bare:true,cap:'Interior Elevation 1: Foyer, Living Room and Pottery Studio'},
 {src:'images/rn-hand-2.webp',bare:true,cap:'Interior Elevation 2: Kitchen, Living Room and Bedroom'}
 ]},
-{h:'Digital Rendering',one:true,sub:'Zado Residence',
-meta:[['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevations and Adobe Photoshop for Exterior Elevation']],
+{h:'Digital Rendering',one:true,
+meta:[['PROJECT','Zado Residence'],['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevations and Adobe Photoshop for Exterior Elevation']],
 sections:[{h:'Project overview',full:true,text:'A residential passive house designed for a family of four, with a secondary dwelling unit incorporated on the property. The project focused on creating a comfortable and functional home for the family while considering the needs of both the main residence and the additional living space.'}],
 gallery:[
 {src:'images/rn-digital-2-kitchen-living.webp',bare:true,cap:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)'},
@@ -3406,7 +3406,7 @@ const lifeTex=[{top:0x7a4b8a,pants:0x2f2f33,skin:0xd9a27c,hair:0x2b1d14,long:tru
 {top:0xb5463a,pants:0x23324a,skin:0xb07a55,hair:0x1e1914},{top:0xe7e0d2,pants:0x2f3a4a,skin:0xc58c64,hair:0x6e6e6e}];
 /* strollers: each keeps walking the same way along the whole path, and quietly re-enters at the far end */
 const PL=curve.getLength();
-for(let j=0;j<5;j++){
+for(let j=1;j<5;j++){
 const dir=j%3===2?-1:1,side=(j%2?1:-1)*1.2,sp=.75+.3*((j*37)%10)/10;
 const w=makeWalker(lifeTex[j%lifeTex.length],1);scene.add(w.r);ownMats(w);
 LIFE.push({w,dir,side,sp,u0:j/5+.07,kind:'stroll'});
@@ -4068,7 +4068,7 @@ const im=document.createElement('img');
 im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
 if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');if(it.cover)im.classList.add('cover32');
 im.addEventListener('click',()=>openLightbox(it.src,it.cap,it.bare));
-if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';if(it.imgW){im.style.width=it.imgW;im.style.margin='0 auto';im.style.display='block';f.style.textAlign='center';}
+if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';if(it.imgW){im.style.width=it.imgW;im.style.margin='0 auto';im.style.display='block';}
 if(it.ttl){const fc=mk('figcaption','pCapX');fc.append(mk('b','pCapT',it.ttl),mk('span','pCapP',it.per||''),mk('span','pCapD',it.cap||''));f.append(im,fc);}else if(!it.cap){f.append(im);}else if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
 g.appendChild(f);
 });
@@ -4320,7 +4320,7 @@ function schedule(){loop(()=>{if(Math.random()<.8)bird();},4,11,3);loop(()=>{if(
 function setOn(v){
 if(v){
 if(!ctx){if(!build()){on=false;show();return;}}
-if(ctx.state==='suspended')ctx.resume();
+if(ctx.state==='suspended'){const pr=ctx.resume();if(pr&&pr.catch)pr.catch(()=>{});}
 if(!started){started=true;schedule();}
 on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(away?0:.62,ctx.currentTime,2.5);
 }else{on=false;if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25);}}
@@ -4331,7 +4331,7 @@ const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#soundBtn'))
 const evs=['pointerdown','keydown','touchend'];
 const cleanup=()=>evs.forEach(n=>window.removeEventListener(n,first,true));
 evs.forEach(n=>window.addEventListener(n,first,true));
-document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;try{const pr=document.hidden?ctx.suspend():(on?ctx.resume():null);if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}});
 /* nature sounds only in the park: fade out while a project, About, Resume or Contact page is open */
 setInterval(()=>{const m=modalOpen();if(m===away)return;away=m;
 if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(m?0:.62,ctx.currentTime,m?.25:1.5);}},200);
