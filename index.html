@@ -631,7 +631,7 @@ gallery:[
 ]}
 ]}},
 {t:.885,place:'materials',sign:'MATERIALS & FINISHES',eyebrow:'08 — SKILL',title:'Materials & Finishes',
-text:'Developing material and finish palettes that bring colour, texture and character to residential, hospitality and retail spaces.',
+text:'Selecting, coordinating and documenting materials, colours, textures and finishes through material boards, mood boards, finish schedules and flatlays.',
 project:{
 thumb:'images/mf-livework-board.jpg',
 hero:'images/mf-livework-board.jpg',heroFit:'contain',
@@ -645,7 +645,7 @@ gallery:[{src:'images/mf-livework-board.jpg',bare:true}]},
 meta:[['PROJECT','High-End Pre-Dinner Lounge'],['PROJECT TYPE','Hospitality Design']],
 sections:[{h:'Project Overview',full:true,text:'Development of a refined material and finish palette for a high-end pre-dinner lounge, exploring textures, colours and finishes to create an elevated and welcoming atmosphere suited to socializing and dining.'}],
 one:true,
-gallery:[{src:'images/mf-lounge-flatlay.jpg',bare:true},{src:'images/mf-lounge-floorplan.jpg',bare:true},{src:'images/mf-lounge-schedule.jpg',bare:true}]},
+gallery:[{src:'images/mf-lounge-flatlay.jpg',bare:true,cap:'Flat Lay'},{src:'images/mf-lounge-floorplan.jpg',bare:true,cap:'Floor Plan with Finishes'},{src:'images/mf-lounge-schedule.jpg',bare:true,cap:'Schedule'}]},
 {h:'03. Dor',
 meta:[['PROJECT','Dor'],['PROJECT TYPE','Experiential Retail Design']],
 sections:[{h:'Project Overview',full:true,text:'Development of a material and finish palette for an experiential retail concept centred on cultural identity and co-creation, using colours, textures and materials to create a space that celebrates cultural expression.'}],
@@ -2223,52 +2223,39 @@ const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),new THREE.MeshStandardMa
 sg.position.set(0,Ht-.15,Zf+.62);g.add(sg);}catch(e){}
 focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
 }
-/* a small material library: a sample wall, a mood board, and a table where she lays out a palette */
+/* the Skill 08 stop: a golgappa (street food) cart on a small plaza */
 function buildMaterials(d){
 const g=destGroup(d);
 plaza(g,6.4,4.0);
-const dk=M.timberDk,wd=M.timber;
 const mm=(c,r,me)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.85:r,metalness:me||0});
-const texOf=(draw,w,h)=>{try{const c=document.createElement('canvas');c.width=w||128;c.height=h||128;draw(c.getContext('2d'),c.width,c.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}catch(e){return null;}};
-const marble=texOf((x,w,h)=>{x.fillStyle='#f1eee8';x.fillRect(0,0,w,h);x.strokeStyle='rgba(120,115,110,.45)';x.lineWidth=1.4;for(let k=0;k<6;k++){x.beginPath();x.moveTo(0,k*24+8);x.bezierCurveTo(40,k*24-10,80,k*24+30,128,k*24+4);x.stroke();}});
-const oak=texOf((x,w,h)=>{x.fillStyle='#c79a63';x.fillRect(0,0,w,h);for(let k=0;k<26;k++){x.strokeStyle=k%3?'rgba(120,80,40,.25)':'rgba(90,60,30,.35)';x.lineWidth=1+(k%2);x.beginPath();x.moveTo(0,k*5);x.bezierCurveTo(40,k*5+3,90,k*5-3,128,k*5+1);x.stroke();}});
-const check=texOf((x,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#efe6d6':'#b9714a';x.fillRect(i*32,j*32,32,32);}});
-const weave=texOf((x,w,h)=>{x.fillStyle='#2f4560';x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<128;i+=4)x.fillRect(i,0,2,128);for(let j=0;j<128;j+=4)x.fillRect(0,j,128,1);});
-const tm=t=>new THREE.MeshStandardMaterial({map:t,roughness:.8});
-const SW=[tm(oak),tm(marble),mm(0xb9714a,.95),mm(0x2f4560,.9),mm(0xe9dfcc,.95),mm(0xb08d57,.3,.75),tm(check),mm(0x6f8a68,.9),tm(weave),mm(0x5b3a2a,.9),mm(0xd8cbb3,.9),mm(0x8a8f94,.5,.4)];
-/* sample wall: timber frame, light backing, a grid of material samples on the left and a mood board on the right */
-const WZ=-3.1,WW=5.2,WH=2.5;
-for(const sx of [-1,1])box(g,.16,WH+.3,.16,dk,sx*WW/2,(WH+.3)/2+.04,WZ);
-box(g,WW+.3,.18,.2,dk,0,WH+.38,WZ);
-box(g,WW,WH,.06,mm(0xf1ebe0,.95),0,WH/2+.25,WZ-.04);
-for(let r=0;r<3;r++)for(let c=0;c<4;c++){const m=SW[(r*4+c)%SW.length];box(g,.44,.44,.04,m,-2.15+c*.55,2.2-r*.58,WZ+.02);}
-box(g,2.36,.05,.08,dk,-1.33,.48,WZ+.05);
-const TL=new THREE.TextureLoader();
-const mbT=TL.load('images/mf-dor-moodboard.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;});mbT.colorSpace=THREE.SRGBColorSpace;
-box(g,2.16,1.44,.05,dk,1.28,1.62,WZ+.03);
-const mb=new THREE.Mesh(new THREE.PlaneGeometry(2.02,1.31),new THREE.MeshStandardMaterial({map:mbT,roughness:.85}));mb.position.set(1.28,1.62,WZ+.06);g.add(mb);
-/* sample shelves under the wall: tile and fabric books */
-box(g,WW-.2,.05,.4,wd,0,.62,WZ+.22);box(g,WW-.2,.05,.4,wd,0,.25,WZ+.22);
-for(let k=0;k<14;k++){const c=[0x2f4560,0xb9714a,0xe9dfcc,0x6f8a68,0x5b3a2a,0xb08d57][k%6];const b=box(g,.07,.3,.26,mm(c,.9),-2.3+k*.33,.8,WZ+.22);b.rotation.z=(k%4===3)?.18:0;}
-for(let k=0;k<7;k++)box(g,.34,.05+(k%3)*.02,.3,SW[(k*5)%SW.length],-2.1+k*.68,.3+((k%3)*.02),WZ+.22);
-/* the layout table */
-box(g,3.2,.08,1.0,wd,0,.95,-1.2);
-for(const sx of [-1,1])for(const sz of [-1,1])box(g,.09,.92,.09,dk,sx*1.5,.47,-1.2+sz*.42);
-box(g,3.0,.04,.84,dk,0,.28,-1.2);
-/* presentation board she builds the palette on */
-box(g,1.1,.02,.74,mm(0xfbf8f2,.95),.05,1.0,-1.2);
-const lay=[[-.33,-1.42,.3,.22,0],[.02,-1.42,.32,.22,6],[.36,-1.41,.28,.24,3],[-.32,-1.12,.28,.3,1],[.0,-1.1,.22,.22,5],[.32,-1.1,.3,.28,8],[-.2,-.92,.26,.12,9],[.18,-.93,.34,.12,4]];
-const LAY=lay.map(q=>{const m=box(g,q[2],.012,q[3],SW[q[4]],q[0]+.05,1.017,q[1]);m.visible=false;return m;});
-d.flay=f=>{LAY.forEach((m,k)=>{m.visible=f>=(k+.5)/LAY.length;});};d.flay(1);
-/* loose samples, a tile, fabric swatches with pinked edges, a brass pull and a sample ring */
-box(g,.3,.02,.3,SW[6],-1.05,1.0,-1.35,.3);box(g,.22,.015,.3,SW[3],-1.1,1.0,-1.0,-.2);box(g,.24,.015,.18,SW[4],-.8,1.01,-.95,.5);
-box(g,.28,.04,.14,SW[0],1.0,1.01,-1.4,.15);box(g,.2,.03,.2,SW[1],1.15,1.0,-1.05,-.3);
-cyl(g,.012,.012,.16,SW[5],.75,1.01,-.9,8).rotation.z=Math.PI/2;
-const ring=new THREE.Mesh(new THREE.TorusGeometry(.06,.006,6,18),SW[11]);ring.rotation.x=Math.PI/2;ring.position.set(1.32,1.0,-1.3);g.add(ring);
-for(let k=0;k<5;k++)box(g,.12,.006,.04,mm([0x2f4560,0xb9714a,0x6f8a68,0xe9dfcc,0x5b3a2a][k]),1.32+Math.cos(k*1.2)*.07,1.0,-1.3+Math.sin(k*1.2)*.07,k*1.2);
-/* a stool and two potted plants */
-cyl(g,.2,.22,.62,wd,-2.2,.34,-1.0,14);
-for(const q of [[-2.85,-2.35],[2.85,-2.35]]){cyl(g,.26,.2,.45,mm(0xd8cbb3,.9),q[0],.27,q[1],14);addMesh(g,new THREE.SphereGeometry(.34,10,8),mm(0x4f8a3e,.85),q[0],.75,q[1]).scale.set(1,1.3,1);}
+const wood=mm(0x9a6b3f),wdk=mm(0x6b4528),steel=mm(0xc9ccd0,.3,.8),gold=mm(0xd9a24a,.6);
+const v=new THREE.Group();v.position.set(0,.06,-1.3);g.add(v);
+/* cart body, steel counter, cycle wheels on the sides, striped canopy on four posts */
+box(v,2.0,.08,.95,wood,0,.82,0);box(v,1.9,.6,.85,mm(0xc65f26,.85),0,.5,0);box(v,1.96,.03,.9,steel,0,.875,0);
+for(const sx of [-1,1]){const w=new THREE.Mesh(new THREE.TorusGeometry(.32,.03,8,24),mm(0x2b2622,.6));w.rotation.y=Math.PI/2;w.position.set(sx*1.0,.33,0);v.add(w);for(let k=0;k<3;k++){const sp=box(v,.012,.6,.012,steel,sx*1.0,.33,0);sp.rotation.x=k*Math.PI/3;}}
+{const ax=cyl(v,.022,.022,2.04,steel,0,.33,0,6);ax.rotation.z=Math.PI/2;}
+for(const sx of [-1,1])for(const sz of [-1,1])box(v,.05,1.25,.05,wdk,sx*.95,1.5,sz*.42);
+let aT=null;try{const c=document.createElement('canvas');c.width=128;c.height=16;const x=c.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#f2c230':'#c0392b';x.fillRect(k*16,0,16,16);}aT=new THREE.CanvasTexture(c);aT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+box(v,2.2,.04,1.15,new THREE.MeshStandardMaterial({map:aT,color:aT?0xffffff:0xc0392b,roughness:.9,side:THREE.DoubleSide}),0,2.15,.05,0,.12);
+let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#fff4dc';x.fillRect(0,0,256,72);x.strokeStyle='#c65f26';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#8a2f1c';x.font='700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Golgappa',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+const sg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.26),new THREE.MeshStandardMaterial({map:sT,color:sT?0xffffff:0xfff4dc,roughness:.8,side:THREE.DoubleSide}));sg.position.set(0,1.86,.6);v.add(sg);
+/* glass case; inside, a steel basket heaped with puris that rest on each other (nothing floating) */
+const CT=.89;
+const gl=new THREE.MeshStandardMaterial({color:0xddeef2,roughness:.05,transparent:true,opacity:.25,depthWrite:false});
+box(v,.74,.44,.52,gl,-.45,CT+.22,-.1);
+const bk=cyl(v,.27,.22,.09,steel,-.45,CT+.045,-.1,20);
+const puri=new THREE.SphereGeometry(.05,10,8);
+const pile=[[0,.2,10],[.06,.13,7],[.12,.06,3],[.17,0,1]];
+for(const [yo,r,n] of pile)for(let k=0;k<n;k++){const a=k/n*Math.PI*2+yo*20,m=new THREE.Mesh(puri,gold);m.position.set(-.45+Math.cos(a)*r,CT+.1+yo,-.1+Math.sin(a)*r);m.scale.y=.8;m.castShadow=true;v.add(m);}
+/* steel pot of pani with a ladle, chutney bowls, a stack of leaf bowls */
+cyl(v,.2,.17,.3,steel,.35,CT+.15,-.05,16);cyl(v,.19,.19,.02,mm(0x6a8a3a,.4),.35,CT+.28,-.05,16);
+rod(v,.35,CT+.28,-.05,.45,CT+.5,.05,.012,steel,6);
+[[0x3f7a35,.72,.2],[0xb5463a,.86,.2],[0xe8d9a8,.72,-.25]].forEach(q=>{cyl(v,.07,.05,.06,steel,q[1],CT+.03,q[2],12);cyl(v,.062,.062,.01,mm(q[0],.5),q[1],CT+.055,q[2],12);});
+for(let k=0;k<5;k++)cyl(v,.06,.035,.025,mm(0x6f8a3a,.9),-.95+.12,CT+.013+k*.014,.3,12);
+/* the vendor behind the cart */
+standingFigure(v,.1,-.72,0,{top:0xf2ead8,pants:0x3a3530,skin:0xa8714c,hair:0x1b1411});
+/* two stools for customers */
+for(const q of [[-1.9,.2],[1.9,.4]]){cyl(g,.2,.22,.45,wood,q[0],.29,q[1],14);cyl(g,.21,.21,.04,mm(0xc0392b,.9),q[0],.53,q[1],14);}
 }
 function buildEasel(d){
 const g=destGroup(d);
@@ -2590,7 +2577,7 @@ focus[d.i]={t:stops[d.i].t,x:d.x,y:2.0,z:d.z};
 }
 
 /* ---------- build the destinations and their signs ---------- */
-const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',easel:'THE SKETCH SPOT',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',workshop:'THE WORKSHOP',materials:'THE MATERIAL LIBRARY',gazebo:'THE PAVILION'};
+const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',easel:'THE SKETCH SPOT',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',workshop:'THE WORKSHOP',materials:'THE STREET FOOD STALL',gazebo:'THE PAVILION'};
 const signPos=[];
 dests.forEach(d=>{
 if(d.type==='playground')buildPlayground(d);
@@ -4056,10 +4043,10 @@ steps:[{stay:6.5,pose:'draw',props:['brush'],yaw:-1.36,fx:k=>d.sketch&&d.sketch(
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[-.55,3.4],[-.9,1.75]],
 steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],hold:3}));
 }else if(d.type==='materials'){
-stopActs.push(routeAct(d,i,{entry:[[0,6.6],[2.2,2.6],[2.45,-.3],[2.35,-2.2],[.9,-2.35]],onIn:()=>d.flay&&d.flay(0),onOut:()=>d.flay&&d.flay(1),
-steps:[{stay:1.8,at:[.9,-2.45],pose:'reach',yaw:Math.PI},{to:[.1,-2.0],props:['swatch']},
-{stay:4.6,at:[.1,-2.0],pose:'pot',props:['swatch'],yaw:0,fx:k=>d.flay&&d.flay(clamp((k-.05)/.85,0,1))},
-{stay:1.8,at:[.1,-2.0],pose:'gaze',yaw:0}],exit:[[.9,-2.2],[2.35,-2.2],[2.45,-.3],[2.2,2.6],[2.0,5.0]],hold:3}));
+stopActs.push(routeAct(d,i,{entry:[[0,6.6],[.6,3.2],[.3,.6],[.1,-.25]],
+steps:[{stay:1.4,at:[.1,-.25],pose:'wave',yaw:Math.PI},{stay:1.2,at:[.1,-.25],pose:'reach',yaw:Math.PI},
+{stay:7,at:[.35,-.3],pose:'lick',props:['chaat'],yaw:Math.PI-1.35}],
+exit:[[.6,.6],[1.6,2.6],[2.0,5.0]],fact:FB('Street food lover'),fp:.3,hold:3}));
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],onIn:()=>{if(d.wsPlant)d.wsPlant.visible=false;},onOut:()=>{if(d.wsPlant)d.wsPlant.visible=true;},
 steps:[{stay:1.6,pose:'reach',props:['plant'],yaw:-.5,fx:k=>{if(d.wsPlant)d.wsPlant.visible=k>.55;}},{stay:3.8,pose:'pot',props:['brush'],yaw:0},{to:[-.75,-2.05],props:['knife']},
@@ -4146,42 +4133,6 @@ else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.74)/.26));props=['plant'];}
 return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose,props,yaw,still};};
 R.act.tailFact=FB('Plant collector');
 PLANT_PICK=R.pwM+(R.z1e-R.pwM)*.63;
-holdZ.push([R.pwM,R.z1e]);}}
-/* between the last two skills: a chaat cart by the path; she stops for crispy, tangy street food */
-{const di=dests.findIndex(dd=>dd.type==='materials'),R=di>=0?ROUTES[di]:null;if(R&&R.act){
-const wm=R.pwM+(R.z1e-R.pwM)*.55+LEAD,P=WALK.curve.getPointAt(cl(wm,0,1)),T=WALK.curve.getTangentAt(cl(wm,0,1)),dm=dests[di];
-const nx=T.z,nz=-T.x,sd=((dm.x-P.x)*nx+(dm.z-P.z)*nz)>0?-1:1,vx=P.x+nx*sd*3.4,vz=P.z+nz*sd*3.4;
-const v=new THREE.Group();v.position.set(vx,gy(vx,vz),vz);v.rotation.y=Math.atan2(-nx*sd,-nz*sd);scene.add(v);clear.push({x:vx,z:vz,r:2.2});
-const mm=(c,r,me)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.85:r,metalness:me||0});
-const wood=mm(0x9a6b3f),wdk=mm(0x6b4528),steel=mm(0xc9ccd0,.3,.8),gold=mm(0xd9a24a,.6);
-/* a wooden cart with a steel counter, cycle wheels and a striped canopy */
-box(v,2.0,.08,.95,wood,0,.82,0);box(v,1.9,.6,.85,mm(0xc65f26,.85),0,.5,0);box(v,1.96,.03,.9,steel,0,.875,0);
-for(const sx of [-1,1]){const w=new THREE.Mesh(new THREE.TorusGeometry(.32,.03,8,24),mm(0x2b2622,.6));w.rotation.y=Math.PI/2;w.position.set(sx*1.0,.33,0);v.add(w);for(let k=0;k<3;k++){const sp=box(v,.012,.6,.012,steel,sx*1.0,.33,0);sp.rotation.x=k*Math.PI/3;}}
-{const ax=cyl(v,.022,.022,2.04,steel,0,.33,0,6);ax.rotation.z=Math.PI/2;}
-for(const sx of [-1,1])for(const sz of [-1,1])box(v,.05,1.25,.05,wdk,sx*.95,1.5,sz*.42);
-let aT=null;try{const c=document.createElement('canvas');c.width=128;c.height=16;const x=c.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#f2c230':'#c0392b';x.fillRect(k*16,0,16,16);}aT=new THREE.CanvasTexture(c);aT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
-box(v,2.2,.04,1.15,new THREE.MeshStandardMaterial({map:aT,color:aT?0xffffff:0xc0392b,roughness:.9,side:THREE.DoubleSide}),0,2.15,.05,0,.12);
-let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#fff4dc';x.fillRect(0,0,256,72);x.strokeStyle='#c65f26';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#8a2f1c';x.font='700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Golgappa',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
-const sg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.26),new THREE.MeshStandardMaterial({map:sT,color:sT?0xffffff:0xfff4dc,roughness:.8,side:THREE.DoubleSide}));sg.position.set(0,1.86,.6);v.add(sg);
-/* a glass case piled with golden puris, a steel pot of spiced water, bowls of chutney, leaf bowls */
-const gl=new THREE.MeshStandardMaterial({color:0xddeef2,roughness:.05,transparent:true,opacity:.28});
-box(v,.7,.42,.5,gl,-.45,1.1,-.1);
-for(let k=0;k<26;k++){const b=addMesh(v,new THREE.SphereGeometry(.045,8,6),gold,-.45+((k*37)%60-30)/100,.95+(k%4)*.06,-.1+((k*53)%40-20)/100);b.scale.y=.85;}
-cyl(v,.2,.17,.3,steel,.35,1.04,-.05,16);cyl(v,.19,.19,.02,mm(0x6a8a3a,.4),.35,1.18,-.05,16);
-[[0x3f7a35,.72,.2],[0xb5463a,.86,.2],[0xe8d9a8,.72,-.25]].forEach(q=>{cyl(v,.07,.05,.06,steel,q[1],.92,q[2],12);cyl(v,.062,.062,.01,mm(q[0],.5),q[1],.95,q[2],12);});
-for(let k=0;k<5;k++)cyl(v,.06,.035,.025,mm(0x6f8a3a,.9),.05+k*.012,.9+k*.012,.28,12);
-standingFigure(v,.1,-.72,0,{top:0xf2ead8,pants:0x3a3530,skin:0xa8714c,hair:0x1b1411});
-const Vx=vx-nx*sd*1.1,Vz=vz-nz*sd*1.1,vyaw=Math.atan2(vx-Vx,vz-Vz);
-const lerp2=(a,b,k)=>({x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k});
-R.tailAt=(ft,pw)=>{
-const start=WALK.curve.getPointAt(cl(R.pwM+LEAD,0,1)),back=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1));
-let p,pose='walk',props=[],yaw,still=false;
-if(ft<.22){p=lerp2(start,{x:Vx,z:Vz},sm(ft/.22));}
-else if(ft<.76){p={x:Vx,z:Vz};still=true;yaw=vyaw;
-if(ft<.34)pose='wave';else if(ft<.44){pose='reach';}else{pose='lick';props=['chaat'];}}
-else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.76)/.24));}
-return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose,props,yaw,still};};
-R.act.tailFact=FB('Street food lover');
 holdZ.push([R.pwM,R.z1e]);}}
 /* she leaves while the visitor is still easing out of the side path, and is back in front by the time the main path resumes */
 ROUTES.forEach(R=>{if(!R)return;R.pE=R.pwM;R.outSpeed=R.OUT.len/(R.hOut*Lw);let mx=0;for(let k=0;k<200;k++){const a=R.tip+(R.z1e-R.tip)*k/200,b=a+(R.z1e-R.tip)/200;mx=Math.max(mx,(camT(b)-camT(a))/(b-a));}R.camMax=mx;});
