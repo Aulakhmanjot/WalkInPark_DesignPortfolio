@@ -631,7 +631,7 @@ gallery:[
 ]}
 ]}},
 {t:.885,place:'materials',sign:'MATERIALS & FINISHES',eyebrow:'08 — SKILL',title:'Materials & Finishes',
-text:'Selecting, coordinating and documenting materials, colours, textures and finishes through material boards, mood boards, finish schedules and flatlays.',
+text:'Selecting and coordinating materials, colours, textures and finishes through boards, schedules and flatlays.',
 project:{
 thumb:'images/mf-livework-board.jpg',
 hero:'images/mf-livework-board.jpg',heroFit:'contain',
@@ -2237,7 +2237,7 @@ for(const sx of [-1,1]){const w=new THREE.Mesh(new THREE.TorusGeometry(.32,.03,8
 for(const sx of [-1,1])for(const sz of [-1,1])box(v,.05,1.25,.05,wdk,sx*.95,1.5,sz*.42);
 let aT=null;try{const c=document.createElement('canvas');c.width=128;c.height=16;const x=c.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#f2c230':'#c0392b';x.fillRect(k*16,0,16,16);}aT=new THREE.CanvasTexture(c);aT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
 box(v,2.2,.04,1.15,new THREE.MeshStandardMaterial({map:aT,color:aT?0xffffff:0xc0392b,roughness:.9,side:THREE.DoubleSide}),0,2.15,.05,0,.12);
-let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#fff4dc';x.fillRect(0,0,256,72);x.strokeStyle='#c65f26';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#8a2f1c';x.font='700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Golgappa',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#fff4dc';x.fillRect(0,0,256,72);x.strokeStyle='#c65f26';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#8a2f1c';x.font='700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Golgappe',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
 const sg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.26),new THREE.MeshStandardMaterial({map:sT,color:sT?0xffffff:0xfff4dc,roughness:.8,side:THREE.DoubleSide}));sg.position.set(0,1.86,.6);v.add(sg);
 /* glass case; inside, a steel basket heaped with puris that rest on each other (nothing floating) */
 const CT=.89;
@@ -3939,7 +3939,7 @@ const pB=tip+h;
 /* an optional pause on the way out (o.outPause.idx = which exit point), paced so her walking speed stays the same */
 let PZ=null;if(o.outPause){let acc=0;const P=OUT.pts||[];for(let k=1;k<=o.outPause.idx+1&&k<P.length;k++)acc+=Math.hypot(P[k].x-P[k-1].x,P[k].z-P[k-1].z);PZ={...o.outPause,at:acc/OUT.len};}
 const PL=PZ?PZ.len:0;
-const hOut=cl(OUT.len/(Lw*3.4)/(1-PL),.004,Math.max(.004,(.62*(z1e-tip)-h)/(PZ?.8:1))),pwM=pB+hOut;
+const hOut=cl(OUT.len/(Lw*3.4)/(1-PL),.004,Math.max(.004,((o.outK||.62)*(z1e-tip)-h)/(PZ?.8:1))),pwM=pB+hOut;
 const R={hOut,pwM,wJ,lane,i,z0,z1,z1e,tip,h,pA,pB,IN,OUT,SEGS,ACT,inSpeed:IN.len/((pA-z0)*Lw),outSpeed:OUT.len/((pwM-pB)*Lw)};
 ROUTES[i]=R;
 function at2(pw,cam){
@@ -4036,9 +4036,9 @@ exit:[[.1,z1+.18,DH],[1.3,z1+.2,DH],[1.3,z1+1.5,DH],[.95,z1+3.4,DH],[.95,sh+.7,D
 stopActs.push(routeAct(d,i,{entry:[[0,7.0],[1.4,4.0],[2.6,2.0],[3.66,1.34]],
 steps:[{stay:2.6,pose:'reach',yaw:2.356},{to:[3.1,2.75],props:['cup']},
 {stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6}],
-exit:[[2.45,2.3],[.9,3.12],[-1.2,3.02],[-2.6,2.15],[-4.6,2.35],[-5.7,3.3],[-5.25,4.7],[-4.0,6.4]],
+exit:[[3.75,2.0],[3.45,0.61],[3.38,-0.91],[2.68,-2.25],[1.48,-3.17],[0.0,-3.5],[-1.48,-3.17],[-2.68,-2.25],[-3.38,-0.91],[-3.45,0.61],[-3.03,1.75],[-4.6,2.6],[-5.7,3.3],[-5.25,4.7],[-4.0,6.4]],outK:.95,
 /* tea finished: on the way out the cup goes in the bin on the grass */
-outPause:{idx:5,len:.22,pose:'reach',yaw:-1.05,props:['cup'],drop:.55},fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
+outPause:{idx:12,len:.2,pose:'reach',yaw:-1.05,props:['cup'],drop:.55},fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z);benchAt(bpx,bpz,yaw);
 stopActs.push(routeAct(d,i,{entry:[[0,6.4],[0,3.1],[-1.75,.9],[-1.8,-.6]],
