@@ -456,16 +456,16 @@ hero:'images/hd-4-furniture-plan.jpg',heroFit:'contain',
 meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['SPACE','Condominium']],
 sections:[
 {h:'Project overview',full:true,text:'This hand-drafted construction drawing package was developed as part of a residential condo design project for a pottery artist working from home. It includes the technical drawings used to communicate the proposed design, spatial layout and construction details.'},
-{h:'The drawing set',full:true,items:['Cover sheet','Base Plan with Key Plan','Partition Plan','Furniture plan','Base building section','Interior Elevations (north-south and east-west)','Millwork Details: Plan, Elevation and Section']}
+{h:'The drawing set',full:true,items:['Cover Sheet','Base Plan with Key Plan','Partition Plan','Furniture Plan','Base Building Section','Interior Elevations (North-South and East-West)','Millwork Details: Plan, Elevation and Section']}
 ],
 gallery:[
-{src:'images/hd-1-title-sheet.jpg',cap:'Cover sheet'},
+{src:'images/hd-1-title-sheet.jpg',cap:'Cover Sheet'},
 {src:'images/hd-2-base-plan.jpg',cap:'Base Plan with Key Plan'},
 {src:'images/hd-3-partition-plan.jpg',cap:'Partition Plan'},
-{src:'images/hd-4-furniture-plan.jpg',cap:'Furniture plan'},
-{src:'images/hd-5-building-section.jpg',cap:'Base building section'},
-{src:'images/hd-6-elevations.jpg',cap:'Interior Elevations (north-south and east-west)'},
-{src:'images/hd-7-millwork.jpg',cap:'Millwork Details: Plan, Elevation and Section'}
+{src:'images/hd-4-furniture-plan.jpg',cap:'Furniture Plan'},
+{src:'images/hd-5-building-section.jpg',cap:'Base Building Section'},
+{src:'images/hd-6-elevations.jpg',cap:'Interior Elevations (North-South and East-West)'},
+{src:'images/hd-7-millwork.jpg',cap:'Millwork Details: Plan, Elevation and Section',plain:true}
 ]}},
 {t:.235,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
 text:'Digital drafting in AutoCAD, creating precise technical drawings and construction details.',
@@ -630,7 +630,30 @@ gallery:[
 {video:'images/mm-lantern-video.mp4',poster:'images/mm-lantern-video-poster.jpg'}
 ]}
 ]}},
-{t:.868,place:'easel',sign:'PERSPECTIVE DRAWINGS',eyebrow:'08 — SKILL',title:'Perspective Drawings',
+{t:.885,place:'materials',sign:'MATERIALS & FINISHES',eyebrow:'08 — SKILL',title:'Materials & Finishes',
+text:'Developing material and finish palettes that bring colour, texture and character to residential, hospitality and retail spaces.',
+project:{
+thumb:'images/mf-livework-board.jpg',
+hero:'images/mf-livework-board.jpg',heroFit:'contain',
+parts:[
+{h:'01. Live-Work Condo',
+meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential Design']],
+sections:[{h:'Project Overview',full:true,text:"Development of material and finish selections for a live-work condominium designed for a pottery artist. The palette explores colours, textures and materials that balance residential comfort with a creative workspace while reflecting the client's lifestyle and artistic practice."}],
+one:true,
+gallery:[{src:'images/mf-livework-board.jpg',bare:true}]},
+{h:'02. High-End Pre-Dinner Lounge',
+meta:[['PROJECT','High-End Pre-Dinner Lounge'],['PROJECT TYPE','Hospitality Design']],
+sections:[{h:'Project Overview',full:true,text:'Development of a refined material and finish palette for a high-end pre-dinner lounge, exploring textures, colours and finishes to create an elevated and welcoming atmosphere suited to socializing and dining.'}],
+one:true,
+gallery:[{src:'images/mf-lounge-flatlay.jpg',bare:true},{src:'images/mf-lounge-floorplan.jpg',bare:true},{src:'images/mf-lounge-schedule.jpg',bare:true}]},
+{h:'03. Dor',
+meta:[['PROJECT','Dor'],['PROJECT TYPE','Experiential Retail Design']],
+sections:[{h:'Project Overview',full:true,text:'Development of a material and finish palette for an experiential retail concept centred on cultural identity and co-creation, using colours, textures and materials to create a space that celebrates cultural expression.'}],
+one:true,
+gallery:[{src:'images/mf-dor-moodboard.jpg',bare:true},{src:'images/mf-dor-floorplan.jpg',bare:true},{src:'images/mf-dor-cafe.jpg',bare:true},{src:'images/mf-dor-retail.jpg',bare:true},{src:'images/mf-dor-restroom.jpg',bare:true},{src:'images/mf-dor-fitting.jpg',bare:true},
+{src:'images/mf-dor-floor-schedule.jpg',bare:true},{src:'images/mf-dor-wall-schedule.jpg',bare:true},{src:'images/mf-dor-ceiling-schedule.jpg',bare:true},{src:'images/mf-dor-fixtures-schedule.jpg',bare:true}]}
+]}},
+{t:.99,place:'easel',sign:'PERSPECTIVE DRAWINGS',eyebrow:'09 — SKILL',title:'Perspective Drawings',
 text:'Hand-drawn perspective studies exploring spatial depth, furniture and the history of chair design.',
 project:{
 thumb:'images/pd-living-room.jpg',
@@ -657,7 +680,7 @@ gallery:[
 {src:'images/pd-chair-spanish.png',bare:true,tall:true,ttl:'Spanish Folding Armchair',per:'Spanish Renaissance, 16th Century, Spain',cap:'Featuring a tall back, structured frame and armrests, this folding chair was designed to convey authority and social status. Its combination of portability and formal proportions reflected Spanish Renaissance craftsmanship and the importance of hierarchy and ceremony.'}
 ]}
 ]}},
-{t:.961,place:'gazebo',end:true,eyebrow:'END OF THE JOURNEY',title:'Thanks for walking with me',text:'Take my portfolio with you, or say hello. My resume and contact details are always up at the top of the page.'}
+{t:.961,tEnd:true,place:'gazebo',end:true,eyebrow:'END OF THE JOURNEY',title:'Thanks for walking with me',text:'Take my portfolio with you, or say hello. My resume and contact details are always up at the top of the page.'}
 ];
 
 /* ---------- ABOUT ME: the intro on the landing page, then one plaque per fun fact along the path ----------
@@ -685,6 +708,7 @@ const FACTS=[
 {t:.195,side:1,title:'Chai (Tea) & Bollywood',text:'I can never say no to a good cup of chai (tea) and a Bollywood movie.'},
 {t:.300,side:-1,title:'Plant collector',text:'I have a growing collection of plants and somehow I always find room for one more.'},
 {t:.495,side:1,title:'Inner kid',text:'I love board games, silly challenges and any excuse to bring out my inner kid.'},
+{t:.9,side:1,title:'Street food lover',text:'Food is my love language, especially crispy, tangy Indian street food.'},
 {t:.84,side:-1,title:'From IT to interiors',text:'I spent almost 8 years in IT support before switching to interior design. So, if your computer starts acting up, I might be able to help with that too.'}
 ];
 
@@ -707,7 +731,10 @@ const cue=el('div','cue','SCROLL TO WALK');cue.appendChild(document.createElemen
 // <world>
 function mulberry32(a){return function(){var t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 
-const PATH_POINTS=[[0,24],[3,8],[10,-10],[14,-32],[8,-54],[-4,-72],[-14,-94],[-12,-116],[-2,-134],[10,-154],[14,-176],[8,-198],[0,-214]];
+/* the walk was extended past [0,-214] to make room for Materials & Finishes; stop t values are written against the original
+   length (PATH_N points) and rescaled at build time so every earlier stop keeps its place */
+const PATH_POINTS=[[0,24],[3,8],[10,-10],[14,-32],[8,-54],[-4,-72],[-14,-94],[-12,-116],[-2,-134],[10,-154],[14,-176],[8,-198],[0,-214],[-7,-234],[-9,-255],[-5,-276]];
+const PATH_N=13;let PATHK=1;
 
 function buildWorld(THREE,scene,opts){
 const lowPower=!!opts.lowPower,shadows=!!opts.shadows,stops=opts.stops||[],aniso=opts.anisotropy||1,renderer=opts.renderer||null;
@@ -1193,6 +1220,9 @@ return addMesh(g,new THREE.CylinderGeometry(r1,r0,h,seg||14),mat,x,y,z,0);
 
 /* ---------- path ---------- */
 const curve=new THREE.CatmullRomCurve3(PATH_POINTS.map(p=>new THREE.Vector3(p[0],0,24+(p[1]-24)*.62)),false,'centripetal');
+{const c0=new THREE.CatmullRomCurve3(PATH_POINTS.slice(0,PATH_N).map(p=>new THREE.Vector3(p[0],0,24+(p[1]-24)*.62)),false,'centripetal');
+PATHK=c0.getLength()/curve.getLength();
+for(const st of opts.stops||[]){if(st._t0===undefined)st._t0=st.t;st.t=st.tEnd?1-(1-st._t0)*PATHK:st._t0*PATHK;}}
 const length=curve.getLength();
 const SEG=Math.round(length/.4);
 const samples=curve.getSpacedPoints(SEG);
@@ -1220,12 +1250,12 @@ if(type==='gazebo'){
 const E=curve.getPointAt(1),TE=curve.getTangentAt(1);
 x=E.x+TE.x*8.6;z=E.z+TE.z*8.6;fx=-TE.x;fz=-TE.z;
 }else{
-const side=(type==='lake'||type==='garden'||type==='stage')?-1:1,off=type==='lake'?26:(type==='playground'?13.5:12.5);
+const side=(type==='lake'||type==='garden'||type==='stage'||type==='materials')?-1:1,off=type==='lake'?26:(type==='playground'?13.5:12.5);
 const sp=sideSpot(st.t,side,off);
 x=sp.x;z=sp.z;fx=P.x-x;fz=P.z-z;
 }
 const fl=Math.hypot(fx,fz)||1;
-return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,easel:7.2,fountain:7.6,garden:6.9,kiosk:7.6,stage:7.6,workshop:7.6,gazebo:8.4}[type]||8};
+return {i,type,x,z,fx:fx/fl,fz:fz/fl,th:Math.atan2(fx,fz),P,r:{playground:8.2,lake:0,easel:7.2,fountain:7.6,garden:6.9,kiosk:7.6,stage:7.6,workshop:7.6,materials:7.4,gazebo:8.4}[type]||8};
 });
 const lake=dests.find(d=>d.type==='lake')||null;
 if(lake){lake.rx=22;lake.rz=17;}
@@ -2193,6 +2223,53 @@ const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),new THREE.MeshStandardMa
 sg.position.set(0,Ht-.15,Zf+.62);g.add(sg);}catch(e){}
 focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
 }
+/* a small material library: a sample wall, a mood board, and a table where she lays out a palette */
+function buildMaterials(d){
+const g=destGroup(d);
+plaza(g,6.4,4.0);
+const dk=M.timberDk,wd=M.timber;
+const mm=(c,r,me)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.85:r,metalness:me||0});
+const texOf=(draw,w,h)=>{try{const c=document.createElement('canvas');c.width=w||128;c.height=h||128;draw(c.getContext('2d'),c.width,c.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}catch(e){return null;}};
+const marble=texOf((x,w,h)=>{x.fillStyle='#f1eee8';x.fillRect(0,0,w,h);x.strokeStyle='rgba(120,115,110,.45)';x.lineWidth=1.4;for(let k=0;k<6;k++){x.beginPath();x.moveTo(0,k*24+8);x.bezierCurveTo(40,k*24-10,80,k*24+30,128,k*24+4);x.stroke();}});
+const oak=texOf((x,w,h)=>{x.fillStyle='#c79a63';x.fillRect(0,0,w,h);for(let k=0;k<26;k++){x.strokeStyle=k%3?'rgba(120,80,40,.25)':'rgba(90,60,30,.35)';x.lineWidth=1+(k%2);x.beginPath();x.moveTo(0,k*5);x.bezierCurveTo(40,k*5+3,90,k*5-3,128,k*5+1);x.stroke();}});
+const check=texOf((x,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#efe6d6':'#b9714a';x.fillRect(i*32,j*32,32,32);}});
+const weave=texOf((x,w,h)=>{x.fillStyle='#2f4560';x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<128;i+=4)x.fillRect(i,0,2,128);for(let j=0;j<128;j+=4)x.fillRect(0,j,128,1);});
+const tm=t=>new THREE.MeshStandardMaterial({map:t,roughness:.8});
+const SW=[tm(oak),tm(marble),mm(0xb9714a,.95),mm(0x2f4560,.9),mm(0xe9dfcc,.95),mm(0xb08d57,.3,.75),tm(check),mm(0x6f8a68,.9),tm(weave),mm(0x5b3a2a,.9),mm(0xd8cbb3,.9),mm(0x8a8f94,.5,.4)];
+/* sample wall: timber frame, light backing, a grid of material samples on the left and a mood board on the right */
+const WZ=-3.1,WW=5.2,WH=2.5;
+for(const sx of [-1,1])box(g,.16,WH+.3,.16,dk,sx*WW/2,(WH+.3)/2+.04,WZ);
+box(g,WW+.3,.18,.2,dk,0,WH+.38,WZ);
+box(g,WW,WH,.06,mm(0xf1ebe0,.95),0,WH/2+.25,WZ-.04);
+for(let r=0;r<3;r++)for(let c=0;c<4;c++){const m=SW[(r*4+c)%SW.length];box(g,.44,.44,.04,m,-2.15+c*.55,2.2-r*.58,WZ+.02);}
+box(g,2.36,.05,.08,dk,-1.33,.48,WZ+.05);
+const TL=new THREE.TextureLoader();
+const mbT=TL.load('images/mf-dor-moodboard.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;});mbT.colorSpace=THREE.SRGBColorSpace;
+box(g,2.16,1.44,.05,dk,1.28,1.62,WZ+.03);
+const mb=new THREE.Mesh(new THREE.PlaneGeometry(2.02,1.31),new THREE.MeshStandardMaterial({map:mbT,roughness:.85}));mb.position.set(1.28,1.62,WZ+.06);g.add(mb);
+/* sample shelves under the wall: tile and fabric books */
+box(g,WW-.2,.05,.4,wd,0,.62,WZ+.22);box(g,WW-.2,.05,.4,wd,0,.25,WZ+.22);
+for(let k=0;k<14;k++){const c=[0x2f4560,0xb9714a,0xe9dfcc,0x6f8a68,0x5b3a2a,0xb08d57][k%6];const b=box(g,.07,.3,.26,mm(c,.9),-2.3+k*.33,.8,WZ+.22);b.rotation.z=(k%4===3)?.18:0;}
+for(let k=0;k<7;k++)box(g,.34,.05+(k%3)*.02,.3,SW[(k*5)%SW.length],-2.1+k*.68,.3+((k%3)*.02),WZ+.22);
+/* the layout table */
+box(g,3.2,.08,1.0,wd,0,.95,-1.2);
+for(const sx of [-1,1])for(const sz of [-1,1])box(g,.09,.92,.09,dk,sx*1.5,.47,-1.2+sz*.42);
+box(g,3.0,.04,.84,dk,0,.28,-1.2);
+/* presentation board she builds the palette on */
+box(g,1.1,.02,.74,mm(0xfbf8f2,.95),.05,1.0,-1.2);
+const lay=[[-.33,-1.42,.3,.22,0],[.02,-1.42,.32,.22,6],[.36,-1.41,.28,.24,3],[-.32,-1.12,.28,.3,1],[.0,-1.1,.22,.22,5],[.32,-1.1,.3,.28,8],[-.2,-.92,.26,.12,9],[.18,-.93,.34,.12,4]];
+const LAY=lay.map(q=>{const m=box(g,q[2],.012,q[3],SW[q[4]],q[0]+.05,1.017,q[1]);m.visible=false;return m;});
+d.flay=f=>{LAY.forEach((m,k)=>{m.visible=f>=(k+.5)/LAY.length;});};d.flay(1);
+/* loose samples, a tile, fabric swatches with pinked edges, a brass pull and a sample ring */
+box(g,.3,.02,.3,SW[6],-1.05,1.0,-1.35,.3);box(g,.22,.015,.3,SW[3],-1.1,1.0,-1.0,-.2);box(g,.24,.015,.18,SW[4],-.8,1.01,-.95,.5);
+box(g,.28,.04,.14,SW[0],1.0,1.01,-1.4,.15);box(g,.2,.03,.2,SW[1],1.15,1.0,-1.05,-.3);
+cyl(g,.012,.012,.16,SW[5],.75,1.01,-.9,8).rotation.z=Math.PI/2;
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.06,.006,6,18),SW[11]);ring.rotation.x=Math.PI/2;ring.position.set(1.32,1.0,-1.3);g.add(ring);
+for(let k=0;k<5;k++)box(g,.12,.006,.04,mm([0x2f4560,0xb9714a,0x6f8a68,0xe9dfcc,0x5b3a2a][k]),1.32+Math.cos(k*1.2)*.07,1.0,-1.3+Math.sin(k*1.2)*.07,k*1.2);
+/* a stool and two potted plants */
+cyl(g,.2,.22,.62,wd,-2.2,.34,-1.0,14);
+for(const q of [[-2.85,-2.35],[2.85,-2.35]]){cyl(g,.26,.2,.45,mm(0xd8cbb3,.9),q[0],.27,q[1],14);addMesh(g,new THREE.SphereGeometry(.34,10,8),mm(0x4f8a3e,.85),q[0],.75,q[1]).scale.set(1,1.3,1);}
+}
 function buildEasel(d){
 const g=destGroup(d);
 plaza(g,6.4,4.0);
@@ -2418,7 +2495,7 @@ cyl(st,.11,.11,.24,new THREE.MeshStandardMaterial({color:0xd8ecf0,roughness:.1,t
 for(const q of [[3.3,2.3],[4.15,2.55]]){cyl(g,.22,.25,.42,new THREE.MeshStandardMaterial({color:0xc79a5a,roughness:.95}),q[0],.25,q[1],14);cyl(g,.23,.23,.04,new THREE.MeshStandardMaterial({color:0xa8432e,roughness:.9}),q[0],.47,q[1],14);}
 /* a litter bin by the stools */
 /* set back on the grass beyond the plaza edge, out of the way of the seating */
-{const BX=-6.86,BZ=-2.5,by=gy(...(()=>{const w=W(d,BX,BZ);return [w.x,w.z];})())-(d.y||0);
+{const BX=-6.28,BZ=3.63,by=gy(...(()=>{const w=W(d,BX,BZ);return [w.x,w.z];})())-(d.y||0);
 const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,BX,by+.31,BZ,14);cyl(g,.235,.235,.05,M.iron,BX,by+.63,BZ,14);
 const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(BX,by+.65,BZ);g.add(lid);}
 /* the chaiwala on a high stool behind the counter */
@@ -2513,7 +2590,7 @@ focus[d.i]={t:stops[d.i].t,x:d.x,y:2.0,z:d.z};
 }
 
 /* ---------- build the destinations and their signs ---------- */
-const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',easel:'THE SKETCH SPOT',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',workshop:'THE WORKSHOP',gazebo:'THE PAVILION'};
+const NAMES={playground:'THE PLAYGROUND',lake:'THE LAKE',easel:'THE SKETCH SPOT',fountain:'FOUNTAIN GARDEN',garden:'THE PERGOLA',kiosk:'THE SHOP',stage:'THE STAGE',workshop:'THE WORKSHOP',materials:'THE MATERIAL LIBRARY',gazebo:'THE PAVILION'};
 const signPos=[];
 dests.forEach(d=>{
 if(d.type==='playground')buildPlayground(d);
@@ -2523,6 +2600,7 @@ else if(d.type==='garden')buildGarden(d);
 else if(d.type==='kiosk')buildKiosk(d);
 else if(d.type==='stage')buildStage(d);
 else if(d.type==='workshop')buildWorkshop(d);
+else if(d.type==='materials')buildMaterials(d);
 else if(d.type==='easel')buildEasel(d);
 else buildGazebo(d);
 const st=stops[d.i],T=curve.getTangentAt(st.t);
@@ -3582,7 +3660,7 @@ base(t0,ta);
 const P=d.P,T=curve.getTangentAt(tj),u=d.u;
 const dot=T.x*u.x+T.z*u.z;
 let nx=-T.x+u.x*dot,nz=-T.z+u.z*dot;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
-const Dp=Math.hypot(d.spurEnd.x-P.x,d.spurEnd.z-P.z),Dt=Dp+((d.type==='fountain'||d.type==='garden'||d.type==='kiosk'||d.type==='stage'||d.type==='workshop')?2.2:(d.type==='lake'?2.5:0));
+const Dp=Math.hypot(d.spurEnd.x-P.x,d.spurEnd.z-P.z),Dt=Dp+((d.type==='fountain'||d.type==='garden'||d.type==='kiosk'||d.type==='stage'||d.type==='workshop'||d.type==='materials')?2.2:(d.type==='lake'?2.5:0));
 const q=(s,l)=>[P.x+u.x*s+nx*l,P.z+u.z*s+nz*l];
 const A=(s,l)=>{const r=q(s,l);add(r[0],r[1]);};
 A(.9,3.6);A(3.6,O);
@@ -3752,7 +3830,12 @@ gimbal.position.set(0,-.02,.02);aR.hand.add(gimbal);gimbal.visible=false;
 const certP=new THREE.Group();part(certP,new THREE.BoxGeometry(.14,.05,.12),mk(0xf4f1ea,.5),0,-.06,0);part(certP,new THREE.BoxGeometry(.05,.05,.05),mk(0x3a2a1f,.6),-.025,-.01,0).rotation.y=.3;part(certP,new THREE.BoxGeometry(.045,.045,.045),mk(0x3a2a1f,.6),.03,-.012,-.01).rotation.y=-.2;part(certP,new THREE.TorusGeometry(.05,.002,5,20,Math.PI*1.4),mk(0x777777,.4),0,.04,0).rotation.z=.4;const rc=part(certP,new THREE.BoxGeometry(.035,.035,.035),mk(0xd0262b,.5),0,.09,0);rc.rotation.set(.5,.5,0);
 certP.position.set(0,.93,.27);certP.rotation.x=-.25;rig.add(certP);certP.visible=false;
 const pebble=part(aR.hand,new THREE.SphereGeometry(.032,9,7),mk(0x7d7a72,.85),0,-.055,.02);pebble.scale.set(1,.65,1);pebble.visible=false;
-const PR={cup,cone,laptop,plant,pot,mic,phone,roll,brush,knife,gimbal,cert:certP,pebble};
+const swatch=new THREE.Group();part(swatch,new THREE.BoxGeometry(.13,.01,.13),mk(0xb9714a,.9),0,0,0);part(swatch,new THREE.BoxGeometry(.13,.008,.06),mk(0x2f4560,.9),.02,.008,.02);
+swatch.position.set(0,-.06,.05);aR.hand.add(swatch);swatch.visible=false;
+const chaat=new THREE.Group();part(chaat,new THREE.CylinderGeometry(.06,.035,.03,12),mk(0x6f8a3a,.9),0,0,0);
+for(const q of [[-.022,.018,0],[.022,.018,.008],[0,.02,-.022],[.004,.03,.014]])part(chaat,new THREE.SphereGeometry(.019,8,6),mk(0xd9a24a,.6),q[0],q[1],q[2]);
+chaat.position.set(0,-.05,.05);aR.hand.add(chaat);chaat.visible=false;
+const PR={chaat,cup,cone,laptop,plant,pot,mic,phone,roll,brush,knife,swatch,gimbal,cert:certP,pebble};
 if(typeof window!=='undefined')window.__cert=certP;
 /* poses (everything is driven by scroll: t is scroll-distance, never the clock) */
 const KEYS=['sp','hd','hdy','shLx','shLz','shRx','shRz','elLx','elRx','elRz','hpL','hpR','knL','knR'];
@@ -3805,7 +3888,7 @@ const dA=(x,y)=>((y-x+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sm=x=>x*x*(3-2*x);
 /* intro: she waves hello at the start, then turns and leads the way */
-acts.push({zone:()=>[0,.024],in:0,out:.45,at:(prog,pw,cam)=>{const q=WALK.curve.getPointAt(Math.min(1,pw+6/Lw));return {x:q.x,z:q.z,yaw:Math.atan2(cam.x-q.x,cam.z-q.z),pose:'wave'};}});
+acts.push({zone:()=>[0,.024*PATHK],in:0,out:.45,at:(prog,pw,cam)=>{const q=WALK.curve.getPointAt(Math.min(1,pw+6/Lw));return {x:q.x,z:q.z,yaw:Math.atan2(cam.x-q.x,cam.z-q.z),pose:'wave'};}});
 /* the stops */
 const stopActs=[];
 /* ---------- routed visits: she walks the paved side path in, through each place's opening, and back out ---------- */
@@ -3829,7 +3912,7 @@ function routeAct(d,i,o){
 const Lp=q=>{const w=W(d,q[0],q[1]);const p={x:w.x,z:w.z};if(q[2]!==undefined)p.hy=q[2];return p;};
 const z0=WALK.rng[i][0],z1=WALK.rng[i][1],tip=WALK.stopT[i];
 const h=.24*Math.min(tip-z0,z1-tip);
-const nxt=[.1245,...WALK.rng.map(r=>r[0]-2/Lw-.019)].filter(v=>v>z1+1e-4);
+const nxt=[.1245*PATHK,...WALK.rng.map(r=>r[0]-2/Lw-.019)].filter(v=>v>z1+1e-4);
 const z1e=z1+cl((nxt.length?Math.min(...nxt):1)-z1-.001,0,12/Lw);
 const spurZ=Math.hypot(d.P.x-d.x,d.P.z-d.z);
 /* inbound: follow the visitor's own path into the side path, then the entry points */
@@ -3858,7 +3941,10 @@ const OUT=mkPoly([cur,...(o.exit||[]).map(Lp),{x:wP.x,z:wP.z}]);
 /* timeline in walk units */
 const pA=Math.min(tip-h,Math.max(z0+.003,z0+IN.len/Lw/1.1));
 const pB=tip+h;
-const hOut=cl(OUT.len/(Lw*3.4),.004,Math.max(.004,.62*(z1e-tip)-h)),pwM=pB+hOut;
+/* an optional pause on the way out (o.outPause.idx = which exit point), paced so her walking speed stays the same */
+let PZ=null;if(o.outPause){let acc=0;const P=OUT.pts||[];for(let k=1;k<=o.outPause.idx+1&&k<P.length;k++)acc+=Math.hypot(P[k].x-P[k-1].x,P[k].z-P[k-1].z);PZ={...o.outPause,at:acc/OUT.len};}
+const PL=PZ?PZ.len:0;
+const hOut=cl(OUT.len/(Lw*3.4)/(1-PL),.004,Math.max(.004,(.62*(z1e-tip)-h)/(PZ?.8:1))),pwM=pB+hOut;
 const R={hOut,pwM,wJ,lane,i,z0,z1,z1e,tip,h,pA,pB,IN,OUT,SEGS,ACT,inSpeed:IN.len/((pA-z0)*Lw),outSpeed:OUT.len/((pwM-pB)*Lw)};
 ROUTES[i]=R;
 function at2(pw,cam){
@@ -3867,7 +3953,11 @@ const pE=pwM;
 if(pw>=pB&&o.onOut)o.onOut();
 if(pw>=pE&&R.tailAt){const ft=cl((pw-pE)/Math.max(1e-4,z1e-pE),0,1),r=R.tailAt(ft,pw);return {...r,phase:'out',q:1,f:1+ft,tail:true};}
 if(pw>=pE){const p=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1)),ft=(pw-pE)/Math.max(1e-4,z1e-pE);return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose:'walk',props:R.tailProps?R.tailProps(ft):(o.outProps||[]),phase:'out',q:1,f:1+(pw-pE)/Math.max(1e-4,z1e-pE)};}
-if(pw>=pB){const f=cl((pw-pB)/(pE-pB),0,1),p=polyAt(OUT,f*OUT.len);return {...p,pose:'walk',props:(o.dropAt&&f>o.dropAt)?[]:(o.outProps||[]),phase:'out',q:1,f};}
+if(pw>=pB){const f=cl((pw-pB)/(pE-pB),0,1);
+if(PZ){const a=PZ.at*(1-PL),g=f<a?f/(1-PL):f<a+PL?PZ.at:(f-PL)/(1-PL),p=polyAt(OUT,cl(g,0,1)*OUT.len);
+if(f>=a&&f<a+PL){const k=(f-a)/PL;return {...p,pose:k<.8?PZ.pose:'stand',yaw:d.th+PZ.yaw,props:k<PZ.drop?(PZ.props||[]):[],phase:'out',q:1,f,still:true};}
+return {...p,pose:'walk',props:f<a?(PZ.props||[]):[],phase:'out',q:1,f};}
+const p=polyAt(OUT,f*OUT.len);return {...p,pose:'walk',props:(o.dropAt&&f>o.dropAt)?[]:(o.outProps||[]),phase:'out',q:1,f};}
 const q=(pw-pA)/(pB-pA);let c=q*ACT;
 for(const s of SEGS){
 if(c>s.cost&&s!==SEGS[SEGS.length-1]){c-=s.cost;continue;}
@@ -3948,16 +4038,12 @@ stopActs.push(routeAct(d,i,{entry:[[0,sh+3.2],[0,sh+1.4],[0,sh+.7,DH],[.3,z1+3.0
 steps:[{stay:1.2,at:[0,z1+.6],pose:'sit',hy:DH-.89+.565,yaw:Math.PI},{fn:lakeFn,cost:7}],
 exit:[[.1,z1+.18,DH],[1.3,z1+.2,DH],[1.3,z1+1.5,DH],[.95,z1+3.4,DH],[.95,sh+.7,DH],[.9,sh+1.4],[1.9,sh+2.6]],noLane:true,edgeZ:sh+2.6,fact:FB('Nature lover'),fp:.15,hold:3}));
 }else if(d.type==='fountain'){
-/* a view that takes in her and the bin on the grass, kept back so the bin is not the focus */
-const BC=W(d,-3.12,1.8),BT=W(d,-6.85,-2.55),BIN={x:BC.x,y:gy(BC.x,BC.z)+1.75,z:BC.z,tx:BT.x,ty:gy(BT.x,BT.z)+.95,tz:BT.z,w:1};
 stopActs.push(routeAct(d,i,{entry:[[0,7.0],[1.4,4.0],[2.6,2.0],[3.66,1.34]],
 steps:[{stay:2.6,pose:'reach',yaw:2.356},{to:[3.1,2.75],props:['cup']},
-{stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6},
-{to:[3.6,2.6],props:['cup']},{to:[3.234,1.051],props:['cup']},{to:[3.387,-0.296],props:['cup']},{to:[2.944,-1.7],props:['cup']},{to:[1.7,-2.944],props:['cup']},{to:[0.0,-3.4],props:['cup']},{to:[-1.7,-2.944],props:['cup']},{to:[-2.944,-1.7],props:['cup']},{to:[-3.367,-0.473],props:['cup']},
-{to:[-4.9,-1.45],props:['cup'],cam:BIN},{to:[-6.22,-2.22],props:['cup'],cam:BIN},
-/* tea finished: the cup goes in the bin on the grass */
-{stay:1.1,at:[-6.25,-2.25],pose:'reach',yaw:-1.96,props:['cup'],cam:BIN},{stay:.9,at:[-6.25,-2.25],pose:'reach',yaw:-1.96,cam:BIN},{stay:.6,at:[-6.25,-2.25],pose:'stand',yaw:-1.96,cam:BIN}],
-exit:[[-6.6,-1.2],[-6.6,.6],[-5.8,1.6],[-4.7,2.0],[-2.6,3.3],[-2.3,5.2]],fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
+{stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6}],
+exit:[[2.45,2.3],[.9,3.12],[-1.2,3.02],[-2.6,2.15],[-4.6,2.35],[-5.7,3.3],[-5.25,4.7],[-4.0,6.4]],
+/* tea finished: on the way out the cup goes in the bin on the grass */
+outPause:{idx:5,len:.22,pose:'reach',yaw:-1.05,props:['cup'],drop:.55},fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z);benchAt(bpx,bpz,yaw);
 stopActs.push(routeAct(d,i,{entry:[[0,6.4],[0,3.1],[-1.75,.9],[-1.8,-.6]],
@@ -3969,6 +4055,11 @@ steps:[{stay:6.5,pose:'draw',props:['brush'],yaw:-1.36,fx:k=>d.sketch&&d.sketch(
 }else if(d.type==='kiosk'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[-.55,3.4],[-.9,1.75]],
 steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],hold:3}));
+}else if(d.type==='materials'){
+stopActs.push(routeAct(d,i,{entry:[[0,6.6],[2.2,2.6],[2.45,-.3],[2.35,-2.2],[.9,-2.35]],onIn:()=>d.flay&&d.flay(0),onOut:()=>d.flay&&d.flay(1),
+steps:[{stay:1.8,at:[.9,-2.45],pose:'reach',yaw:Math.PI},{to:[.1,-2.0],props:['swatch']},
+{stay:4.6,at:[.1,-2.0],pose:'pot',props:['swatch'],yaw:0,fx:k=>d.flay&&d.flay(clamp((k-.05)/.85,0,1))},
+{stay:1.8,at:[.1,-2.0],pose:'gaze',yaw:0}],exit:[[.9,-2.2],[2.35,-2.2],[2.45,-.3],[2.2,2.6],[2.0,5.0]],hold:3}));
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],onIn:()=>{if(d.wsPlant)d.wsPlant.visible=false;},onOut:()=>{if(d.wsPlant)d.wsPlant.visible=true;},
 steps:[{stay:1.6,pose:'reach',props:['plant'],yaw:-.5,fx:k=>{if(d.wsPlant)d.wsPlant.visible=k>.55;}},{stay:3.8,pose:'pot',props:['brush'],yaw:0},{to:[-.75,-2.05],props:['knife']},
@@ -3994,8 +4085,8 @@ return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z),pose:'wave',props:[]};
 });
 /* a stroll along the main path while she shares her love of walks */
 /* along the path she vlogs on a gimbal, then folds it away before the lake */
-stopActs.push({zone:()=>[.1245,.149],route:true,fact:FB('Content creator'),fp:.12,at2:(pw)=>{
-const q=cl((pw-.1245)/(.149-.1245),0,1),near=sm(cl((q-.04)/.14,0,1))*(1-sm(cl((q-.8)/.17,0,1))),p=WALK.curve.getPointAt(cl(pw+(6-2.6*near)/Lw,0,1));
+stopActs.push({zone:()=>[.1245*PATHK,.149*PATHK],route:true,fact:FB('Content creator'),fp:.12,at2:(pw)=>{
+const q=cl((pw-.1245*PATHK)/((.149-.1245)*PATHK),0,1),near=sm(cl((q-.04)/.14,0,1))*(1-sm(cl((q-.8)/.17,0,1))),p=WALK.curve.getPointAt(cl(pw+(6-2.6*near)/Lw,0,1));
 let pose='vlog',gim=1;
 if(q<.1)gim=sm(q/.1);
 else if(q>.78){pose='walk';gim=1-sm(cl((q-.84)/.1,0,1));}
@@ -4055,6 +4146,42 @@ else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.74)/.26));props=['plant'];}
 return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose,props,yaw,still};};
 R.act.tailFact=FB('Plant collector');
 PLANT_PICK=R.pwM+(R.z1e-R.pwM)*.63;
+holdZ.push([R.pwM,R.z1e]);}}
+/* between the last two skills: a chaat cart by the path; she stops for crispy, tangy street food */
+{const di=dests.findIndex(dd=>dd.type==='materials'),R=di>=0?ROUTES[di]:null;if(R&&R.act){
+const wm=R.pwM+(R.z1e-R.pwM)*.55+LEAD,P=WALK.curve.getPointAt(cl(wm,0,1)),T=WALK.curve.getTangentAt(cl(wm,0,1)),dm=dests[di];
+const nx=T.z,nz=-T.x,sd=((dm.x-P.x)*nx+(dm.z-P.z)*nz)>0?-1:1,vx=P.x+nx*sd*3.4,vz=P.z+nz*sd*3.4;
+const v=new THREE.Group();v.position.set(vx,gy(vx,vz),vz);v.rotation.y=Math.atan2(-nx*sd,-nz*sd);scene.add(v);clear.push({x:vx,z:vz,r:2.2});
+const mm=(c,r,me)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.85:r,metalness:me||0});
+const wood=mm(0x9a6b3f),wdk=mm(0x6b4528),steel=mm(0xc9ccd0,.3,.8),gold=mm(0xd9a24a,.6);
+/* a wooden cart with a steel counter, cycle wheels and a striped canopy */
+box(v,2.0,.08,.95,wood,0,.82,0);box(v,1.9,.6,.85,mm(0xc65f26,.85),0,.5,0);box(v,1.96,.03,.9,steel,0,.875,0);
+for(const sx of [-1,1]){const w=new THREE.Mesh(new THREE.TorusGeometry(.32,.03,8,24),mm(0x2b2622,.6));w.rotation.y=Math.PI/2;w.position.set(sx*1.0,.33,0);v.add(w);for(let k=0;k<3;k++){const sp=box(v,.012,.6,.012,steel,sx*1.0,.33,0);sp.rotation.x=k*Math.PI/3;}}
+{const ax=cyl(v,.022,.022,2.04,steel,0,.33,0,6);ax.rotation.z=Math.PI/2;}
+for(const sx of [-1,1])for(const sz of [-1,1])box(v,.05,1.25,.05,wdk,sx*.95,1.5,sz*.42);
+let aT=null;try{const c=document.createElement('canvas');c.width=128;c.height=16;const x=c.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#f2c230':'#c0392b';x.fillRect(k*16,0,16,16);}aT=new THREE.CanvasTexture(c);aT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+box(v,2.2,.04,1.15,new THREE.MeshStandardMaterial({map:aT,color:aT?0xffffff:0xc0392b,roughness:.9,side:THREE.DoubleSide}),0,2.15,.05,0,.12);
+let sT=null;try{const c=document.createElement('canvas');c.width=256;c.height=72;const x=c.getContext('2d');x.fillStyle='#fff4dc';x.fillRect(0,0,256,72);x.strokeStyle='#c65f26';x.lineWidth=4;x.strokeRect(4,4,248,64);x.fillStyle='#8a2f1c';x.font='700 34px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Golgappa',128,38);sT=new THREE.CanvasTexture(c);sT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
+const sg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.26),new THREE.MeshStandardMaterial({map:sT,color:sT?0xffffff:0xfff4dc,roughness:.8,side:THREE.DoubleSide}));sg.position.set(0,1.86,.6);v.add(sg);
+/* a glass case piled with golden puris, a steel pot of spiced water, bowls of chutney, leaf bowls */
+const gl=new THREE.MeshStandardMaterial({color:0xddeef2,roughness:.05,transparent:true,opacity:.28});
+box(v,.7,.42,.5,gl,-.45,1.1,-.1);
+for(let k=0;k<26;k++){const b=addMesh(v,new THREE.SphereGeometry(.045,8,6),gold,-.45+((k*37)%60-30)/100,.95+(k%4)*.06,-.1+((k*53)%40-20)/100);b.scale.y=.85;}
+cyl(v,.2,.17,.3,steel,.35,1.04,-.05,16);cyl(v,.19,.19,.02,mm(0x6a8a3a,.4),.35,1.18,-.05,16);
+[[0x3f7a35,.72,.2],[0xb5463a,.86,.2],[0xe8d9a8,.72,-.25]].forEach(q=>{cyl(v,.07,.05,.06,steel,q[1],.92,q[2],12);cyl(v,.062,.062,.01,mm(q[0],.5),q[1],.95,q[2],12);});
+for(let k=0;k<5;k++)cyl(v,.06,.035,.025,mm(0x6f8a3a,.9),.05+k*.012,.9+k*.012,.28,12);
+standingFigure(v,.1,-.72,0,{top:0xf2ead8,pants:0x3a3530,skin:0xa8714c,hair:0x1b1411});
+const Vx=vx-nx*sd*1.1,Vz=vz-nz*sd*1.1,vyaw=Math.atan2(vx-Vx,vz-Vz);
+const lerp2=(a,b,k)=>({x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k});
+R.tailAt=(ft,pw)=>{
+const start=WALK.curve.getPointAt(cl(R.pwM+LEAD,0,1)),back=WALK.curve.getPointAt(cl(camTF(pw)+LEAD,0,1));
+let p,pose='walk',props=[],yaw,still=false;
+if(ft<.22){p=lerp2(start,{x:Vx,z:Vz},sm(ft/.22));}
+else if(ft<.76){p={x:Vx,z:Vz};still=true;yaw=vyaw;
+if(ft<.34)pose='wave';else if(ft<.44){pose='reach';}else{pose='lick';props=['chaat'];}}
+else{p=lerp2({x:Vx,z:Vz},back,sm((ft-.76)/.24));}
+return {x:p.x,z:p.z,hy:gy(p.x,p.z)+.89,pose,props,yaw,still};};
+R.act.tailFact=FB('Street food lover');
 holdZ.push([R.pwM,R.z1e]);}}
 /* she leaves while the visitor is still easing out of the side path, and is back in front by the time the main path resumes */
 ROUTES.forEach(R=>{if(!R)return;R.pE=R.pwM;R.outSpeed=R.OUT.len/(R.hOut*Lw);let mx=0;for(let k=0;k<200;k++){const a=R.tip+(R.z1e-R.tip)*k/200,b=a+(R.z1e-R.tip)/200;mx=Math.max(mx,(camT(b)-camT(a))/(b-a));}R.camMax=mx;});
@@ -4275,7 +4402,7 @@ im.src=it.src;im.alt=it.cap;im.loading='lazy';im.decoding='async';
 if(it.bare)im.classList.add('bare');if(it.fit)im.classList.add('fit');if(it.fit169)im.classList.add('fit169');if(it.tall)im.classList.add('tall');if(it.crop)im.classList.add('crop');if(it.cover)im.classList.add('cover32');
 im.addEventListener('click',()=>openLightbox(it.src,it.cap,it.bare));
 if(it.w)f.style.width=it.w;if(it.span)f.style.gridColumn='1/-1';if(it.imgW){im.style.width=it.imgW;im.style.margin='0 auto';im.style.display='block';}
-if(it.ttl){const fc=mk('figcaption','pCapX');fc.append(mk('b','pCapT',it.ttl),mk('span','pCapP',it.per||''),mk('span','pCapD',it.cap||''));f.append(im,fc);}else if(!it.cap){f.append(im);}else if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
+if(it.ttl){const fc=mk('figcaption','pCapX');fc.append(mk('b','pCapT',it.ttl),mk('span','pCapP',it.per||''),mk('span','pCapD',it.cap||''));f.append(im,fc);}else if(!it.cap){f.append(im);}else if(it.head){f.append(mk('h4','pFigH',it.cap),im);}else{const fc=mk('figcaption'),m=it.plain?null:/^([^:]{2,40}:)\s(.+)$/.exec(it.cap||'');if(m){fc.append(mk('b','',m[1]),' '+m[2]);}else fc.textContent=it.cap||'';f.append(im,fc);}
 g.appendChild(f);
 });
 host.appendChild(g);
@@ -4433,7 +4560,7 @@ const world=buildWorld(THREE,scene,{lowPower:coarse,shadows:renderer.shadowMap.e
 if(typeof window!=="undefined")window.__world=world;
 const L=world.length;
 STOPS.forEach((s,i)=>{s.t=world.stopT[i];});
-FACTS.forEach(f=>{f.t=world.b2w(f.t);});
+FACTS.forEach(f=>{f.t=world.b2w(f.t*PATHK);});
 
 /* state */
 /* ---------- season picker ---------- */
@@ -4544,7 +4671,7 @@ if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTa
 show();
 return {setOn};
 })();
-let target=0,pos=0,prevPos=0,walk=0,yawS=null,time=0,lkPrev=null,camWS=0,camLast=null;const lkDir={x:0,z:0};
+let target=0,pos=0,prevPos=0,walk=0,yawS=null,time=0,noCapT=0,lkPrev=null,camWS=0,camLast=null;const lkDir={x:0,z:0};
 var restartJourney=()=>{};
 try{const sp=parseFloat(sessionStorage.getItem('dn-pos'));sessionStorage.removeItem('dn-pos');if(sp>0&&sp<1){target=pos=prevPos=sp;}}catch(e){}
 let dwell=0;const dwellDone=[],pauseT=[],popGate=[],popPin=[];
@@ -4554,7 +4681,7 @@ const keys={};
 
 const MAGN=[...STOPS.map(s=>s.t)];
 STOPS.forEach((s,i)=>{if(s.project&&world.rng&&world.rng[i])pauseT[i]=world.rng[i][0]-2/L;});
-const SLOWZ=[...(world.rng||[]).map(r=>[r[0]-.028,Math.min(r[1],1)]),[.124,.149]];
+const SLOWZ=[...(world.rng||[]).map(r=>[r[0]-.028,Math.min(r[1],1)]),[.124*PATHK,.149*PATHK]];
 function slowF(){
 let m=1;
 for(const z of SLOWZ){const d=pos<z[0]?z[0]-pos:(pos>z[1]?pos-z[1]:0);m=Math.min(m,.36+.64*smooth(clamp(d/.016,0,1)));}
@@ -4573,7 +4700,7 @@ let restarting=false;
 restartJourney=window.__restart=function(){
 if(restarting)return;restarting=true;
 const cu=$('curtain');cu.classList.add('on');
-setTimeout(()=>{jump=null;target=pos=prevPos=0;look.yaw=0;yawS=null;},850);
+setTimeout(()=>{jump=null;target=pos=prevPos=0;look.yaw=0;yawS=null;noCapT=time+1.6;},850);
 setTimeout(()=>{cu.classList.remove('on');restarting=false;},1700);
 };
 /* side dots: fade straight to the spot where that stop's green board comes into view */
@@ -4584,7 +4711,7 @@ return pauseT[i]!==undefined?pauseT[i]:Math.max(0,r[0]-2/world.length);}
 window.__dotJump=function(i){
 if(restarting)return;restarting=true;
 const cu=$('curtain');cu.classList.add('on');
-setTimeout(()=>{const p=boardPos(i);jump=null;target=pos=prevPos=p;look.yaw=0;yawS=null;dwell=0;
+setTimeout(()=>{const p=boardPos(i);jump=null;target=pos=prevPos=p;look.yaw=0;yawS=null;noCapT=time+1.6;dwell=0;
 for(let q=0;q<STOPS.length;q++){dwellDone[q]=pauseT[q]!==undefined&&pauseT[q]<p;popGate[q]=q===i;popPin[q]=q===i?p:undefined;}},650);
 setTimeout(()=>{cu.classList.remove('on');restarting=false;},1250);
 };
@@ -4838,7 +4965,7 @@ const yc=Math.atan2(-dx,-dz),df=((yc-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.
 pitchF+=(Math.atan2(c.ty-c.y,Math.hypot(dx,dz))-pitchF)*camWS;}}
 {const prevY=yawS;yawS=yawS===null?yawT:angleLerp(yawS,yawT,1-Math.exp(-dt*3.8));
 /* cap how fast the view can turn so it always pans smoothly instead of cutting */
-if(prevY!==null){const dY=((yawS-prevY+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI,mx=1.25*dt;if(Math.abs(dY)>mx)yawS=prevY+Math.sign(dY)*mx;}}
+if(prevY!==null&&time>noCapT){const dY=((yawS-prevY+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI,mx=1.25*dt;if(Math.abs(dY)>mx)yawS=prevY+Math.sign(dY)*mx;}}
 
 const phase=pos*L*2.1,bob=reduce?0:Math.sin(phase)*.03*walk,sway=reduce?0:Math.sin(phase*.5)*.025*walk;
 /* start by looking slightly up into the tree arch, then settle to eye level */
