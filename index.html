@@ -455,17 +455,17 @@ thumb:'images/hd-4-furniture-plan.jpg',
 hero:'images/hd-4-furniture-plan.jpg',heroFit:'contain',
 meta:[['PROJECT','Live-Work Condo'],['PROJECT TYPE','Residential'],['CLIENT','Pottery artist working from home'],['SPACE','Condominium']],
 sections:[
-{h:'Project overview',full:true,text:'This hand-drafted construction drawing package was developed as part of a residential condo design project for a pottery artist working from home. All drawings were drafted by hand. It includes the technical drawings used to communicate the proposed design, spatial layout and construction details.'},
-{h:'The drawing set',full:true,items:['Cover sheet','Base plan with key plan','Partition plan with dimensions','Furniture plan','Base building section','Interior elevations (north-south and east-west)','Millwork detail: plan, elevation and section']}
+{h:'Project overview',full:true,text:'This hand-drafted construction drawing package was developed as part of a residential condo design project for a pottery artist working from home. It includes the technical drawings used to communicate the proposed design, spatial layout and construction details.'},
+{h:'The drawing set',full:true,items:['Cover sheet','Base Plan with Key Plan','Partition Plan','Furniture plan','Base building section','Interior Elevations (north-south and east-west)','Millwork Details: Plan, Elevation and Section']}
 ],
 gallery:[
 {src:'images/hd-1-title-sheet.jpg',cap:'Cover sheet'},
-{src:'images/hd-2-base-plan.jpg',cap:'Base plan with key plan'},
-{src:'images/hd-3-partition-plan.jpg',cap:'Partition plan with dimensions'},
+{src:'images/hd-2-base-plan.jpg',cap:'Base Plan with Key Plan'},
+{src:'images/hd-3-partition-plan.jpg',cap:'Partition Plan'},
 {src:'images/hd-4-furniture-plan.jpg',cap:'Furniture plan'},
 {src:'images/hd-5-building-section.jpg',cap:'Base building section'},
-{src:'images/hd-6-elevations.jpg',cap:'Interior elevations, north-south and east-west'},
-{src:'images/hd-7-millwork.jpg',cap:'Millwork detail – plan, elevation and section'}
+{src:'images/hd-6-elevations.jpg',cap:'Interior Elevations (north-south and east-west)'},
+{src:'images/hd-7-millwork.jpg',cap:'Millwork Details: Plan, Elevation and Section'}
 ]}},
 {t:.235,place:'lake',sign:'CAD DRAFTING',eyebrow:'02 — SKILL',title:'CAD Drafting',
 text:'Digital drafting in AutoCAD, creating precise technical drawings and construction details.',
@@ -477,12 +477,12 @@ sections:[
 {h:'Project overview',full:true,text:'This digital construction drawing package was developed in AutoCAD for a residential condo designed for a pottery artist working from home. It includes technical drawings communicating the proposed design, spatial layout and construction details.'}
 ],
 gallery:[
-{src:'images/cad-sheet-0.png',cap:'Cover sheet'},
-{src:'images/cad-sheet-1.png',cap:'Base building plan'},
-{src:'images/cad-sheet-2.png',cap:'Partition plan'},
-{src:'images/cad-sheet-3.png',cap:'Furniture plan'},
-{src:'images/cad-sheet-4.png',cap:'Interior elevations'},
-{src:'images/cad-sheet-5.png',cap:'Millwork details'}
+{src:'images/cad-cover-sheet.png',cap:'Cover Sheet'},
+{src:'images/cad-sheet-1.png',cap:'Base Building Plan'},
+{src:'images/cad-sheet-2.png',cap:'Partition Plan'},
+{src:'images/cad-sheet-3.png',cap:'Furniture Plan'},
+{src:'images/cad-sheet-4.png',cap:'Interior Elevations'},
+{src:'images/cad-sheet-5.png',cap:'Millwork Details'}
 ]}},
 {t:.345,place:'fountain',sign:'RENDERING',eyebrow:'03 — SKILL',title:'Rendering',
 text:'Bringing design ideas to life through hand and digital rendering techniques',
@@ -502,10 +502,10 @@ gallery:[
 meta:[['PROJECT','Zado Residence'],['PROJECT TYPE','Residential'],['CLIENT','Family of four, with two adults and two children'],['SOFTWARE','Procreate for Interior Elevations and Adobe Photoshop for Exterior Elevation']],
 sections:[{h:'Project overview',full:true,text:'A residential passive house designed for a family of four, with a secondary dwelling unit incorporated on the property. The project focused on creating a comfortable and functional home for the family while considering the needs of both the main residence and the additional living space.'}],
 gallery:[
-{src:'images/rn-digital-2-kitchen-living.webp',bare:true,cap:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)'},
-{src:'images/rn-digital-3-dining-entry-stairs.webp',bare:true,cap:'Interior Elevation 2: Dining Room, Foyer and Stairs (Primary Unit)'},
-{src:'images/rn-digital-4-ensuite.webp',bare:true,cap:'Interior Elevation 3: Ensuite (Primary Unit)',w:'50%'},
-{src:'images/rn-digital-5-secondary-unit.webp',bare:true,cap:'Interior Elevation 4: Living Room and Kitchen (Secondary Unit)'},
+{src:'images/rn-digital-2-kitchen-living.webp',bare:true,cap:'Interior Elevation 1: Kitchen and Dining Room (Primary Unit)',w:'93.2%'},
+{src:'images/rn-digital-3-dining-entry-stairs.webp',bare:true,cap:'Interior Elevation 2: Dining Room, Foyer and Stairs (Primary Unit)',w:'91.9%'},
+{src:'images/rn-digital-4-ensuite.webp',bare:true,cap:'Interior Elevation 3: Ensuite (Primary Unit)',w:'34.7%'},
+{src:'images/rn-digital-5-secondary-unit.webp',bare:true,cap:'Interior Elevation 4: Living Room and Kitchen (Secondary Unit)',w:'77.1%'},
 {src:'images/rn-digital-1-exterior.webp',bare:true,cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
 ]}},
@@ -728,6 +728,8 @@ return 0;
 const SC=SEASON+((SEASON==='fall'||SEASON==='spring')?STAGE:'');
 const FROZEN=SEASON==='winter'||SC==='spring0';
 const SNOWY=SEASON==='winter';
+/* what people wear: winter coats, hats, scarves and boots; summer short sleeves and shorts */
+const WINTER=SEASON==='winter',SUMMER=SEASON==='summer';
 const MCOL=[0xd9531f,0xe8892a,0xf0b429,0xb7321e,0xd96d1f];
 const _SUMMER={
 GREENS:[0x6a9a45,0x75a64c,0x5f8f3e,0x82ab53,0x58873c],
@@ -1357,7 +1359,21 @@ return out;
 }
 const pathMat=new THREE.MeshStandardMaterial({map:SNOWY?null:(pathTex||null),color:PAL.PATH.c,roughness:1,side:THREE.DoubleSide});
 const edgeMat=new THREE.MeshStandardMaterial({color:PAL.PATH.edge,roughness:.9,side:THREE.DoubleSide});
+/* keep the lawn under the walks: on curves the grass mesh could bulge up through the gravel
+   and show as green patches on the path, so sink the ground vertices that sit under a walk */
+const GST=640/GSEG,gPos=groundGeo.attributes.position,gIdx=new Map();
+for(let i=0;i<gPos.count;i++)gIdx.set(Math.round((gPos.getX(i)+320)/GST)*100000+Math.round((gPos.getZ(i)+420)/GST),i);
+function sinkUnder(pts,w){
+const r=w/2-.12,rc=Math.ceil(r/GST)+1;
+for(let k=0;k<pts.length;k++){const p=pts[k];
+const cx=Math.round((p.x+320)/GST),cz=Math.round((p.z+420)/GST);
+for(let dx=-rc;dx<=rc;dx++)for(let dz=-rc;dz<=rc;dz++){const i=gIdx.get((cx+dx)*100000+cz+dz);if(i===undefined)continue;
+const x=gPos.getX(i),z=gPos.getZ(i);
+let best=1e9;for(let j=Math.max(1,k-2);j<=Math.min(pts.length-1,k+2);j++){const A=pts[j-1],B=pts[j],ex=B.x-A.x,ez=B.z-A.z,L2=ex*ex+ez*ez||1,t=Math.max(0,Math.min(1,((x-A.x)*ex+(z-A.z)*ez)/L2));best=Math.min(best,Math.hypot(x-A.x-ex*t,z-A.z-ez*t));}
+if(best<r)gPos.setY(i,Math.min(gPos.getY(i),gy(x,z)-.2));}}
+gPos.needsUpdate=true;}
 function addWalk(pts,w){
+sinkUnder(pts,w);
 const m=new THREE.Mesh(ribbonGeo(pts,w,.03,2.4),pathMat);
 m.receiveShadow=true;m.frustumCulled=false;scene.add(m);
 for(const s of [-1,1]){
@@ -1656,10 +1672,23 @@ box(g,2.4,.3,.14,M.timber,bx,yb+.15,bz-1.2);box(g,2.4,.3,.14,M.timber,bx,yb+.15,
 box(g,.14,.3,2.4,M.timber,bx-1.2,yb+.15,bz);box(g,.14,.3,2.4,M.timber,bx+1.2,yb+.15,bz);
 box(g,2.3,.22,2.3,M.sand,bx,yb+.1,bz);
 /* seesaw */
-const ssx=1.2,ssz=2.3;
-box(g,.22,.4,.4,M.iron,ssx,yb+.2,ssz);
-box(g,2.8,.07,.3,M.timber,ssx,yb+.5,ssz,0,0,.16);
-for(const s of [-1,1]){box(g,.05,.22,.05,M.iron,ssx+s*1.1,yb+.68+(s>0?-.17:.17),ssz);}
+/* A-frame fulcrum with an axle; the board pivots on it, one end resting on a rubber bumper,
+   handles are bolted to the board so they tilt with it */
+const ssx=1.2,ssz=2.3,PH=.46,HL=1.4,tilt=Math.asin((PH-.1)/HL);
+for(const zs of [-1,1])for(const xs of [-1,1]){const lg=box(g,.06,.49,.06,M.iron,ssx+xs*.085,yb+.23,ssz+zs*.15);lg.rotation.z=-xs*.35;}
+box(g,.5,.04,.08,M.iron,ssx,yb+.02,ssz-.15);box(g,.5,.04,.08,M.iron,ssx,yb+.02,ssz+.15);
+
+const ax=cyl(g,.035,.035,.5,M.iron,ssx,yb+PH,ssz,10);ax.rotation.x=Math.PI/2;
+const pv=new THREE.Group();pv.position.set(ssx,yb+PH,ssz);pv.rotation.z=-tilt;g.add(pv);
+box(pv,2.8,.07,.3,M.timber,0,.07,0);
+box(pv,.3,.05,.34,M.iron,0,.035,0);
+for(const s of [-1,1]){
+box(pv,.36,.05,.32,M.timber,s*1.18,.13,0);
+const hx=s*.95;
+box(pv,.05,.32,.05,M.iron,hx,.26,-.09);box(pv,.05,.32,.05,M.iron,hx,.26,.09);
+const gr=cyl(pv,.025,.025,.26,M.iron,hx,.43,0,8);gr.rotation.x=Math.PI/2;}
+/* rubber bumper under the low end */
+cyl(g,.13,.15,.1,M.iron,ssx+1.33,yb+.05,ssz,12);
 /* kids playing */
 {
 const kidA={top:0xe0533f,pants:0x2f4f7a,skin:0xc58c64,hair:0x1b1411},kidB={top:0x4fa3c7,pants:0x3a3530,skin:0xe8bf9c,hair:0x8a5a2f,long:true},kidC={top:0xf2c230,pants:0x4a4038,skin:0x8a5a3c,hair:0x120d0a},kidD={top:0x7fbf6a,pants:0x2b2f38,skin:0xf0c8a8,hair:0xa8732f,long:true};
@@ -1844,32 +1873,76 @@ focus[d.i]={t:stops[d.i].t,x:d.x,y:1.7,z:d.z};
 }
 /* ---------- a simple seated person, used for the audience and the panel ---------- */
 const FIG={sph:new THREE.SphereGeometry(1,12,9)};
+const KNIT=[0xc9a04a,0xa8452f,0x3c5a7a,0xe9e2d3,0x6b4a7a,0x4f7a5a,0xb5463a];
+const BOOT=0x3b2a20;
+let wearN=0;
+/* winter coat for park people: one smooth quilted shape from collar to hem (no step at the waist),
+   with seams, a zip, welt pockets and a stitched hem; full=false stops at the waist (for seated people) */
+const COATP=[[.07,1.565],[.1,1.54],[.15,1.5],[.175,1.43],[.176,1.33],[.165,1.22],[.156,1.12],[.158,1.04],[.174,.97],[.19,.88],[.198,.78],[.203,.7],[.205,.665]];
+const coatGeoF=new THREE.LatheGeometry(COATP.map(q=>new THREE.Vector2(q[0],q[1])),32);
+const coatGeoU=new THREE.LatheGeometry(COATP.filter(q=>q[1]>=1.0).map(q=>new THREE.Vector2(q[0],q[1])),32);
+const CZ=.78,cRAt=y=>{for(let k=1;k<COATP.length;k++){const A=COATP[k-1],B=COATP[k];if(y<=A[1]&&y>=B[1])return A[0]+(B[0]-A[0])*(A[1]-y)/(A[1]-B[1]);}return .17;};
+const seamGeo={},zipF=[],zipU=[];
+for(let y=1.55;y>=.67;y-=.03){const v=new THREE.Vector3(0,y,cRAt(y)*CZ+.003);zipF.push(v);if(y>=1.0)zipU.push(v);}
+const zipGeoF=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zipF),30,.005,4,false),zipGeoU=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zipU),18,.005,4,false);
+const seamRing=y=>seamGeo[y]||(seamGeo[y]=new THREE.TorusGeometry(cRAt(y)+.002,y<.7?.008:.004,4,32));
+const zipMat=new THREE.MeshStandardMaterial({color:0x2a2420,roughness:.4});
+function coatOn(par,top,full,dy,dz){
+dy=dy||0;dz=dz||0;
+const ds=top._ds||(top._ds=Object.assign(top.clone(),{side:THREE.DoubleSide}));
+const sm=top._seam||(top._seam=new THREE.MeshStandardMaterial({color:top.color.clone().multiplyScalar(.72),roughness:.95}));
+const g=new THREE.Group();g.position.set(0,dy,dz);par.add(g);
+const m=new THREE.Mesh(full?coatGeoF:coatGeoU,ds);m.scale.z=CZ;m.castShadow=true;g.add(m);
+for(const y of full?[1.36,1.24,1.12,.84,.667]:[1.36,1.24,1.12]){const t=new THREE.Mesh(seamRing(y),sm);t.rotation.x=Math.PI/2;t.scale.y=CZ;t.position.y=y;g.add(t);}
+g.add(new THREE.Mesh(full?zipGeoF:zipGeoU,zipMat));
+const col=new THREE.Mesh(FIG.cyl||(FIG.cyl=new THREE.CylinderGeometry(1,1.2,1,14)),ds);col.scale.set(.07,.07,.062);col.position.y=1.56;g.add(col);
+if(full)for(const s of [-1,1]){const x=s*.125,y=.9,r=cRAt(y),w=new THREE.Mesh(FIG.box||(FIG.box=new THREE.BoxGeometry(1,1,1)),sm);w.scale.set(.06,.011,.008);w.position.set(x,y,CZ*Math.sqrt(r*r-x*x)+.003);w.rotation.set(0,s*.75,s*.22);g.add(w);}
+return g;}
+/* knit beanie with a pom-pom and a scarf; hy is the head centre, ny the neck */
+function winterHead(par,x,hy,z,ny,tz){
+const n=wearN++,hc=fm(KNIT[n%KNIT.length]),sc=fm(KNIT[(n+3)%KNIT.length]);
+const d=addMesh(par,FIG.sph,hc,x,hy+.06,z-.015);d.scale.set(.122,.085,.122);
+cyl(par,.119,.121,.035,hc,x,hy+.045,z-.015,14);
+const pm=addMesh(par,FIG.sph,hc,x,hy+.15,z-.015);pm.scale.setScalar(.035);
+cyl(par,.068,.082,.075,sc,x,ny,z,12);
+const fz=tz===undefined?z+.145:tz;
+box(par,.05,.21,.02,sc,x+.05,ny-.13,fz).rotation.z=.08;box(par,.045,.17,.02,sc,x+.005,ny-.11,fz+.004).rotation.z=-.06;}
+function seasonLook(o){
+if(o.maxi)return o;
+if(WINTER)return Object.assign({},o,{dress:false,coat:true,shoe:BOOT,pants:o.dress?0x2a2622:o.pants});
+if(SUMMER)return Object.assign({},o,{shorts:!o.dress&&((o.top>>4)&1)===1});
+return o;}
 const figMat={};
 function fm(c){return figMat[c]||(figMat[c]=new THREE.MeshStandardMaterial({color:c,roughness:.8}));}
 function seatedFigure(par,x,z,ry,seatY,floorY,o){
+o=seasonLook(o);
 const f=new THREE.Group();f.position.set(x,0,z);f.rotation.y=ry;par.add(f);
 const top=fm(o.top),pants=fm(o.pants),skin=fm(o.skin),hair=fm(o.hair),shoe=fm(o.shoe||0x2a2622);
 const hy=seatY+.09;
 const ball=(m,px,py,pz,sx,sy,sz)=>{const b=addMesh(f,FIG.sph,m,px,py,pz);b.scale.set(sx,sy,sz);return b;};
 for(const s of [-1,1]){
 rod(f,s*.09,hy,0,s*.1,hy+.01,.42,.068,pants,8);
-rod(f,s*.1,hy,.42,s*.1,floorY+.07,.46,.054,pants,8);
+rod(f,s*.1,hy,.42,s*.1,floorY+.07,.46,.054,o.shorts?skin:pants,8);
 box(f,.1,.07,.21,shoe,s*.1,floorY+.035,.52);
+if(WINTER)cyl(f,.062,.066,.2,shoe,s*.1,floorY+.13,.46,8);
 }
 ball(pants,0,hy,0,.17,.1,.16);
 const torso=cyl(f,.13,.155,.48,top,0,hy+.27,-.03,12);torso.scale.z=.72;
+if(WINTER){torso.visible=false;coatOn(f,top,false,hy+.27-1.2,-.03);}
 ball(top,0,hy+.5,-.03,.2,.09,.13);
 cyl(f,.045,.05,.1,skin,0,hy+.6,-.02,8);
 ball(skin,0,hy+.73,0,.105,.12,.11);
 ball(hair,0,hy+.77,-.025,.115,.11,.115);
 if(o.long){const b=ball(hair,0,hy+.55,-.09,.11,.24,.06);}
 if(o.bun)ball(hair,0,hy+.86,-.07,.055,.055,.055);
+if(WINTER){winterHead(f,0,hy+.73,0,hy+.6,.115);ball(top,0,hy+.12,.05,.19,.1,.2);}
 for(const s of [-1,1]){
 const ex=s*.23,ey=hy+.24,ez=.08;
-rod(f,s*.19,hy+.48,-.03,ex,ey,ez,.045,top,8);
+rod(f,s*.19,hy+.48,-.03,ex,ey,ez,WINTER?.052:.045,SUMMER?skin:top,8);
+if(SUMMER)ball(top,s*.2,hy+.46,-.03,.06,.07,.06);
 if(o.mic&&s<0){rod(f,ex,ey,ez,s*.12,hy+.52,.2,.036,skin,8);ball(skin,s*.11,hy+.55,.2,.04,.045,.04);
 const m=cyl(f,.016,.02,.16,fm(0x222222),s*.11,hy+.6,.2,8);}
-else{rod(f,ex,ey,ez,s*.13,hy+.15,.36,.036,skin,8);ball(skin,s*.12,hy+.14,.4,.04,.035,.045);}
+else{rod(f,ex,ey,ez,s*.13,hy+.15,.36,WINTER?.043:.036,WINTER?top:skin,8);ball(skin,s*.12,hy+.14,.4,.04,.035,.045);if(WINTER)ball(top._seam||top,s*.128,hy+.148,.355,.046,.046,.025);}
 }
 return f;
 }
@@ -1885,10 +1958,35 @@ const PEOPLE=[
 ];
 
 function standingFigure(par,x,z,ry,o){
+o=seasonLook(o);
 const f=new THREE.Group();f.position.set(x,o.y||0,z);f.rotation.y=ry;par.add(f);
 const top=fm(o.top),pants=fm(o.pants),skin=fm(o.skin),hair=fm(o.hair),shoe=fm(o.shoe||0xeeeeee);
 const ball=(m,px,py,pz,sx,sy,sz)=>{const b=addMesh(f,FIG.sph,m,px,py,pz);b.scale.set(sx,sy,sz);return b;};
-if(o.dress){
+if(o.maxi){
+/* light floral maxi dress: one continuous shape - soft bodice, gathered waist with a tie,
+   skirt falling in an easy A-line to the ankles; sandals just showing at the hem */
+let flT=null;try{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+x.fillStyle='#f6ece6';x.fillRect(0,0,256,256);let sd=11;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+for(let k=0;k<46;k++){const cx=rn()*256,cy=rn()*256,r=5+rn()*6,col=['#d88f9c','#b7a6d8','#e9a87c','#c9849a'][k%4];
+x.fillStyle='#9db58f';for(const a of [rn()*6.3,rn()*6.3]){x.beginPath();x.ellipse(cx+Math.cos(a)*r*1.5,cy+Math.sin(a)*r*1.5,r*.9,r*.4,a,0,6.3);x.fill();}
+x.fillStyle=col;for(let q=0;q<5;q++){const a=q/5*6.283;x.beginPath();x.arc(cx+Math.cos(a)*r*.6,cy+Math.sin(a)*r*.6,r*.55,0,6.3);x.fill();}
+x.fillStyle='#f2d27a';x.beginPath();x.arc(cx,cy,r*.32,0,6.3);x.fill();}
+flT=new THREE.CanvasTexture(c);flT.colorSpace=THREE.SRGBColorSpace;flT.wrapS=flT.wrapT=THREE.RepeatWrapping;flT.repeat.set(4,3);}catch(e){}
+const drM=new THREE.MeshStandardMaterial({map:flT,color:flT?0xffffff:0xf3e6e1,roughness:.9,side:THREE.DoubleSide});
+const prof=[[.085,1.5],[.12,1.47],[.15,1.41],[.158,1.34],[.145,1.24],[.126,1.12],[.124,1.07],[.15,1.0],[.172,.9],[.19,.72],[.215,.5],[.245,.28],[.272,.1],[.28,.06]];
+const dr=new THREE.Mesh(new THREE.LatheGeometry(prof.map(q=>new THREE.Vector2(q[0],q[1])),40),drM);dr.scale.z=.8;dr.castShadow=true;f.add(dr);
+/* gentle folds down the skirt */
+const fdM=new THREE.MeshStandardMaterial({color:0xe9d8d0,roughness:.95});
+for(let k=0;k<10;k++){const a=k/10*Math.PI*2+.2;rod(f,Math.sin(a)*.17,.88,Math.cos(a)*.17*.8,Math.sin(a)*.272,.08,Math.cos(a)*.272*.8,.012,drM,5);}
+/* waist tie in a deeper rose, with the bow ends hanging at the side */
+const tieM=new THREE.MeshStandardMaterial({color:0xc98a93,roughness:.85});
+const tie=new THREE.Mesh(new THREE.TorusGeometry(.127,.014,6,32),tieM);tie.rotation.x=Math.PI/2;tie.scale.y=.8;tie.position.y=1.08;f.add(tie);
+rod(f,.1,1.07,.06,.12,.9,.08,.011,tieM,5);rod(f,.1,1.07,.06,.07,.92,.09,.011,tieM,5);
+/* sandals peeking out under the hem */
+for(const s of [-1,1]){box(f,.085,.03,.2,fm(o.shoe||0xc8a27a),s*.08,.015,.1);ball(skin,s*.08,.045,.16,.035,.022,.045);}
+/* short flutter sleeves */
+for(const s of [-1,1]){const fl=addMesh(f,FIG.sph,drM,s*.19,1.41,0);fl.scale.set(.075,.06,.07);}
+}else if(o.dress){
 /* one-piece dress: fitted bodice, belt, flared knee-length skirt; bare lower legs */
 for(const s of [-1,1]){rod(f,s*.08,.62,0,s*.09,.1,0,.05,skin,8);box(f,.1,.07,.22,shoe,s*.09,.035,.05);}
 const sk=cyl(f,.15,.25,.5,top,0,.72,0,18);sk.scale.z=.82;
@@ -1896,9 +1994,14 @@ const tor=cyl(f,.125,.14,.5,top,0,1.2,0,14);tor.scale.z=.72;
 cyl(f,.142,.142,.04,fm(o.belt||0x2b2622),0,.97,0,14).scale.z=.74;
 ball(top,0,1.44,0,.19,.085,.12);
 }else{
-for(const s of [-1,1]){rod(f,s*.09,.9,0,s*.1,.08,0,.06,pants,8);box(f,.1,.07,.22,shoe,s*.1,.035,.05);}
-ball(pants,0,.92,0,.17,.1,.15);
+for(const s of [-1,1]){
+if(o.shorts){rod(f,s*.09,.9,0,s*.095,.52,0,.065,pants,8);rod(f,s*.095,.52,0,s*.1,.08,0,.052,skin,8);}
+else rod(f,s*.09,.9,0,s*.1,.08,0,.06,pants,8);
+box(f,.1,.07,.22,shoe,s*.1,.035,.05);
+if(WINTER)cyl(f,.062,.066,.2,shoe,s*.1,.15,.01,8);}
+ball(pants,0,.92,0,o.coat?.15:.17,.1,o.coat?.11:.15);
 const tor=cyl(f,.13,.155,.5,top,0,1.2,0,12);tor.scale.z=.72;
+if(o.coat){tor.visible=false;coatOn(f,top,true);}
 ball(top,0,1.44,0,.2,.09,.13);
 }
 cyl(f,.045,.05,.1,skin,0,1.53,0,8);
@@ -1907,17 +2010,19 @@ ball(skin,0,1.66,.02,.105,.12,.11);
 ball(hair,0,1.72,-.03,.112,.09,.105);ball(hair,0,1.66,-.06,.11,.1,.08);
 if(o.long)ball(hair,0,1.5,-.08,.12,.22,.06);
 if(o.bun)ball(hair,0,1.76,-.1,.05,.05,.05);
+if(WINTER&&!o.maxi)winterHead(f,0,1.66,.01,1.52);
 /* face */
 const eye=fm(0x1a1411),lip=fm(0x9a3a3a);
 for(const s of [-1,1]){ball(eye,s*.038,1.68,.122,.014,.017,.01);const br=box(f,.035,.007,.006,eye,s*.04,1.71,.124);br.rotation.z=-s*.12;}
 ball(skin,0,1.655,.13,.014,.016,.014);
 const sm=new THREE.Mesh(new THREE.TorusGeometry(.022,.004,6,10,Math.PI),lip);sm.rotation.z=Math.PI;sm.position.set(0,1.625,.12);f.add(sm);
 /* sleeves + arms; the right arm can reach for a point (local coords) */
-const sl=o.dress?skin:top;
+const sl=o.dress?skin:top,ua=o.maxi?(WINTER?fm(0xe9dccb):skin):SUMMER?skin:top,fa=o.maxi?(WINTER?fm(0xe9dccb):skin):WINTER?top:skin;
+if(SUMMER&&!o.maxi)for(const s of [-1,1])ball(top,s*.2,1.4,0,.062,.075,.062);
 if(o.reach){const T=o.reach,S={x:.19,y:1.42,z:0},E={x:(S.x+T.x)/2+.07,y:(S.y+T.y)/2-.1,z:(S.z+T.z)/2-.02};
-rod(f,S.x,S.y,S.z,E.x,E.y,E.z,.045,o.dress?top:top,8);rod(f,E.x,E.y,E.z,T.x,T.y,T.z,.036,skin,8);ball(skin,T.x,T.y,T.z,.042,.035,.05);}
-else{rod(f,.19,1.42,0,.24,1.12,.12,.045,top,8);rod(f,.24,1.12,.12,.16,1.08,.34,.036,skin,8);ball(skin,.15,1.08,.37,.04,.035,.045);}
-rod(f,-.19,1.42,0,-.22,1.15,0,.045,top,8);rod(f,-.22,1.15,0,-.2,.92,.04,.036,skin,8);
+rod(f,S.x,S.y,S.z,E.x,E.y,E.z,.045,ua,8);rod(f,E.x,E.y,E.z,T.x,T.y,T.z,.036,fa,8);ball(skin,T.x,T.y,T.z,.042,.035,.05);}
+else{rod(f,.19,1.42,0,.24,1.12,.12,WINTER?.052:.045,ua,8);rod(f,.24,1.12,.12,.16,1.08,.34,WINTER?.043:.036,fa,8);ball(skin,.15,1.08,.37,.04,.035,.045);if(WINTER)ball(top._seam||top,.165,1.083,.32,.046,.046,.025);}
+rod(f,-.19,1.42,0,-.22,1.15,0,WINTER?.052:.045,ua,8);rod(f,-.22,1.15,0,-.2,.92,.04,WINTER?.043:.036,fa,8);if(WINTER){ball(skin,-.2,.9,.04,.038,.04,.038);ball(top._seam||top,-.2,.94,.038,.046,.022,.046);}
 return f;}
 function buildStage(d){
 const g=destGroup(d);
@@ -2029,7 +2134,7 @@ const panT=TL.load('images/mm-lantern-panel.png',t=>{t.colorSpace=THREE.SRGBColo
 const panM=new THREE.MeshStandardMaterial({map:panT,roughness:.9,side:THREE.DoubleSide,transparent:true,alphaTest:.5});
 const LW=.44,LH=.6;
 const pan=new THREE.Mesh(new THREE.PlaneGeometry(LW,LH),panM);pan.position.set(.25,1.07,-1.2);pan.rotation.x=-Math.PI/2;pan.castShadow=true;g.add(pan);
-const pan2=new THREE.Mesh(new THREE.PlaneGeometry(LW,LH),panM);pan2.position.set(-.75,1.06+LH/2-.02,-1.42);pan2.rotation.x=-.18;pan2.castShadow=true;g.add(pan2);
+const pan2=new THREE.Mesh(new THREE.PlaneGeometry(LW,LH),panM);pan2.position.set(-.75,1.06+LH/2-.02,-1.42);pan2.rotation.order='YXZ';pan2.rotation.set(-.16,Math.PI,0);pan2.castShadow=true;g.add(pan2);
 const pan3=new THREE.Mesh(new THREE.PlaneGeometry(LW,LH),panM);pan3.position.set(-1.35,1.075,-1.05);pan3.rotation.set(-Math.PI/2,0,.4);g.add(pan3);
 const kraftM=new THREE.MeshStandardMaterial({color:0xb48c5e,roughness:.95});
 box(g,.5,.006,.66,kraftM,-1.38,1.066,-1.07,.4);
@@ -2041,7 +2146,7 @@ const wp=new THREE.Group();wp.position.set(-.3,1.03,-1.5);g.add(wp);
 cyl(wp,.085,.065,.12,new THREE.MeshStandardMaterial({color:0xb5643a,roughness:.9}),0,.06,0,12);
 const lf=new THREE.MeshStandardMaterial({color:0x4f8a3e,roughness:.85});for(const q of [[0,.18,0,.075],[.05,.15,.02,.055],[-.05,.16,-.02,.06],[0,.24,.01,.05]])addMesh(wp,new THREE.SphereGeometry(q[3],8,6),lf,q[0],q[1],q[2]);
 wp.visible=false;d.wsPlant=wp;}
-{/* work in progress: cutting mat, ruler, pencils, glue, tape, palette, scissors, scraps, sketches, a clamp lamp */
+{/* work in progress: cutting mat, ruler, pencils, glue, tape, palette, scissors, scraps, sketches, cutting tools */
 let mT=null;try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#3f6b55';x.fillRect(0,0,128,128);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;for(let k=8;k<128;k+=12){x.beginPath();x.moveTo(k,0);x.lineTo(k,128);x.stroke();x.beginPath();x.moveTo(0,k);x.lineTo(128,k);x.stroke();}mT=new THREE.CanvasTexture(c);mT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
 box(g,.72,.006,.48,new THREE.MeshStandardMaterial({map:mT,color:mT?0xffffff:0x3f6b55,roughness:.8}),-.15,1.036,-.88);
 box(g,.5,.004,.035,new THREE.MeshStandardMaterial({color:0xc9ccd0,metalness:.7,roughness:.25}),-.05,1.042,-.72,.25);
@@ -2058,11 +2163,24 @@ for(const q of [[-1.55,-.68],[-1.4,-.62],[-1.68,-.8],[.95,-.65]]){const sc=addMe
 let skT=null;try{const c=document.createElement('canvas');c.width=128;c.height=96;const x=c.getContext('2d');x.fillStyle='#fbf6ea';x.fillRect(0,0,128,96);x.strokeStyle='#6a6256';x.lineWidth=1.5;x.strokeRect(30,18,68,62);x.beginPath();x.moveTo(30,18);x.lineTo(64,6);x.lineTo(98,18);x.stroke();x.beginPath();x.arc(64,50,14,Math.PI,0);x.lineTo(78,72);x.lineTo(50,72);x.closePath();x.stroke();for(let k=0;k<4;k++){x.beginPath();x.arc(42+k*15,34,3,0,6.3);x.stroke();}skT=new THREE.CanvasTexture(c);skT.colorSpace=THREE.SRGBColorSpace;}catch(e){}
 const skM=new THREE.MeshStandardMaterial({map:skT,color:skT?0xffffff:0xfbf6ea,roughness:.9});
 box(g,.3,.004,.22,skM,1.45,1.036,-.62,-.2);box(g,.28,.003,.2,new THREE.MeshStandardMaterial({color:0xf4efe2,roughness:.9}),1.4,1.033,-.58,.15);
-const lampM=new THREE.MeshStandardMaterial({color:0x2b2926,roughness:.5,metalness:.3});
-cyl(g,.07,.08,.03,lampM,-1.65,1.05,-1.55,12);rod(g,-1.65,1.06,-1.55,-1.6,1.45,-1.45,.012,lampM,6);rod(g,-1.6,1.45,-1.45,-1.42,1.52,-1.25,.012,lampM,6);
-const shade=new THREE.Mesh(new THREE.ConeGeometry(.08,.12,14,1,true),lampM);shade.position.set(-1.4,1.47,-1.22);shade.rotation.x=.9;g.add(shade);
-addMesh(g,new THREE.SphereGeometry(.03,8,6),new THREE.MeshStandardMaterial({color:0xfff3d0,emissive:0xffd27a,emissiveIntensity:1.2}),-1.4,1.44,-1.2);
-const lpt=new THREE.PointLight(0xffd9a0,.5,2.2);lpt.position.set(-1.38,1.35,-1.1);g.add(lpt);}
+/* the upright panel is held in two small wooden stands, its face turned to her */
+for(const sx of [-1,1])box(g,.07,.05,.09,M.timberDk,-.75+sx*.2,1.06,-1.42);
+/* cutting tools beside the mat: craft knife, spare blades, steel square, cutting pliers */
+const steel=new THREE.MeshStandardMaterial({color:0xc9ccd0,metalness:.7,roughness:.25});
+cyl(g,.009,.008,.13,new THREE.MeshStandardMaterial({color:0xe8b923,roughness:.5}),.18,1.05,-.82,8).rotation.set(0,0,Math.PI/2);
+box(g,.03,.002,.012,steel,.265,1.05,-.82);
+box(g,.05,.012,.03,new THREE.MeshStandardMaterial({color:0xe0533f,roughness:.5}),.2,1.044,-.96);
+box(g,.26,.004,.03,steel,-.52,1.042,-1.02,0);box(g,.03,.004,.18,steel,-.635,1.042,-.93);
+/* work in progress: a panel half cut on the mat, its cut-outs lying beside it, a pencil, and a stack of finished panels */
+const wipM=new THREE.MeshStandardMaterial({color:0xb48c5e,roughness:.95});
+box(g,.34,.005,.26,wipM,-.18,1.042,-.9,.12);
+const holeM=new THREE.MeshStandardMaterial({color:0x2f5a46,roughness:.8});
+for(const q of [[-.26,-.95],[-.18,-.95],[-.1,-.95],[-.22,-.86]])box(g,.05,.002,.05,holeM,q[0],1.046,q[1],.12);
+for(const q of [[.0,-.76,.4],[.05,-.8,-.3],[-.02,-.71,.9]])box(g,.05,.004,.05,wipM,q[0],1.043,q[1],q[2]);
+rod(g,-.42,1.048,-.78,-.3,1.048,-.72,.006,new THREE.MeshStandardMaterial({color:0xf2c230,roughness:.6}),6);
+for(let k=0;k<4;k++)box(g,.3,.006,.4,wipM,-1.5+k*.004,1.04+k*.008,-1.48+k*.006,.05*k);
+/* strips and offcuts on the bench */
+for(const q of [[.62,-.82,.3],[.7,-.86,-.6],[-1.55,-1.3,1.1]])box(g,.18,.004,.02,wipM,q[0],1.04,q[1],q[2]);}
 /* sheets of cardboard leaning + stool + plants */
 box(g,.9,1.1,.05,kraft,-2.5,.62,-.3,-.5,0,.18);
 cyl(g,.28,.24,.5,wood,-3.1,.28,.5,12);
@@ -2299,8 +2417,10 @@ cyl(st,.11,.11,.24,new THREE.MeshStandardMaterial({color:0xd8ecf0,roughness:.1,t
 /* two low woven stools beside the stall */
 for(const q of [[3.3,2.3],[4.15,2.55]]){cyl(g,.22,.25,.42,new THREE.MeshStandardMaterial({color:0xc79a5a,roughness:.95}),q[0],.25,q[1],14);cyl(g,.23,.23,.04,new THREE.MeshStandardMaterial({color:0xa8432e,roughness:.9}),q[0],.47,q[1],14);}
 /* a litter bin by the stools */
-{const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,-4.0,.35,-.14,14);cyl(g,.235,.235,.05,M.iron,-4.0,.67,-.14,14);
-const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(-4.0,.69,-.14);g.add(lid);}
+/* set back on the grass beyond the plaza edge, out of the way of the seating */
+{const BX=-6.86,BZ=-2.5,by=gy(...(()=>{const w=W(d,BX,BZ);return [w.x,w.z];})())-(d.y||0);
+const bm=new THREE.MeshStandardMaterial({color:0x2f4f3a,roughness:.7});cyl(g,.22,.19,.62,bm,BX,by+.31,BZ,14);cyl(g,.235,.235,.05,M.iron,BX,by+.63,BZ,14);
+const lid=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,20),M.iron);lid.rotation.x=Math.PI/2;lid.position.set(BX,by+.65,BZ);g.add(lid);}
 /* the chaiwala on a high stool behind the counter */
 seatedFigure(st,0,-.75,0,.68,.26,PEOPLE[4]);
 clear.push({x:W(d,4.4,.6).x,z:W(d,4.4,.6).z,r:1.6});
@@ -2359,7 +2479,7 @@ const p=new THREE.Group();p.position.set(-1.05,yb,-.75);g.add(p);
 box(p,.5,.9,.5,M.white,0,.45,0);
 const sp=new THREE.SpotLight(0xfff1d6,1.2,6,.5,.6);sp.position.set(0,yb+2.5,.6);sp.target.position.set(0,yb+.8,-.6);g.add(sp,sp.target);}
 d.presenterAt={x:-.40,z:.08,ry:1.05,yb};
-d.presenterG=window.__presenter=standingFigure(g,-.40,.08,1.05,{y:yb,top:0x7a2e45,pants:0x7a2e45,skin:0xe8c4a6,hair:0x5a3b22,bun:true,dress:true,shoe:0x2b2622,reach:{x:.11,y:1.2,z:.45}});
+d.presenterG=window.__presenter=standingFigure(g,-.40,.08,1.05,{y:yb,top:0xf3e6e1,pants:0xf3e6e1,skin:0xe8c4a6,hair:0x5a3b22,bun:true,maxi:true,shoe:0xc8a27a,reach:{x:.11,y:1.2,z:.45}});
 d.award=true;
 /* string lights between the posts */
 const bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,6,5),lampMat,8*6);
@@ -3379,20 +3499,26 @@ wild.splice(i,1);
 /* ---------- the walking route: the main path plus a loop into every stop ---------- */
 /* ---------- park life: people strolling on the path, kids at the playground ---------- */
 function makeWalker(o,sc){
+o=seasonLook(o);
 const r=new THREE.Group(),f=new THREE.Group();r.add(f);f.scale.setScalar(sc||1);
 const top=fm(o.top),pants=fm(o.pants),skin=fm(o.skin),hair=fm(o.hair),shoe=fm(o.shoe||0x2a2622);
 const ball=(p,m,px,py,pz,sx,sy,sz)=>{const b=addMesh(p,FIG.sph,m,px,py,pz);b.scale.set(sx,sy,sz);return b;};
 const legs=[],arms=[];
 for(const s of [-1,1]){const lp=new THREE.Group();lp.position.set(s*.09,.9,0);f.add(lp);
-rod(lp,0,0,0,0,-.82,0,.06,o.dress?top:pants,8);box(lp,.1,.07,.22,shoe,0,-.86,.05);legs.push(lp);}
+if(o.shorts){rod(lp,0,0,0,0,-.4,0,.065,pants,8);rod(lp,0,-.4,0,0,-.82,0,.052,skin,8);}
+else rod(lp,0,0,0,0,-.82,0,o.dress?.05:.06,o.dress?skin:pants,8);
+box(lp,.1,.07,.22,shoe,0,-.86,.05);if(WINTER)cyl(lp,.062,.066,.2,shoe,0,-.74,.01,8);legs.push(lp);}
+
 if(o.dress){const sk=cyl(f,.17,.25,.5,top,0,.68,0,14);sk.scale.z=.8;}
-ball(f,o.dress?top:pants,0,.92,0,.17,.1,.15);
+ball(f,o.dress?top:pants,0,.92,0,o.coat?.15:.17,.1,o.coat?.11:.15);
 const tor=cyl(f,.13,.155,.5,top,0,1.2,0,12);tor.scale.z=.72;
+if(o.coat){tor.visible=false;coatOn(f,top,true);}
 ball(f,top,0,1.44,0,.2,.09,.13);cyl(f,.045,.05,.1,skin,0,1.53,0,8);
 ball(f,skin,0,1.66,.02,.105,.12,.11);ball(f,hair,0,1.7,-.01,.115,.11,.115);
 if(o.long)ball(f,hair,0,1.45,-.07,.12,.25,.07);
+if(WINTER)winterHead(f,0,1.66,.02,1.52);
 for(const s of [-1,1]){const ap=new THREE.Group();ap.position.set(s*.2,1.42,0);f.add(ap);
-rod(ap,0,0,0,s*.03,-.3,0,.045,top,8);rod(ap,s*.03,-.3,0,s*.02,-.56,.04,.036,skin,8);arms.push(ap);}
+rod(ap,0,0,0,s*.03,-.3,0,WINTER?.052:.045,SUMMER?skin:top,8);if(WINTER){ball(ap,top,s*.03,-.3,0,.05,.05,.05);ball(ap,top._seam||top,s*.02,-.54,.038,.046,.025,.046);}if(SUMMER)ball(ap,top,0,-.03,0,.062,.075,.062);rod(ap,s*.03,-.3,0,s*.02,-.56,.04,WINTER?.042:.036,WINTER?top:skin,8);arms.push(ap);}
 return {r,legs,arms,sc:sc||1};
 }
 const LIFE=[];
@@ -3406,10 +3532,10 @@ const lifeTex=[{top:0x7a4b8a,pants:0x2f2f33,skin:0xd9a27c,hair:0x2b1d14,long:tru
 /* strollers: each keeps walking the same way along the whole path, and quietly re-enters at the far end */
 const PL=curve.getLength();
 for(let j=1;j<5;j++){
-const dir=j%3===2?-1:1,side=(j%2?1:-1)*1.2,sp=.75+.3*((j*37)%10)/10;
+const dir=j%3===2?-1:1,side=(j%2?1:-1)*.8,sp=.75+.3*((j*37)%10)/10;
 const w=makeWalker(lifeTex[j%lifeTex.length],1);scene.add(w.r);ownMats(w);
-LIFE.push({w,dir,side,sp,u0:j/5+.07,kind:'stroll'});
-if(j===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);ownMats(c);LIFE.push({w:c,dir,side:side+(side>0?.55:-.55),sp,u0:j/5+.07-.6/PL,kind:'stroll'});}
+LIFE.push({w,dir,side,sp,u0:j/5+.07,kind:'stroll',lim:j===1?.92:1.42});
+if(j===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);ownMats(c);LIFE.push({w:c,dir,side:side+(side>0?.4:-.4),lim:1.42,sp,u0:j/5+.07-.6/PL,kind:'stroll'});}
 }
 }
 ANIM.push(pw=>{
@@ -3426,6 +3552,8 @@ const ds=Math.sign((dd.x-P.x)*N.x+(dd.z-P.z)*N.z)||1;const want=-ds*2.6;sd+=(wan
 /* step aside from her */
 if(AV&&AV.root&&AV.root.visible){const ax=AV.root.position.x,az=AV.root.position.z;const ox=P.x+N.x*sd-ax,oz=P.z+N.z*sd-az,od=Math.hypot(ox,oz);
 if(od<2.6){const away=Math.sign(ox*N.x+oz*N.z)||Math.sign(sd)||1;sd+=away*(2.6-od)*.9;}}
+/* stay on the gravel: keep to the side of the walk, never out on the grass */
+if(p.lim)sd=clamp(sd,-p.lim,p.lim);
 p.sdS=p.sdS===undefined?sd:p.sdS+(sd-p.sdS)*.08;sd=p.sdS;
 const x=P.x+N.x*sd,z=P.z+N.z*sd;
 /* fade in at the start of the path and out at the far end, instead of popping */
@@ -3517,12 +3645,14 @@ const AV=(()=>{
 const Lw=WALK.length;
 const mk=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.8:r});
 const skin=mk(0xb97d57,.7),hairM=mk(0x14100d,.45),topM=mk(0x8a5a3c,.85),pantsM=mk(0x3a4f6a,.9),shoeM=mk(0xf2eee2,.7),frameM=mk(0x1b1b1b,.35),darkM=mk(0x120d0a,.5);
-const root=new THREE.Group(),rig=new THREE.Group();root.rotation.order='YXZ';rig.position.y=-.86;root.add(rig);root.visible=false;scene.add(root);
+const AVK=.94;let footK=1;const SEATED=new Set(['sit','sitrelax','tossback','tossgo','chai','laptop','mic']);
+const root=new THREE.Group(),rig=new THREE.Group();root.rotation.order='YXZ';root.scale.setScalar(AVK);rig.position.y=-.86;root.add(rig);root.visible=false;scene.add(root);
 const part=(par,geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m;};
 const bx=(par,w,h,d,mat,x,y,z)=>part(par,new THREE.BoxGeometry(w,h,d),mat,x,y,z);
 const sph=(par,r,mat,x,y,z,sx,sy,sz)=>{const m=part(par,new THREE.SphereGeometry(r,14,10),mat,x,y,z);m.scale.set(sx||1,sy||1,sz||1);return m;};
 const cy=(par,r0,r1,h,mat,x,y,z)=>part(par,new THREE.CylinderGeometry(r0,r1,h,12),mat,x,y,z);
 const sp=new THREE.Group();sp.position.y=.86;sp.scale.setScalar(.9);rig.add(sp);
+if(WINTER)shoeM.color.setHex(0x3b2a20);
 /* pelvis + torso */
 sph(rig,.15,pantsM,0,.84,0,1.05,.7,.75);
 const tor=cy(sp,.165,.125,.5,topM,0,.27,0);tor.scale.z=.68;
@@ -3547,10 +3677,44 @@ sph(hd,.12,hairM,0,.19,-.03,1.02,.9,1.0);
 sph(hd,.05,hairM,0,.2,-.13,1,1,1);
 part(hd,new THREE.TorusGeometry(.03,.009,6,14),mk(0x2a2622,.5),0,.19,-.165).rotation.x=Math.PI/2.4;
 const pony=part(hd,new THREE.CapsuleGeometry(.04,.28,4,10),hairM,0,.02,-.2);pony.rotation.x=.28;pony.scale.set(1,1,.8);
+let coatSkirt=null,coatLap=null;
+if(WINTER){
+/* winter: a fitted, hip-length quilted coat built as one smooth shape (shoulders, waist, hips),
+   stand collar, zip, welt pockets, ribbed cuffs; mustard beanie, rust scarf, dark boots */
+topM.color.setHex(0xc8642c);
+const coatM=new THREE.MeshStandardMaterial({color:0xc8642c,roughness:.92,side:THREE.DoubleSide});
+const seamM=mk(0x9a4a1f,.95),zipM=mk(0x2a2420,.4),hatM=mk(0xeae2d2,.95),scarfM=mk(0x2f4560,.95);
+const ZS=.72,lat=(pts,par,y0)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(q=>new THREE.Vector2(q[0],q[1])),36),coatM);m.scale.z=ZS;m.position.y=y0||0;m.castShadow=true;par.add(m);return m;};
+tor.visible=false;
+const PU=[[.07,.6],[.1,.575],[.15,.535],[.176,.46],[.178,.38],[.17,.28],[.158,.19],[.153,.12],[.162,.06],[.182,.0],[.194,-.04]];
+lat(PU,sp);
+/* collar + scarf */
+const col=cy(sp,.078,.098,.08,coatM,0,.6,0);col.scale.z=.85;
+const sc=cy(sp,.09,.104,.07,scarfM,0,.585,.005);sc.scale.z=.9;
+bx(sp,.055,.22,.022,scarfM,.055,.44,.135).rotation.z=.08;bx(sp,.05,.18,.022,scarfM,.005,.47,.138).rotation.z=-.06;
+/* quilting seams follow the coat surface */
+const rAt=y=>{for(let k=1;k<PU.length;k++){const A=PU[k-1],B=PU[k];if(y<=A[1]&&y>=B[1]){const f=(A[1]-y)/(A[1]-B[1]);return A[0]+(B[0]-A[0])*f;}}return .17;};
+for(const y of [.4,.27,.14]){const t=part(sp,new THREE.TorusGeometry(rAt(y)+.002,.0045,5,40),seamM,0,y,0);t.rotation.x=Math.PI/2;t.scale.y=ZS;t.castShadow=false;}
+/* zip down the front */
+const zp=[];for(let y=.57;y>=-.04;y-=.03)zp.push(new THREE.Vector3(0,y,rAt(y)*ZS+.003));
+part(sp,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zp),24,.006,5,false),zipM,0,0,0).castShadow=false;
+/* welt pockets */
+for(const s of [-1,1]){const x=s*.1,y=.07,r=rAt(y),z=ZS*Math.sqrt(Math.max(0,r*r-x*x))+.002;const w=bx(sp,.075,.014,.008,seamM,x,y,z);w.rotation.set(0,s*.55,s*.35);w.castShadow=false;}
+/* the part below the waist is its own piece, so it can fold up over her lap when she sits */
+coatSkirt=new THREE.Group();coatSkirt.position.y=-.03;sp.add(coatSkirt);
+lat([[.19,.005],[.197,-.06],[.203,-.13],[.208,-.19]],coatSkirt);
+const hb=part(coatSkirt,new THREE.TorusGeometry(.209,.009,5,40),seamM,0,-.185,0);hb.rotation.x=Math.PI/2;hb.scale.y=ZS;
+const zs=[];for(let y=0;y>=-.19;y-=.03)zs.push(new THREE.Vector3(0,y,(.19+.018*(-y/.19))*ZS+.003));
+part(coatSkirt,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zs),8,.006,5,false),zipM,0,0,0);
+coatLap=sph(rig,1,coatM,0,.94,.15,.19,.045,.19);coatLap.visible=false;
+/* beanie: knit dome, folded cuff, pom-pom */
+sph(hd,.125,hatM,0,.245,-.01,1,.7,1);cy(hd,.122,.124,.04,hatM,0,.225,-.01);sph(hd,.035,hatM,0,.34,-.01);
+}
 /* arms */
-function arm(s){const sh=new THREE.Group();sh.position.set(s*.2,.47,0);sp.add(sh);cy(sh,.043,.038,.3,topM,0,-.15,0);const el=new THREE.Group();el.position.y=-.3;sh.add(el);sph(el,.04,topM,0,0,0);cy(el,.036,.03,.26,skin,0,-.14,0);const hand=new THREE.Group();hand.position.y=-.29;el.add(hand);sph(hand,.042,skin,0,0,0,1,1.15,.85);return {sh,el,hand};}
+function arm(s){const sh=new THREE.Group();sh.position.set(s*.2,.47,0);sp.add(sh);cy(sh,WINTER?.052:.043,WINTER?.046:.038,.3,SUMMER?skin:topM,0,-.15,0);if(SUMMER)cy(sh,.054,.05,.11,topM,0,-.04,0);const el=new THREE.Group();el.position.y=-.3;sh.add(el);sph(el,WINTER?.047:.04,SUMMER?skin:topM,0,0,0);
+if(WINTER){cy(el,.045,.04,.24,topM,0,-.12,0);cy(el,.038,.036,.045,mk(0x9a4a1f,.95),0,-.25,0);}else cy(el,.036,.03,.26,skin,0,-.14,0);const hand=new THREE.Group();hand.position.y=-.29;el.add(hand);sph(hand,.042,skin,0,0,0,1,1.15,.85);return {sh,el,hand};}
 const aL=arm(1),aR=arm(-1);
-function leg(s){const hp=new THREE.Group();hp.position.set(s*.085,.86,0);rig.add(hp);cy(hp,.074,.07,.43,pantsM,0,-.215,0);const kn=new THREE.Group();kn.position.y=-.43;hp.add(kn);sph(kn,.07,pantsM,0,0,0);cy(kn,.07,.072,.4,pantsM,0,-.2,0);sph(kn,.058,shoeM,0,-.4,.045,.95,.7,1.9);return {hp,kn};}
+function leg(s){const hp=new THREE.Group();hp.position.set(s*.085,.86,0);rig.add(hp);cy(hp,.074,.07,.43,pantsM,0,-.215,0);const kn=new THREE.Group();kn.position.y=-.43;hp.add(kn);sph(kn,.07,pantsM,0,0,0);cy(kn,.07,.072,.4,pantsM,0,-.2,0);sph(kn,.058,shoeM,0,-.4,.045,.95,.7,1.9);if(WINTER)cy(kn,.077,.079,.17,shoeM,0,-.33,0);return {hp,kn};}
 const lgL=leg(1),lgR=leg(-1);
 /* props */
 const cup=new THREE.Group();part(cup,new THREE.CylinderGeometry(.042,.032,.085,10),mk(0xf0e6d0),0,.03,0);part(cup,new THREE.CylinderGeometry(.036,.036,.01,10),mk(0x8a5a3a),0,.074,0);
@@ -3574,6 +3738,10 @@ roll.position.set(-.1,-.02,.05);aR.hand.add(roll);roll.visible=false;
 let WK=0;
 const brush=new THREE.Group();part(brush,new THREE.CylinderGeometry(.006,.006,.2,6),mk(0x6e4a2a,.6),0,.04,0);part(brush,new THREE.ConeGeometry(.009,.03,6),mk(0xf4f1ea,.6),0,-.07,0).rotation.x=Math.PI;
 brush.position.set(0,-.02,.03);brush.rotation.x=.9;aR.hand.add(brush);brush.visible=false;
+/* craft knife: yellow grip, silver collar, angled blade */
+const knife=new THREE.Group();part(knife,new THREE.CylinderGeometry(.009,.008,.13,8),mk(0xe8b923,.5),0,.03,0);part(knife,new THREE.CylinderGeometry(.008,.008,.025,8),mk(0xc9ccd0,.3),0,-.045,0);
+const kb=part(knife,new THREE.BoxGeometry(.012,.03,.002),mk(0xe4e7ea,.2),0,-.07,0);kb.rotation.z=.3;
+knife.position.set(0,-.02,.03);knife.rotation.x=1.0;aR.hand.add(knife);knife.visible=false;
 const gimbal=new THREE.Group(),gStick=new THREE.Group();gimbal.add(gStick);
 part(gimbal,new THREE.CylinderGeometry(.018,.02,.13,10),mk(0x1b1d20,.4),0,-.03,0);
 part(gStick,new THREE.CylinderGeometry(.012,.012,1,8),mk(0x2a2d31,.35),0,-.5,0);
@@ -3583,7 +3751,8 @@ const ph2=new THREE.Group();gHead.add(ph2);ph2.rotation.x=Math.PI/2;part(ph2,new
 gimbal.position.set(0,-.02,.02);aR.hand.add(gimbal);gimbal.visible=false;
 const certP=new THREE.Group();part(certP,new THREE.BoxGeometry(.14,.05,.12),mk(0xf4f1ea,.5),0,-.06,0);part(certP,new THREE.BoxGeometry(.05,.05,.05),mk(0x3a2a1f,.6),-.025,-.01,0).rotation.y=.3;part(certP,new THREE.BoxGeometry(.045,.045,.045),mk(0x3a2a1f,.6),.03,-.012,-.01).rotation.y=-.2;part(certP,new THREE.TorusGeometry(.05,.002,5,20,Math.PI*1.4),mk(0x777777,.4),0,.04,0).rotation.z=.4;const rc=part(certP,new THREE.BoxGeometry(.035,.035,.035),mk(0xd0262b,.5),0,.09,0);rc.rotation.set(.5,.5,0);
 certP.position.set(0,.93,.27);certP.rotation.x=-.25;rig.add(certP);certP.visible=false;
-const PR={cup,cone,laptop,plant,pot,mic,phone,roll,brush,gimbal,cert:certP};
+const pebble=part(aR.hand,new THREE.SphereGeometry(.032,9,7),mk(0x7d7a72,.85),0,-.055,.02);pebble.scale.set(1,.65,1);pebble.visible=false;
+const PR={cup,cone,laptop,plant,pot,mic,phone,roll,brush,knife,gimbal,cert:certP,pebble};
 if(typeof window!=='undefined')window.__cert=certP;
 /* poses (everything is driven by scroll: t is scroll-distance, never the clock) */
 const KEYS=['sp','hd','hdy','shLx','shLz','shRx','shRz','elLx','elRx','elRz','hpL','hpR','knL','knR'];
@@ -3595,6 +3764,9 @@ switch(k){
 case 'walk':{const aw=.6+.4*WK;p.hpL=-s*.6*aw;p.hpR=s*.6*aw;p.knL=.08+.72*Math.max(0,c)*aw;p.knR=.08+.72*Math.max(0,-c)*aw;p.shLx=s*.42*aw;p.shRx=-s*.42*aw;p.shLz=.1;p.shRz=-.1;p.elLx=-.28-.12*Math.max(0,s);p.elRx=-.28-.12*Math.max(0,-s);p.sp=.05;p.hd=-.02;break;}
 case 'wave':p.shRx=-2.7;p.shRz=-.3;p.elRx=-.2;p.elRz=Math.sin(t*3)*.55;p.hd=-.05;break;
 case 'sit':p.hpL=p.hpR=-1.5;p.knL=p.knR=1.5;p.shLx=p.shRx=-.5;p.elLx=p.elRx=-1.0;break;
+case 'sitrelax':p.hpL=-1.38;p.hpR=-1.3;p.knL=1.2;p.knR=1.05;p.sp=-.17;p.shLx=p.shRx=.5;p.shLz=.32;p.shRz=-.32;p.elLx=p.elRx=-.12;p.hd=-.14+Math.sin(t*.7)*.03;p.hdy=Math.sin(t*.45)*.16;break;
+case 'tossback':p.hpL=p.hpR=-1.45;p.knL=p.knR=1.35;p.sp=-.04;p.shLx=.45;p.shLz=.3;p.elLx=-.12;p.shRx=.85;p.shRz=-.18;p.elRx=-.55;p.hd=-.06;break;
+case 'tossgo':p.hpL=p.hpR=-1.45;p.knL=p.knR=1.35;p.sp=.1;p.shLx=.45;p.shLz=.3;p.elLx=-.12;p.shRx=-2.05;p.shRz=-.12;p.elRx=-.12;p.hd=-.1;break;
 case 'slide':p.hpL=p.hpR=-1.35;p.knL=p.knR=.15;p.shLx=p.shRx=-2.6;p.shLz=.5;p.shRz=-.5;p.elLx=p.elRx=-.1;p.sp=-.1;break;
 case 'climb':p.hpL=-.9*Math.max(0,s);p.hpR=-.9*Math.max(0,-s);p.knL=1.1*Math.max(0,s);p.knR=1.1*Math.max(0,-s);p.shLx=-2.2+s*.3;p.shRx=-2.2-s*.3;p.elLx=p.elRx=-.2;p.sp=.12;break;
 case 'point':p.shRx=-1.5;p.shRz=-.12;p.elRx=-.08;p.hd=-.02;break;
@@ -3619,6 +3791,7 @@ sp.rotation.x=cur.sp;hd.rotation.set(cur.hd,cur.hdy,0);
 aL.sh.rotation.set(cur.shLx,0,cur.shLz);aR.sh.rotation.set(cur.shRx,0,cur.shRz);
 aL.el.rotation.set(cur.elLx,0,0);aR.el.rotation.set(cur.elRx,0,cur.elRz);
 lgL.hp.rotation.x=cur.hpL;lgR.hp.rotation.x=cur.hpR;lgL.kn.rotation.x=cur.knL;lgR.kn.rotation.x=cur.knR;
+if(coatSkirt){const sw=clamp((-(cur.hpL+cur.hpR)/2-.5)/.8,0,1);coatSkirt.scale.y=1-.75*sw;coatLap.visible=sw>.35;coatLap.scale.z=.19*Math.max(.05,sw);}
 }
 /* ---- static props: benches, the ice-cream cart ---- */
 const tex=(w,h,fn)=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}catch(e){return null;}};
@@ -3667,8 +3840,8 @@ const IN=mkPoly([...walkPts(z0+LEAD,wIn),...o.entry.map(Lp)]);
 let cur=IN.pts[IN.pts.length-1];
 const SEGS=[];
 for(const st of o.steps){
-if(st.to){const p=Lp(st.to);SEGS.push({kind:'walk',a:cur,b:p,cost:Math.max(.05,Math.hypot(p.x-cur.x,p.z-cur.z)),props:st.props||[]});cur=p;}
-else if(st.stay!==undefined){const p=st.at?Lp(st.at):cur;SEGS.push({kind:'stay',a:cur,p,cost:st.stay,pose:st.pose,yaw:st.yaw,hy:st.hy,props:st.props||[],fx:st.fx});cur=p;}
+if(st.to){const p=Lp(st.to);SEGS.push({kind:'walk',a:cur,b:p,cost:Math.max(.05,Math.hypot(p.x-cur.x,p.z-cur.z)),props:st.props||[],cam:st.cam});cur=p;}
+else if(st.stay!==undefined){const p=st.at?Lp(st.at):cur;SEGS.push({kind:'stay',a:cur,p,cost:st.stay,pose:st.pose,yaw:st.yaw,hy:st.hy,props:st.props||[],fx:st.fx,cam:st.cam});cur=p;}
 else if(st.fn){SEGS.push({kind:'fn',fn:st.fn,cost:st.cost,say:st.say});cur=st.end?Lp(st.end):cur;}
 }
 const ACT=SEGS.reduce((q,s)=>q+s.cost,0)||1;
@@ -3701,11 +3874,11 @@ if(c>s.cost&&s!==SEGS[SEGS.length-1]){c-=s.cost;continue;}
 const k=cl(c/s.cost,0,1);
 {const ix=SEGS.indexOf(s);for(let j=SEGS.length-1;j>ix;j--)if(SEGS[j].fx)SEGS[j].fx(0);for(let j=0;j<ix;j++)if(SEGS[j].fx)SEGS[j].fx(1);}
 if(s.fx)s.fx(k);
-if(s.kind==='walk'){const x=s.a.x+(s.b.x-s.a.x)*k,z=s.a.z+(s.b.z-s.a.z)*k,hy=(s.a.hy===undefined&&s.b.hy===undefined)?gy(x,z)+.89:hyOf(s.a)+(hyOf(s.b)-hyOf(s.a))*k;return {x,z,hy,pose:'walk',props:s.props,phase:'act',q};}
+if(s.kind==='walk'){const x=s.a.x+(s.b.x-s.a.x)*k,z=s.a.z+(s.b.z-s.a.z)*k,hy=(s.a.hy===undefined&&s.b.hy===undefined)?gy(x,z)+.89:hyOf(s.a)+(hyOf(s.b)-hyOf(s.a))*k;return {x,z,hy,pose:'walk',props:s.props,phase:'act',q,cam:s.cam};}
 if(s.kind==='stay'){const m=sm(cl(k/.3,0,1)),x=s.a.x+(s.p.x-s.a.x)*m,z=s.a.z+(s.p.z-s.a.z)*m;
 const hy0=hyOf(s.a),hy1=s.hy!==undefined?(typeof s.hy==='function'?s.hy(x,z):s.hy):hyOf(s.p);
 const yaw=s.yaw===undefined?undefined:(typeof s.yaw==='function'?s.yaw(x,z,cam):d.th+s.yaw);
-return {x,z,hy:hy0+(hy1-hy0)*m,pose:s.pose,yaw,props:s.props,phase:'act',q,still:true};}
+return {x,z,hy:hy0+(hy1-hy0)*m,pose:s.pose,yaw,props:s.props,phase:'act',q,still:true,cam:s.cam};}
 if(s.kind==='fn'){const r=s.fn(k);return {...r,phase:'act',q,say:s.say?s.say(k):null,still:r.pose!=='walk'};}
 }
 const p=polyAt(OUT,0);return {...p,pose:'stand',props:[],phase:'act',q};
@@ -3744,14 +3917,47 @@ const say=k=>{const tm=k*CT;return tm>SL0+.15&&tm<SL1-.1?'Wheee!':null;};
 stopActs.push(routeAct(d,i,{entry:[[0,9.6],[0,7.2],[0,4.3,H]],steps:[{fn,cost:1,say,end:[-1.2,4.75]}],exit:[[-1.25,5.2],[-2.3,6.4]],edgeZ:9.4,follow:true,fact:FB('Inner kid'),fp:(SL1+.4)/CT,hold:4}));
 }else if(d.type==='lake'&&d.dock){
 const sh=lake.shoreLz,DH=d.dock.yd+.035+.89,z1=d.dock.z1;
+/* she leans back, relaxed, tosses a pebble into the lake and watches the ripples
+   (on frozen winter ice the pebble skitters across instead) */
+const SY=DH-.89+.565,WY=(typeof WL!=='undefined'?WL:-.3),seat=W(d,0,z1+.6);
+const CA=W(d,1.7,z1+2.7),CT=W(d,.15,z1-4.6),S0=W(d,-.05,z1+.25),T0=W(d,.5,z1-3.4),T1=W(d,.9,z1-6.2);
+const stone=new THREE.Mesh(new THREE.SphereGeometry(.055,10,7),new THREE.MeshStandardMaterial({color:0x6f6b62,roughness:.85}));
+stone.scale.set(1,.6,1);stone.visible=false;stone.castShadow=true;scene.add(stone);
+const ringM=[0,1,2].map(j=>{const m=new THREE.Mesh(new THREE.RingGeometry(.88,1,56),new THREE.MeshBasicMaterial({color:0xf4fbfb,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+m.rotation.x=-Math.PI/2;m.position.set(T0.x,WY+.03,T0.z);m.renderOrder=6;m.visible=false;scene.add(m);return m;});
+const drops=[0,1,2,3,4,5,6,7].map(j=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.04,6,5),new THREE.MeshBasicMaterial({color:0xf2f8f8,transparent:true,opacity:.9}));m.visible=false;scene.add(m);return m;});
+const KB=.22,KG=.3,KR=.34,KL=.47;
+const hideFx=()=>{stone.visible=false;ringM.forEach(m=>m.visible=false);drops.forEach(m=>m.visible=false);};
+var lakeFn=k=>{
+let pose='sitrelax';const props=[];
+if(k>KB-.1&&k<KR)props.push('pebble');
+if(k>=KB&&k<KG)pose='tossback';else if(k>=KG&&k<KR+.05)pose='tossgo';
+hideFx();
+if(k>=KR&&k<KL){const f=(k-KR)/(KL-KR);stone.visible=true;
+stone.position.set(S0.x+(T0.x-S0.x)*f,(SY+.62)+(WY-(SY+.62))*f+2.4*f*(1-f),S0.z+(T0.z-S0.z)*f);stone.rotation.x=f*9;}
+if(k>=KL){const f=(k-KL)/(1-KL);
+if(SNOWY){const g2=Math.min(1,f*2.2),e=1-Math.pow(1-g2,2.2);stone.visible=true;stone.position.set(T0.x+(T1.x-T0.x)*e,WY+.03,T0.z+(T1.z-T0.z)*e);stone.rotation.y=e*12;}
+else{
+ringM.forEach((m,j)=>{const g=f*1.6-j*.18;if(g<=0||g>1)return;m.visible=true;m.scale.setScalar(.15+g*1.9);m.material.opacity=.85*(1-g);});
+}}
+const cw=smooth(clamp(k/.12,0,1))*(1-smooth(clamp((k-.86)/.14,0,1)));
+return {x:seat.x,z:seat.z,yaw:d.th+Math.PI,hy:SY,pose,props,cam:{x:CA.x,y:d.dock.yd+1.85,z:CA.z,tx:CT.x,ty:WY+.55,tz:CT.z,w:cw}};
+};
+ANIM.push(pw=>{const R=ROUTES[i];if(R&&(pw<R.pA||pw>R.pB))hideFx();});
 stopActs.push(routeAct(d,i,{entry:[[0,sh+3.2],[0,sh+1.4],[0,sh+.7,DH],[.3,z1+3.0,DH],[1.3,z1+1.5,DH],[1.3,z1+.2,DH],[.1,z1+.18,DH]],
-steps:[{stay:7,at:[0,z1+.6],pose:'sit',hy:DH-.89+.565,yaw:Math.PI}],
+steps:[{stay:1.2,at:[0,z1+.6],pose:'sit',hy:DH-.89+.565,yaw:Math.PI},{fn:lakeFn,cost:7}],
 exit:[[.1,z1+.18,DH],[1.3,z1+.2,DH],[1.3,z1+1.5,DH],[.95,z1+3.4,DH],[.95,sh+.7,DH],[.9,sh+1.4],[1.9,sh+2.6]],noLane:true,edgeZ:sh+2.6,fact:FB('Nature lover'),fp:.15,hold:3}));
 }else if(d.type==='fountain'){
+/* a view that takes in her and the bin on the grass, kept back so the bin is not the focus */
+const BC=W(d,-3.12,1.8),BT=W(d,-6.85,-2.55),BIN={x:BC.x,y:gy(BC.x,BC.z)+1.75,z:BC.z,tx:BT.x,ty:gy(BT.x,BT.z)+.95,tz:BT.z,w:1};
 stopActs.push(routeAct(d,i,{entry:[[0,7.0],[1.4,4.0],[2.6,2.0],[3.66,1.34]],
 steps:[{stay:2.6,pose:'reach',yaw:2.356},{to:[3.1,2.75],props:['cup']},
-{stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6}],
-exit:[[3.6,2.6],...[72,95,120,150,180,210,240,270,290].map(a=>[3.4*Math.sin(a*Math.PI/180),3.4*Math.cos(a*Math.PI/180)]),[-3.45,2.0],[-2.6,3.3],[-2.3,5.2]],outProps:['cup'],dropAt:.64,fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
+{stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6},
+{to:[3.6,2.6],props:['cup']},{to:[3.234,1.051],props:['cup']},{to:[3.387,-0.296],props:['cup']},{to:[2.944,-1.7],props:['cup']},{to:[1.7,-2.944],props:['cup']},{to:[0.0,-3.4],props:['cup']},{to:[-1.7,-2.944],props:['cup']},{to:[-2.944,-1.7],props:['cup']},{to:[-3.367,-0.473],props:['cup']},
+{to:[-4.9,-1.45],props:['cup'],cam:BIN},{to:[-6.22,-2.22],props:['cup'],cam:BIN},
+/* tea finished: the cup goes in the bin on the grass */
+{stay:1.1,at:[-6.25,-2.25],pose:'reach',yaw:-1.96,props:['cup'],cam:BIN},{stay:.9,at:[-6.25,-2.25],pose:'reach',yaw:-1.96,cam:BIN},{stay:.6,at:[-6.25,-2.25],pose:'stand',yaw:-1.96,cam:BIN}],
+exit:[[-6.6,-1.2],[-6.6,.6],[-5.8,1.6],[-4.7,2.0],[-2.6,3.3],[-2.3,5.2]],fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
 }else if(d.type==='garden'){
 const bpx=d.x+u.x*3.9+n.x*2.4,bpz=d.z+u.z*3.9+n.z*2.4,yaw=Math.atan2(-u.x,-u.z);benchAt(bpx,bpz,yaw);
 stopActs.push(routeAct(d,i,{entry:[[0,6.4],[0,3.1],[-1.75,.9],[-1.8,-.6]],
@@ -3765,8 +3971,8 @@ stopActs.push(routeAct(d,i,{entry:[[0,6.9],[-.55,3.4],[-.9,1.75]],
 steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],hold:3}));
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],onIn:()=>{if(d.wsPlant)d.wsPlant.visible=false;},onOut:()=>{if(d.wsPlant)d.wsPlant.visible=true;},
-steps:[{stay:1.6,pose:'reach',props:['plant'],yaw:-.5,fx:k=>{if(d.wsPlant)d.wsPlant.visible=k>.55;}},{stay:3.8,pose:'pot',props:['brush'],yaw:0},{to:[-.75,-2.05],props:['brush']},
-{stay:3.6,pose:'draw',props:['brush'],yaw:0},
+steps:[{stay:1.6,pose:'reach',props:['plant'],yaw:-.5,fx:k=>{if(d.wsPlant)d.wsPlant.visible=k>.55;}},{stay:3.8,pose:'pot',props:['brush'],yaw:0},{to:[-.75,-2.05],props:['knife']},
+{stay:3.6,pose:'draw',props:['knife'],yaw:0},
 {stay:1.6,pose:'gaze',yaw:0}],exit:[[.3,-2.2],[2.3,-2.15],[2.4,-.3],[2.1,2.6],[2.0,5.0]],hold:3}));
 }else if(d.type==='gazebo'&&d.award){
 stopActs.push({zone,in:.3,out:0,at:(prog,pw,cam)=>{const w=W(d,.2,-.25),x=w.x,z=w.z;return {x,z,yaw:Math.atan2(cam.x-x,cam.z-z)-.25,hy:gy(x,z)+.89+.4,pose:'hold',props:['cert']};}});
@@ -3866,7 +4072,7 @@ return {x:q.x,z:q.z,yaw:bY+sgn*.95,pose:'stand',pdir:{x:(sg.x-q.x)/dd,y:.28,z:(s
 });
 acts.unshift(...stopActs);
 const PV=new THREE.Vector3(),PD=new THREE.Vector3(0,-1,0),PQ=new THREE.Quaternion();
-let px=0,pz=0,ph=0,yawC=null,mvYaw=0,camV=0,ay=1,label=null,PT=null,lastPw=null,LOOK=null;
+let px=0,pz=0,ph=0,yawC=null,mvYaw=0,camV=0,ay=1,label=null,PT=null,lastPw=null,LOOK=null,CAMO=null;
 function update(dt,time,pw,camPos,aspect){
 const sT=pw*Lw*.9;
 let act=null,prog=0;
@@ -3906,8 +4112,9 @@ const arm=dx2>=0?aL:aR;
 PV.set(dx2,Aa.pdir.y,dz2).normalize();PQ.setFromUnitVectors(PD,PV);arm.sh.quaternion.slerp(PQ,W);
 }
 ay+=(HY-ay)*(1-Math.exp(-dt*9));
+footK+=((SEATED.has(pose)?0:1)-footK)*(1-Math.exp(-dt*6));
 const bob=(pose==='walk'||pose==='vlog')?Math.abs(Math.cos(ph))*.028*wk:0;
-root.position.set(X,ay+bob,Z);
+root.position.set(X,ay+bob-.86*(1-AVK)*footK,Z);
 root.rotation.set(Aa&&Aa.pitch?Aa.pitch*W:0,yawC,(pose==='walk'||pose==='vlog')?Math.sin(ph)*.035*wk:0);
 let want=(Aa&&W>.8&&Aa.props)?Aa.props:[];
 const WS=dests.find(dd=>dd.type==='workshop');
@@ -3920,7 +4127,7 @@ if(plant.visible){root.updateMatrixWorld(true);const hl=new THREE.Vector3(),hr=n
 if(certP.visible){root.updateMatrixWorld(true);const hl=new THREE.Vector3(),hr=new THREE.Vector3();aL.hand.getWorldPosition(hl);aR.hand.getWorldPosition(hr);hl.add(hr).multiplyScalar(.5);rig.worldToLocal(hl);certP.position.copy(hl);certP.position.y+=.06;certP.position.z+=.02;certP.rotation.set(0,0,0);}
 if(gimbal.visible){const gl=.5*Math.max(.04,(Aa&&Aa.gim!==undefined)?Aa.gim:1);gStick.scale.y=gl;gHead.scale.set(1,1/gl,1);}
 root.visible=true;
-LOOK=null;
+LOOK=null;CAMO=(RT&&RT.phase==='act'&&RT.cam)?RT.cam:null;
 if(RT){let w=0;
 const FW=act.follow?.95:0;
 if(RT.tail)w=Math.min(1,.4+sm(cl((RT.f-1)/.1,0,1)))*(1-sm(cl((RT.f-1.85)/.15,0,1)));
@@ -3939,7 +4146,7 @@ if(act.fact&&prog>act.fp&&W>.25)label={title:'Fun fact · '+act.fact.title,text:
 else if(act.say&&W>.8){const tx=typeof act.say==='function'?act.say(prog):act.say;if(tx)label={text:tx,x:X,y:ay+.75,z:Z};}
 }
 }
-return {update,label:()=>label,point:()=>PT,look:()=>LOOK,root};
+return {update,label:()=>label,point:()=>PT,look:()=>LOOK,cam:()=>CAMO,root};
 
 })();
 
@@ -3993,7 +4200,7 @@ petals.geometry.attributes.position.needsUpdate=true;
 }
 
 if(typeof window!=='undefined')window.__park={spawn:wildSpawn,season:SEASON,stage:STAGE,count:()=>wild.length,dbg:()=>{const P=curve.getPointAt(wCurP),T=curve.getTangentAt(wCurP);return JSON.stringify({p:wCurP,len:length,dir:wDir,P:[P.x,P.z],T:[T.x,T.z]})+JSON.stringify(wild.map(a=>[a.kind,a.g.position.x.toFixed(1),a.g.position.y.toFixed(1),a.g.position.z.toFixed(1),a.state]))},face:(p)=>{const a=wLast;if(!a)return 0;const P=curve.getPointAt(p),T=curve.getTangentAt(p);return Math.atan2(-(a.g.position.x-P.x),-(a.g.position.z-P.z))-Math.atan2(-T.x,-T.z);}};
-return {avLook:()=>AV.look(),camT:p=>camTF(p),holdZ:()=>holdZ,curve:WALK.curve,length:WALK.length,avLabel:AV.label,avPoint:AV.point,signPos,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng,yawInfo:WALK.yawInfo};
+return {avLook:()=>AV.look(),avCam:()=>AV.cam(),camT:p=>camTF(p),holdZ:()=>holdZ,curve:WALK.curve,length:WALK.length,avLabel:AV.label,avPoint:AV.point,signPos,update,posts,focus,season:SEASON,stopT:WALK.stopT,b2w:WALK.b2w,rng:WALK.rng,yawInfo:WALK.yawInfo};
 }
 // </world>
 
@@ -4337,7 +4544,7 @@ if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTa
 show();
 return {setOn};
 })();
-let target=0,pos=0,prevPos=0,walk=0,yawS=null,time=0;
+let target=0,pos=0,prevPos=0,walk=0,yawS=null,time=0,lkPrev=null,camWS=0,camLast=null;const lkDir={x:0,z:0};
 var restartJourney=()=>{};
 try{const sp=parseFloat(sessionStorage.getItem('dn-pos'));sessionStorage.removeItem('dn-pos');if(sp>0&&sp<1){target=pos=prevPos=sp;}}catch(e){}
 let dwell=0;const dwellDone=[],pauseT=[],popGate=[],popPin=[];
@@ -4606,21 +4813,38 @@ pitchF=pacc/wsum*k*.6;
 if(stopI>=0){const f=world.focus[stopI];if(f){const pp=Math.atan2(f.y-1.62,Math.hypot(f.x-P.x,f.z-P.z))*.6;pitchF=pitchF*(1-stopW)+pp*stopW;}}
 }
 {const lk=world.avLook&&world.avLook();
-if(lk){const ddx=lk.x-P.x,ddz=lk.z-P.z,dd=Math.hypot(ddx,ddz);
-if(dd>.8){const yl=Math.atan2(-ddx,-ddz),df=((yl-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
-const w=lk.w*smooth(clamp((dd-.8)/1.2,0,1));yawT+=w*df;
-const pl=Math.max(-.22,Math.atan2(lk.y-1.62,dd))*.6;pitchF+=(pl-pitchF)*w;}}}
+if(lk){
+/* her walking direction (smoothed) */
+if(lkPrev){const vx=lk.x-lkPrev.x,vz=lk.z-lkPrev.z,vl=Math.hypot(vx,vz);if(vl>1e-4&&vl<1){const a=1-Math.exp(-dt*4);lkDir.x+=(vx/vl-lkDir.x)*a;lkDir.z+=(vz/vl-lkDir.z)*a;}}
+lkPrev={x:lk.x,z:lk.z};
+let ax=lk.x,az=lk.z;const ddx0=lk.x-P.x,ddz0=lk.z-P.z,dd0=Math.hypot(ddx0,ddz0),dl=Math.hypot(lkDir.x,lkDir.z)||1;
+/* when she walks back towards the camera, turn with her and look where she is heading,
+   so she walks on into view instead of slipping past the edge of the screen */
+const toward=-(ddx0*lkDir.x+ddz0*lkDir.z)/(dd0*dl||1);
+if(toward>0){const c=smooth(clamp((3.4-dd0)/2.2,0,1))*smooth(clamp(toward/.5,0,1));ax+=lkDir.x/dl*3.2*c;az+=lkDir.z/dl*3.2*c;}
+const ddx=ax-P.x,ddz=az-P.z,dd=Math.hypot(ddx,ddz);
+if(dd>.6){const yl=Math.atan2(-ddx,-ddz),df=((yl-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+const w=lk.w*smooth(clamp((dd-.6)/1.4,0,1));yawT+=w*df;
+const pl=Math.max(-.22,Math.atan2(lk.y-1.62,Math.max(dd,dd0)))*.6;pitchF+=(pl-pitchF)*w;}}}
 /* while she points at a board, frame her and the board together in the middle of the view */
 {const pp=world.avPoint&&world.avPoint(),sg=pp&&world.signPos&&world.signPos[pp.i];
 if(sg&&pp.x!==undefined){const mx=pp.x*.45+sg.x*.55,mz=pp.z*.45+sg.z*.55,ddx=mx-P.x,ddz=mz-P.z;
 if(Math.hypot(ddx,ddz)>1){const ym=Math.atan2(-ddx,-ddz),df=((ym-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI,w=smooth(clamp((pp.W-.2)/.6,0,1));
 yawT+=w*df;pitchF+=(.07-pitchF)*w;}}}
-yawS=yawS===null?yawT:angleLerp(yawS,yawT,1-Math.exp(-dt*3.8));
+/* a stop can ask for a better view for a while (e.g. out over the lake): fly there and back smoothly */
+{const cm=world.avCam&&world.avCam();camWS+=((cm?cm.w:0)-camWS)*(1-Math.exp(-dt*1.8));if(cm)camLast=cm;
+if(camWS>.002&&camLast){const c=camLast,bx=P.x+(c.x-P.x)*camWS,bz=P.z+(c.z-P.z)*camWS,dx=c.tx-bx,dz=c.tz-bz;
+const yc=Math.atan2(-dx,-dz),df=((yc-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;yawT+=camWS*df;
+pitchF+=(Math.atan2(c.ty-c.y,Math.hypot(dx,dz))-pitchF)*camWS;}}
+{const prevY=yawS;yawS=yawS===null?yawT:angleLerp(yawS,yawT,1-Math.exp(-dt*3.8));
+/* cap how fast the view can turn so it always pans smoothly instead of cutting */
+if(prevY!==null){const dY=((yawS-prevY+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI,mx=1.25*dt;if(Math.abs(dY)>mx)yawS=prevY+Math.sign(dY)*mx;}}
 
 const phase=pos*L*2.1,bob=reduce?0:Math.sin(phase)*.03*walk,sway=reduce?0:Math.sin(phase*.5)*.025*walk;
 /* start by looking slightly up into the tree arch, then settle to eye level */
 const lift=1-clamp(pos/.055,0,1);
 camera.position.set(P.x-T.z*sway,1.62+bob+Math.sin(time*.8)*.005,P.z+T.x*sway);
+if(camWS>.002&&camLast){camera.position.x+=(camLast.x-camera.position.x)*camWS;camera.position.y+=(camLast.y-camera.position.y)*camWS;camera.position.z+=(camLast.z-camera.position.z)*camWS;}
 camera.rotation.set(-.03+.12*smooth(lift)+pitchF,yawS+look.yaw,0,'YXZ');
 
 world.update(dt,time,pos,camera.position,camera.aspect);
