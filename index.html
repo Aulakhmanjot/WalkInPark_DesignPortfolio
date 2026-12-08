@@ -2049,7 +2049,10 @@ const sm=new THREE.Mesh(new THREE.TorusGeometry(.022,.004,6,10,Math.PI),lip);sm.
 /* sleeves + arms; the right arm can reach for a point (local coords) */
 const sl=o.dress?skin:top,ua=o.maxi?(WINTER?fm(0xe9dccb):skin):SUMMER?skin:top,fa=o.maxi?(WINTER?fm(0xe9dccb):skin):WINTER?top:skin;
 if(SUMMER&&!o.maxi)for(const s of [-1,1])ball(top,s*.2,1.4,0,.062,.075,.062);
-if(o.reach){const T=o.reach,S={x:.19,y:1.42,z:0},E={x:(S.x+T.x)/2+.07,y:(S.y+T.y)/2-.1,z:(S.z+T.z)/2-.02};
+if(o.armPivot){const ap=new THREE.Group();ap.position.set(.19,1.42,0);f.add(ap);
+rod(ap,0,0,0,.04,-.3,.02,.045,ua,8);rod(ap,.04,-.3,.02,.03,-.56,.05,.036,fa,8);
+const hd=addMesh(ap,FIG.sph,skin,.03,-.59,.06);hd.scale.set(.04,.035,.045);f.userData.arm=ap;}
+else if(o.reach){const T=o.reach,S={x:.19,y:1.42,z:0},E={x:(S.x+T.x)/2+.07,y:(S.y+T.y)/2-.1,z:(S.z+T.z)/2-.02};
 rod(f,S.x,S.y,S.z,E.x,E.y,E.z,.045,ua,8);rod(f,E.x,E.y,E.z,T.x,T.y,T.z,.036,fa,8);ball(skin,T.x,T.y,T.z,.042,.035,.05);}
 else{rod(f,.19,1.42,0,.24,1.12,.12,WINTER?.052:.045,ua,8);rod(f,.24,1.12,.12,.16,1.08,.34,WINTER?.043:.036,fa,8);ball(skin,.15,1.08,.37,.04,.035,.045);if(WINTER)ball(top._seam||top,.165,1.083,.32,.046,.046,.025);}
 rod(f,-.19,1.42,0,-.22,1.15,0,WINTER?.052:.045,ua,8);rod(f,-.22,1.15,0,-.2,.92,.04,WINTER?.043:.036,fa,8);if(WINTER){ball(skin,-.2,.9,.04,.038,.04,.038);ball(top._seam||top,-.2,.94,.038,.046,.022,.046);}
@@ -2253,7 +2256,12 @@ rod(v,.35,CT+.28,-.05,.45,CT+.5,.05,.012,steel,6);
 [[0x3f7a35,.72,.2],[0xb5463a,.86,.2],[0xe8d9a8,.72,-.25]].forEach(q=>{cyl(v,.07,.05,.06,steel,q[1],CT+.03,q[2],12);cyl(v,.062,.062,.01,mm(q[0],.5),q[1],CT+.055,q[2],12);});
 for(let k=0;k<5;k++)cyl(v,.06,.035,.025,mm(0x6f8a3a,.9),-.95+.12,CT+.013+k*.014,.3,12);
 /* the vendor behind the cart */
-standingFigure(v,.1,-.72,0,{top:0xf2ead8,pants:0x3a3530,skin:0xa8714c,hair:0x1b1411});
+const vf=standingFigure(v,.1,-.58,0,{top:0xf2ead8,pants:0x3a3530,skin:0xa8714c,hair:0x1b1411,armPivot:true});
+/* the plate he hands over: small steel plate with golgappe, held level in his hand */
+const vp=new THREE.Group();vp.position.set(.03,-.62,.08);vf.userData.arm.add(vp);
+{const stl=mm(0xd5d8dc,.25,.85);cyl(vp,.085,.07,.012,stl,0,0,0,20);for(const q of [[-.03,.03],[.035,.025],[0,-.035],[.03,-.02],[-.035,-.02]]){const pm=addMesh(vp,new THREE.SphereGeometry(.024,9,7),gold,q[0],.03,q[1]);pm.scale.y=.82;}}
+vp.visible=false;
+d.vend=(lift,hold)=>{const a=vf.userData.arm;a.rotation.order='YXZ';a.rotation.y=.5*lift;a.rotation.x=-1.35*lift;vp.rotation.x=1.35*lift;vp.visible=hold;};d.vend(0,false);
 /* two stools for customers */
 for(const q of [[-1.9,.2],[1.9,.4]]){cyl(g,.2,.22,.45,wood,q[0],.29,q[1],14);cyl(g,.21,.21,.04,mm(0xc0392b,.9),q[0],.53,q[1],14);}
 }
@@ -4051,9 +4059,11 @@ steps:[{stay:6.5,pose:'draw',props:['brush'],yaw:-1.36,fx:k=>d.sketch&&d.sketch(
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[-.55,3.4],[-.9,1.75]],
 steps:[{stay:5,pose:'gaze',yaw:Math.PI}],exit:[[.4,2.6],[1.9,3.9],[2.2,5.6]],hold:3}));
 }else if(d.type==='materials'){
-stopActs.push(routeAct(d,i,{entry:[[0,6.6],[.6,3.2],[.3,.6],[.1,-.25]],
-steps:[{stay:1.4,at:[.1,-.25],pose:'wave',yaw:Math.PI},{stay:1.2,at:[.1,-.25],pose:'reach',yaw:Math.PI},
-{stay:7,at:[.35,-.3],pose:'eat',props:['chaat','gol'],yaw:Math.PI-1.35}],
+stopActs.push(routeAct(d,i,{entry:[[0,6.6],[.6,3.2],[.6,.6],[.65,-.62]],onIn:()=>d.vend&&d.vend(0,false),onOut:()=>d.vend&&d.vend(0,false),
+steps:[{stay:1.6,at:[.65,-.62],pose:'wave',yaw:Math.PI-.35,fx:k=>d.vend&&d.vend(sm(cl((k-.35)/.65,0,1)),k>.35)},
+{stay:.9,at:[.65,-.62],pose:'present',yaw:Math.PI-.35,fx:k=>d.vend&&d.vend(1,true)},
+{stay:.8,at:[.65,-.62],pose:'present',props:['chaat'],yaw:Math.PI-.35,fx:k=>d.vend&&d.vend(1-sm(k),false)},
+{stay:7,at:[.4,-.5],pose:'eat',props:['chaat','gol'],yaw:Math.PI-1.35}],
 exit:[[.6,.6],[1.6,2.6],[2.0,5.0]],fact:FB('Street food lover'),fp:.3,hold:3}));
 }else if(d.type==='workshop'){
 stopActs.push(routeAct(d,i,{entry:[[0,6.9],[2.1,2.6],[2.4,-.3],[2.3,-2.15],[.3,-2.2]],onIn:()=>{if(d.wsPlant)d.wsPlant.visible=false;},onOut:()=>{if(d.wsPlant)d.wsPlant.visible=true;},
