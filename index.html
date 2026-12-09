@@ -509,7 +509,7 @@ gallery:[
 {src:'images/rn-digital-1-exterior.webp',bare:true,cap:'Exterior Elevation: Zado Residence',span:true}
 ]}
 ]}},
-{t:.455,place:'garden',sign:'SPACE PLANNING',eyebrow:'04 — SKILL',title:'Space Planning',
+{t:.474,place:'garden',sign:'SPACE PLANNING',eyebrow:'04 — SKILL',title:'Space Planning',
 text:'Developing functional layouts through zoning, adjacencies and circulation',
 project:{
 thumb:'images/sp-2-bubble-diagram-2.jpg',
@@ -533,7 +533,7 @@ after:[{h:'Planning considerations',full:true,items:['Allowing adequate clearanc
 gallery:[{src:'images/sp-4-final-floor-plan.jpg',cap:'Final Furniture Plan'}],
 after:[{h:'Key design decisions',full:true,items:['Split-level workspace to create separation.','Dual-access ensuite for convenience.','Custom built-ins for integrated storage.','Floating and arched shelving for display.']}]}
 ]}},
-{t:.560,place:'kiosk',sign:'RESEARCH & CONCEPT DEVELOPMENT',eyebrow:'05 — SKILL',title:'Research & Concept Development',
+{t:.578,place:'kiosk',sign:'RESEARCH & CONCEPT DEVELOPMENT',eyebrow:'05 — SKILL',title:'Research & Concept Development',
 text:'Turning research and insight into a clear concept, brand identity and spatial design.',
 project:{
 thumb:'images/cd-logo.png',thumbFit:'contain',
@@ -582,7 +582,7 @@ gallery:[
 {src:'images/cd-final-packaging.png',cap:'Packaging: Reusable packaging that echoes Dor’s exterior design, creating a cohesive brand experience that extends beyond the store.',span:true,imgW:'46%',bare:true}
 ]}
 ]}},
-{t:.665,place:'stage',sign:'EVENT HOSTING & PANEL MODERATION',eyebrow:'06 — SKILL',title:'Event Hosting & Panel Moderation',
+{t:.682,place:'stage',sign:'EVENT HOSTING & PANEL MODERATION',eyebrow:'06 — SKILL',title:'Event Hosting & Panel Moderation',
 text:'Hosting events, introducing speakers and engaging audiences.',
 project:{
 thumb:'images/dsc05691.jpg',
@@ -598,7 +598,7 @@ gallery:[
 {src:'images/dsc05710.jpg',cover:true},
 {src:'images/img_7230.jpg',cover:true}
 ]}},
-{t:.770,place:'workshop',sign:'MODEL MAKING & PROTOTYPING',eyebrow:'07 — SKILL',title:'Model Making & Prototyping',
+{t:.786,place:'workshop',sign:'MODEL MAKING & PROTOTYPING',eyebrow:'07 — SKILL',title:'Model Making & Prototyping',
 text:'Creating physical models and prototypes to explore design concepts, understand spatial relationships and bring ideas into three-dimensional form.',
 project:{
 thumb:'images/mm-model-photo.png',
@@ -630,7 +630,7 @@ gallery:[
 {video:'images/mm-lantern-video.mp4',poster:'images/mm-lantern-video-poster.jpg'}
 ]}
 ]}},
-{t:.885,place:'materials',sign:'MATERIALS & FINISHES',eyebrow:'08 — SKILL',title:'Materials & Finishes',
+{t:.899,place:'materials',sign:'MATERIALS & FINISHES',eyebrow:'08 — SKILL',title:'Materials & Finishes',
 text:'Selecting and coordinating materials, colours, textures and finishes through boards, schedules and flatlays.',
 project:{
 thumb:'images/mf-livework-board.jpg',
@@ -653,7 +653,7 @@ one:true,
 gallery:[{src:'images/mf-dor-moodboard.jpg',bare:true},{src:'images/mf-dor-floorplan.jpg',bare:true},{src:'images/mf-dor-cafe.jpg',bare:true},{src:'images/mf-dor-retail.jpg',bare:true},{src:'images/mf-dor-restroom.jpg',bare:true},{src:'images/mf-dor-fitting.jpg',bare:true},
 {src:'images/mf-dor-floor-schedule.jpg',bare:true},{src:'images/mf-dor-wall-schedule.jpg',bare:true},{src:'images/mf-dor-ceiling-schedule.jpg',bare:true},{src:'images/mf-dor-fixtures-schedule.jpg',bare:true}]}
 ]}},
-{t:.99,place:'easel',sign:'PERSPECTIVE DRAWINGS',eyebrow:'09 — SKILL',title:'Perspective Drawings',
+{t:1.025,place:'easel',sign:'PERSPECTIVE DRAWINGS',eyebrow:'09 — SKILL',title:'Perspective Drawings',
 text:'Hand-drawn perspective studies exploring spatial depth, furniture and the history of chair design.',
 project:{
 thumb:'images/pd-living-room.jpg',
@@ -3611,6 +3611,7 @@ LIFE.push({w,dir,side,sp,u0:j/5+.07,kind:'stroll',lim:j===1?.92:1.42});
 if(j===1){const c=makeWalker(lifeTex[(j+2)%lifeTex.length],.62);scene.add(c.r);ownMats(c);LIFE.push({w:c,dir,side:side+(side>0?.4:-.4),lim:1.42,sp,u0:j/5+.07-.6/PL,kind:'stroll'});}
 }
 }
+let CAMP=null;
 ANIM.push(pw=>{
 const t=performance.now()/1000;
 let CP=null;try{CP=WALK.curve.getPointAt(clamp(camTF(pw),0,1));}catch(e){}
@@ -3630,7 +3631,8 @@ if(p.lim)sd=clamp(sd,-p.lim,p.lim);
 p.sdS=p.sdS===undefined?sd:p.sdS+(sd-p.sdS)*.08;sd=p.sdS;
 const x=P.x+N.x*sd,z=P.z+N.z*sd;
 /* fade in at the start of the path and out at the far end, instead of popping */
-const edge=Math.min(U,1-U)*PL;setOp(p.w,smooth(clamp((edge-1)/5,0,1)));
+/* and fade out anyone who would walk right into the camera */
+const edge=Math.min(U,1-U)*PL,cd=CAMP?Math.hypot(x-CAMP.x,z-CAMP.z):99;setOp(p.w,smooth(clamp((edge-1)/5,0,1))*smooth(clamp((cd-2.2)/2.4,0,1)));
 p.w.r.position.set(x,gy(x,z)+.02,z);
 p.w.r.rotation.y=Math.atan2(T.x,T.z)+(p.dir>0?0:Math.PI);
 const g=t*p.sp*4.4/p.w.sc+p.u0*20;
@@ -4044,7 +4046,7 @@ exit:[[.1,z1+.18,DH],[1.3,z1+.2,DH],[1.3,z1+1.5,DH],[.95,z1+3.4,DH],[.95,sh+.7,D
 stopActs.push(routeAct(d,i,{entry:[[0,7.0],[1.4,4.0],[2.6,2.0],[3.66,1.34]],
 steps:[{stay:2.6,pose:'reach',yaw:2.356},{to:[3.1,2.75],props:['cup']},
 {stay:7,at:[3.3,2.3],pose:'chai',props:['cup'],yaw:-.96,hy:(x,z)=>gy(x,z)+.6}],
-exit:[[3.75,2.0],[3.45,0.61],[3.38,-0.91],[2.68,-2.25],[1.48,-3.17],[0.0,-3.5],[-1.48,-3.17],[-2.68,-2.25],[-3.38,-0.91],[-3.45,0.61],[-3.03,1.75],[-4.6,2.6],[-5.7,3.3],[-5.25,4.7],[-4.0,6.4]],outK:.95,
+exit:[[3.75,2.0],[3.45,0.61],[3.38,-0.91],[2.68,-2.25],[1.48,-3.17],[0.0,-3.5],[-1.48,-3.17],[-2.68,-2.25],[-3.38,-0.91],[-3.45,0.61],[-3.03,1.75],[-4.6,2.6],[-5.7,3.3],[-5.25,4.7],[-4.0,6.4]],outK:.8,
 /* tea finished: on the way out the cup goes in the bin on the grass */
 outPause:{idx:12,len:.2,pose:'reach',yaw:-1.05,props:['cup'],drop:.55},fact:FB('Chai (Tea) & Bollywood'),fp:.45,hold:3}));
 }else if(d.type==='garden'){
@@ -4249,6 +4251,7 @@ return {update,label:()=>label,point:()=>PT,look:()=>LOOK,cam:()=>CAMO,root};
 })();
 
 function update(dt,time,pw,camPos,aspect){
+CAMP=camPos;
 const p=WALK.w2b(pw);
 for(const f of ANIM)f(pw);
 AV.update(dt,time,pw,camPos,aspect||1.6);
@@ -4885,9 +4888,10 @@ let yawT=Math.atan2(-T.x,-T.z),pitchF=0;
 let stopW=0,stopI=-1;
 if(world.yawInfo)for(let i=0;i<STOPS.length;i++){
 const rg=world.rng[i],yi=world.yawInfo[i];
-if(!yi||pos<=rg[0]||pos>=rg[1])continue;
-const w=smooth(clamp(Math.min(pos-rg[0],rg[1]-pos)/(7/L),0,1));
-const e=Math.min(pos-rg[0],rg[1]-pos),wm=smooth(clamp(e/(3/L),0,1)),df=((yi.m-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+/* judged by where the camera is (it can still be backing out of the side path after the visitor has scrolled on) */
+if(!yi||cpos<=rg[0]||cpos>=rg[1])continue;
+const w=smooth(clamp(Math.min(cpos-rg[0],rg[1]-cpos)/(7/L),0,1));
+const e=Math.min(cpos-rg[0],rg[1]-cpos),wm=smooth(clamp(e/(3/L),0,1)),df=((yi.m-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 yawT=yawT+wm*df+w*yi.d;stopW=w;stopI=i;
 }
 {
@@ -4922,7 +4926,9 @@ const toward=-(ddx0*lkDir.x+ddz0*lkDir.z)/(dd0*dl||1);
 if(toward>0){const c=smooth(clamp((3.4-dd0)/2.2,0,1))*smooth(clamp(toward/.5,0,1));ax+=lkDir.x/dl*3.2*c;az+=lkDir.z/dl*3.2*c;}
 const ddx=ax-P.x,ddz=az-P.z,dd=Math.hypot(ddx,ddz);
 if(dd>.6){const yl=Math.atan2(-ddx,-ddz),df=((yl-yawT+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
-const w=lk.w*smooth(clamp((dd-.6)/1.4,0,1));yawT+=w*df;
+/* never swing round to look back down the path at her: if she is behind the camera, let the view stay forward */
+const fw=(ddx0*T.x+ddz0*T.z)/(dd0||1),bk=smooth(clamp((fw+.15)/.45,0,1));
+const w=lk.w*smooth(clamp((dd-.6)/1.4,0,1))*(lk.free?1:bk);yawT+=w*df;
 const pl=Math.max(-.22,Math.atan2(lk.y-1.62,Math.max(dd,dd0)))*.6;pitchF+=(pl-pitchF)*w;}}}
 /* while she points at a board, frame her and the board together in the middle of the view */
 {const pp=world.avPoint&&world.avPoint(),sg=pp&&world.signPos&&world.signPos[pp.i];
